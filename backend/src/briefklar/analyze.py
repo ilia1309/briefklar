@@ -9,8 +9,9 @@ from briefklar.config import APP_NAME, PROMPT_VERSION, SUPPORTED_LANGUAGES
 from briefklar.deadlines import check_dates, dates_in_text
 from briefklar.ingest import LetterInput
 from briefklar.llm import LLMBackend
-from briefklar.models import LetterAnalysis, Meta, MoneyItem
+from briefklar.models import LetterAnalysis, LetterExtraction, Meta, MoneyItem
 from briefklar.safety import amount_in_text, is_injection, remove_injections
+from briefklar.templates import MAX_FIELD_CHARS, prepare_draft
 
 _PLACEHOLDER = re.compile(r"\[[^\[\]\n]{1,40}\]")
 
@@ -35,8 +36,6 @@ def analyze_letter(letter: LetterInput, lang: str, llm: LLMBackend) -> LetterAna
     model_input = replace(letter, text=text, images=[] if injected else letter.images)
     started = time.perf_counter()
     result = llm.extract(load_prompt(language.prompt_name), model_input)
-    latency_s = time.perf_counter() - started
-
     extraction = result.extraction
     # Photos have no text layer: the model copies AI-addressed text, and nothing in it counts.
     ai_text = extraction.ai_instructions or ""
@@ -49,8 +48,13 @@ def analyze_letter(letter: LetterInput, lang: str, llm: LLMBackend) -> LetterAna
     dates, dropped = check_dates(raw_dates, text)
     dropped += len(extraction.dates) - len(raw_dates)
     money = [m for m in extraction.money if _money_supported(m, text, ai_text)]
-    reply = extraction.reply if extraction.reply_needed else None
+    reply = None
+    if extraction.reply_needed:
+        # Models often set reply_needed but skip the long reply field: draft it separately.
+        reply = extraction.reply or llm.draft_reply(_reply_prompt(extraction, lang))
     placeholders = sorted(set(_PLACEHOLDER.findall(reply.german_text))) if reply else []
+
+    latency_s = time.perf_counter() - started  # includes the extra reply call, if any
 
     return LetterAnalysis(
         meta=Meta(
@@ -85,3 +89,14 @@ def _money_supported(item: MoneyItem, text: str | None, ai_text: str) -> bool:
     if is_injection(item.source_quote) or amount_in_text(item.amount, ai_text):
         return False
     return text is None or amount_in_text(item.amount, text)  # photos: no text to check against
+
+
+def _reply_prompt(extraction: LetterExtraction, lang: str) -> str:
+    asks = extraction.reply_reason or "; ".join(a.text for a in extraction.action_items)
+    request = f"Antwort auf das Schreiben ({extraction.sender.letter_type}). Verlangt wird: {asks}"
+    values = {
+        "recipient": extraction.sender.name,
+        "reference": extraction.sender.reference_number or "",
+        "request": request[:MAX_FIELD_CHARS],
+    }
+    return prepare_draft("generic", values, lang)

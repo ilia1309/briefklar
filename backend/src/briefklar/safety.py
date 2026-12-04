@@ -25,11 +25,33 @@ def is_injection(text: str | None) -> bool:
     return bool(text and _MARKERS.search(text))
 
 
+MAX_INJECTED_BLOCK = 500  # longer blocks are not dropped whole: PDF text often has no blank lines
+
+
 def remove_injections(text: str) -> tuple[str, int]:
-    """Drop paragraphs that address AI systems. Returns (clean text, paragraphs removed)."""
-    paragraphs = re.split(r"\n\s*\n", text)
-    kept = [p for p in paragraphs if not is_injection(p)]
-    return "\n\n".join(kept), len(paragraphs) - len(kept)
+    """Drop text that addresses AI systems. Returns (clean text, blocks/lines removed).
+
+    A short paragraph with a marker is dropped whole. In a long block (e.g. a PDF text layer
+    without blank lines) the marked line is dropped together with the lines that continue its
+    sentence.
+    """
+    kept_blocks, removed = [], 0
+    for block in re.split(r"\n\s*\n", text):
+        if not is_injection(block):
+            kept_blocks.append(block)
+        elif len(block) <= MAX_INJECTED_BLOCK:
+            removed += 1
+        else:
+            lines, removing = [], False
+            for line in block.split("\n"):
+                removing = removing or is_injection(line)
+                if removing:
+                    removed += 1
+                    removing = not line.rstrip().endswith((".", "!", "?"))
+                else:
+                    lines.append(line)
+            kept_blocks.append("\n".join(lines))
+    return "\n\n".join(kept_blocks), removed
 
 
 def amount_in_text(amount: Decimal, text: str) -> bool:

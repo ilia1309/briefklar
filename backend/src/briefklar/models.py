@@ -118,6 +118,11 @@ class LetterExtraction(BaseModel):
     dates: list[RawDate]
     urgency: Urgency
     money: list[MoneyItem]
+    reply_reason: str = Field(
+        default="",
+        description="What the letter asks the reader to send back in writing (statement, "
+        "documents, form, confirmation); empty if nothing",
+    )
     reply_needed: bool
     reply: ReplyDraft | None = Field(default=None, description="null if reply_needed is false")
     glossary: list[GlossaryTerm] = Field(description="3 to 8 difficult German terms")

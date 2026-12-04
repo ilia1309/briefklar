@@ -113,3 +113,23 @@ def test_placeholder_zero_amounts_are_dropped():
     photo = LetterInput(images=[b"jpeg"])
 
     assert analyze_letter(photo, "en", llm).money == []
+
+
+def test_missing_reply_is_drafted_with_a_second_call():
+    llm = FakeBackend(make_extraction(reply=None, reply_reason="Nachweis der Immatrikulation"))
+
+    result = analyze_letter(LETTER, "uk", llm)
+
+    assert result.reply is not None and result.reply.german_text.startswith("Betreff:")
+    assert len(llm.prompts) == 2
+    assert "Nachweis der Immatrikulation" in llm.prompts[1]
+    assert "ARD ZDF Deutschlandradio Beitragsservice" in llm.prompts[1]
+    assert "Ukrainian" in llm.prompts[1]
+
+
+def test_no_second_call_when_no_reply_needed():
+    llm = FakeBackend(make_extraction(reply_needed=False, reply=None))
+
+    analyze_letter(LETTER, "en", llm)
+
+    assert len(llm.prompts) == 1
