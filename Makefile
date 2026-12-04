@@ -1,4 +1,4 @@
-.PHONY: install lint format test dev-backend dev-frontend
+.PHONY: install lint format test dev-backend dev-frontend api-types
 
 install:
 	cd backend && uv sync
@@ -19,3 +19,8 @@ dev-backend:
 
 dev-frontend:
 	cd frontend && pnpm dev
+
+# Regenerate frontend/src/lib/api-types.ts after changing API models.
+api-types:
+	cd backend && uv run python -c "import json; from briefklar.api.main import app; print(json.dumps(app.openapi(), indent=1))" > ../frontend/openapi.json
+	cd frontend && pnpm exec openapi-typescript openapi.json -o src/lib/api-types.ts

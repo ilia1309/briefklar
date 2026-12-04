@@ -1,0 +1,960 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "BriefKlar API",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HealthResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/languages": {
+   "get": {
+    "summary": "Languages",
+    "operationId": "languages_languages_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/LanguageOut"
+         },
+         "type": "array",
+         "title": "Response Languages Languages Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/analyze": {
+   "post": {
+    "summary": "Analyze",
+    "operationId": "analyze_analyze_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_analyze_analyze_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LetterAnalysis"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad Request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Request Entity Too Large",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too Many Requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Bad Gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/templates": {
+   "get": {
+    "summary": "Templates",
+    "operationId": "templates_templates_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/Template"
+         },
+         "type": "array",
+         "title": "Response Templates Templates Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/templates/{template_id}/draft": {
+   "post": {
+    "summary": "Draft",
+    "operationId": "draft_templates__template_id__draft_post",
+    "parameters": [
+     {
+      "name": "template_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Template Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DraftRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DraftResult"
+        }
+       }
+      }
+     },
+     "404": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Not Found"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Unprocessable Entity"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "502": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Bad Gateway"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    }
+   }
+  },
+  "/reply/export": {
+   "post": {
+    "summary": "Export Reply",
+    "operationId": "export_reply_reply_export_post",
+    "parameters": [
+     {
+      "name": "format",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "$ref": "#/components/schemas/ExportFormat",
+       "default": "docx"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReplyExport"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {},
+       "application/pdf": {}
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      },
+      "description": "Unprocessable Entity"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "ActionItem": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "title": "Text",
+      "description": "One concrete thing the reader should do, in the target language"
+     }
+    },
+    "type": "object",
+    "required": [
+     "text"
+    ],
+    "title": "ActionItem"
+   },
+   "Body_analyze_analyze_post": {
+    "properties": {
+     "files": {
+      "items": {
+       "type": "string",
+       "format": "binary",
+       "contentMediaType": "application/octet-stream"
+      },
+      "type": "array",
+      "title": "Files",
+      "description": "One PDF, or one photo per page"
+     },
+     "lang": {
+      "type": "string",
+      "title": "Lang",
+      "default": "en"
+     },
+     "mode": {
+      "$ref": "#/components/schemas/Mode",
+      "default": "quality"
+     }
+    },
+    "type": "object",
+    "required": [
+     "files"
+    ],
+    "title": "Body_analyze_analyze_post"
+   },
+   "CheckedDate": {
+    "properties": {
+     "kind": {
+      "$ref": "#/components/schemas/DateKind"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Date"
+     },
+     "source_quote": {
+      "type": "string",
+      "title": "Source Quote"
+     },
+     "is_estimate": {
+      "type": "boolean",
+      "title": "Is Estimate",
+      "description": "True if computed from a relative rule: verify!"
+     },
+     "calculation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Calculation"
+     }
+    },
+    "type": "object",
+    "required": [
+     "kind",
+     "label",
+     "date",
+     "source_quote",
+     "is_estimate"
+    ],
+    "title": "CheckedDate",
+    "description": "A date after code-side verification."
+   },
+   "DateKind": {
+    "type": "string",
+    "enum": [
+     "letter_date",
+     "due_date",
+     "appointment",
+     "other"
+    ],
+    "title": "DateKind"
+   },
+   "DraftRequest": {
+    "properties": {
+     "values": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Values"
+     },
+     "lang": {
+      "type": "string",
+      "title": "Lang",
+      "default": "en"
+     },
+     "mode": {
+      "$ref": "#/components/schemas/Mode",
+      "default": "quality"
+     }
+    },
+    "type": "object",
+    "required": [
+     "values"
+    ],
+    "title": "DraftRequest"
+   },
+   "DraftResult": {
+    "properties": {
+     "reply": {
+      "$ref": "#/components/schemas/ReplyDraft"
+     },
+     "placeholders": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Placeholders"
+     }
+    },
+    "type": "object",
+    "required": [
+     "reply",
+     "placeholders"
+    ],
+    "title": "DraftResult"
+   },
+   "ErrorBody": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "message"
+    ],
+    "title": "ErrorBody"
+   },
+   "ErrorResponse": {
+    "properties": {
+     "error": {
+      "$ref": "#/components/schemas/ErrorBody"
+     }
+    },
+    "type": "object",
+    "required": [
+     "error"
+    ],
+    "title": "ErrorResponse"
+   },
+   "ExportFormat": {
+    "type": "string",
+    "enum": [
+     "docx",
+     "pdf"
+    ],
+    "title": "ExportFormat"
+   },
+   "GlossaryTerm": {
+    "properties": {
+     "term": {
+      "type": "string",
+      "title": "Term",
+      "description": "German term from the letter"
+     },
+     "explanation": {
+      "type": "string",
+      "title": "Explanation",
+      "description": "Plain explanation in the target language"
+     }
+    },
+    "type": "object",
+    "required": [
+     "term",
+     "explanation"
+    ],
+    "title": "GlossaryTerm"
+   },
+   "HealthResponse": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "app": {
+      "type": "string",
+      "title": "App"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "app"
+    ],
+    "title": "HealthResponse"
+   },
+   "LanguageOut": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "name"
+    ],
+    "title": "LanguageOut"
+   },
+   "LetterAnalysis": {
+    "properties": {
+     "meta": {
+      "$ref": "#/components/schemas/Meta"
+     },
+     "sender": {
+      "$ref": "#/components/schemas/Sender"
+     },
+     "summary": {
+      "type": "string",
+      "title": "Summary"
+     },
+     "action_items": {
+      "items": {
+       "$ref": "#/components/schemas/ActionItem"
+      },
+      "type": "array",
+      "title": "Action Items"
+     },
+     "dates": {
+      "items": {
+       "$ref": "#/components/schemas/CheckedDate"
+      },
+      "type": "array",
+      "title": "Dates"
+     },
+     "urgency": {
+      "$ref": "#/components/schemas/Urgency"
+     },
+     "money": {
+      "items": {
+       "$ref": "#/components/schemas/MoneyItem"
+      },
+      "type": "array",
+      "title": "Money"
+     },
+     "reply": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ReplyDraft"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "placeholders": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Placeholders"
+     },
+     "glossary": {
+      "items": {
+       "$ref": "#/components/schemas/GlossaryTerm"
+      },
+      "type": "array",
+      "title": "Glossary"
+     },
+     "disclaimer": {
+      "type": "string",
+      "title": "Disclaimer"
+     }
+    },
+    "type": "object",
+    "required": [
+     "meta",
+     "sender",
+     "summary",
+     "action_items",
+     "dates",
+     "urgency",
+     "money",
+     "reply",
+     "placeholders",
+     "glossary",
+     "disclaimer"
+    ],
+    "title": "LetterAnalysis",
+    "description": "Final result shown to the user."
+   },
+   "Meta": {
+    "properties": {
+     "app": {
+      "type": "string",
+      "title": "App"
+     },
+     "prompt_version": {
+      "type": "string",
+      "title": "Prompt Version"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "target_language": {
+      "type": "string",
+      "title": "Target Language"
+     },
+     "page_count": {
+      "type": "integer",
+      "title": "Page Count"
+     },
+     "latency_s": {
+      "type": "number",
+      "title": "Latency S"
+     },
+     "input_tokens": {
+      "type": "integer",
+      "title": "Input Tokens"
+     },
+     "output_tokens": {
+      "type": "integer",
+      "title": "Output Tokens"
+     },
+     "dropped_dates": {
+      "type": "integer",
+      "title": "Dropped Dates",
+      "description": "Dates the model reported that failed verification"
+     },
+     "dropped_amounts": {
+      "type": "integer",
+      "title": "Dropped Amounts",
+      "description": "Amounts not found in the letter text",
+      "default": 0
+     },
+     "injection_warning": {
+      "type": "boolean",
+      "title": "Injection Warning",
+      "description": "The letter contains text addressed to AI systems",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "app",
+     "prompt_version",
+     "model",
+     "target_language",
+     "page_count",
+     "latency_s",
+     "input_tokens",
+     "output_tokens",
+     "dropped_dates"
+    ],
+    "title": "Meta"
+   },
+   "Mode": {
+    "type": "string",
+    "enum": [
+     "quality",
+     "fast"
+    ],
+    "title": "Mode"
+   },
+   "MoneyItem": {
+    "properties": {
+     "amount": {
+      "type": "string",
+      "title": "Amount"
+     },
+     "currency": {
+      "type": "string",
+      "title": "Currency",
+      "default": "EUR"
+     },
+     "purpose": {
+      "type": "string",
+      "title": "Purpose",
+      "description": "What the amount is for, in the target language"
+     },
+     "iban": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Iban"
+     },
+     "payment_reference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Payment Reference",
+      "description": "Verwendungszweck"
+     },
+     "source_quote": {
+      "type": "string",
+      "title": "Source Quote",
+      "description": "Exact German words with the amount",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "amount",
+     "purpose"
+    ],
+    "title": "MoneyItem"
+   },
+   "ReplyDraft": {
+    "properties": {
+     "german_text": {
+      "type": "string",
+      "title": "German Text",
+      "description": "Complete formal German letter body. Use placeholders like [Ihr Name]"
+     },
+     "translation": {
+      "type": "string",
+      "title": "Translation",
+      "description": "Translation of the draft into the target language"
+     }
+    },
+    "type": "object",
+    "required": [
+     "german_text",
+     "translation"
+    ],
+    "title": "ReplyDraft"
+   },
+   "ReplyExport": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 10000,
+      "minLength": 1,
+      "title": "Text"
+     },
+     "sender": {
+      "type": "string",
+      "maxLength": 300,
+      "title": "Sender",
+      "default": "[Ihr Name]\n[Ihre Adresse]"
+     },
+     "recipient": {
+      "type": "string",
+      "maxLength": 300,
+      "title": "Recipient",
+      "default": "[Empf\u00e4nger]\n[Anschrift]"
+     },
+     "place": {
+      "type": "string",
+      "maxLength": 60,
+      "title": "Place",
+      "default": "[Ort]"
+     },
+     "date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Date"
+     }
+    },
+    "type": "object",
+    "required": [
+     "text"
+    ],
+    "title": "ReplyExport"
+   },
+   "Sender": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name",
+      "description": "Sender as written in the letter, e.g. 'Finanzamt Bonn-Innenstadt'"
+     },
+     "category": {
+      "$ref": "#/components/schemas/SenderCategory"
+     },
+     "letter_type": {
+      "type": "string",
+      "title": "Letter Type",
+      "description": "Short type in the target language, e.g. 'tax assessment'"
+     },
+     "reference_number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reference Number",
+      "description": "Aktenzeichen / Steuernummer / Kundennummer, exactly as written"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "category",
+     "letter_type"
+    ],
+    "title": "Sender"
+   },
+   "SenderCategory": {
+    "type": "string",
+    "enum": [
+     "finanzamt",
+     "beitragsservice",
+     "auslaenderbehoerde",
+     "krankenkasse",
+     "jobcenter",
+     "landlord",
+     "university",
+     "bank",
+     "buergeramt",
+     "debt_collector",
+     "other"
+    ],
+    "title": "SenderCategory"
+   },
+   "Template": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "instruction": {
+      "type": "string",
+      "title": "Instruction"
+     },
+     "fields": {
+      "items": {
+       "$ref": "#/components/schemas/TemplateField"
+      },
+      "type": "array",
+      "title": "Fields"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "description",
+     "instruction",
+     "fields"
+    ],
+    "title": "Template"
+   },
+   "TemplateField": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "required": {
+      "type": "boolean",
+      "title": "Required",
+      "default": false
+     },
+     "multiline": {
+      "type": "boolean",
+      "title": "Multiline",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "label"
+    ],
+    "title": "TemplateField"
+   },
+   "Urgency": {
+    "properties": {
+     "level": {
+      "$ref": "#/components/schemas/UrgencyLevel"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason",
+      "description": "One sentence in the target language"
+     }
+    },
+    "type": "object",
+    "required": [
+     "level",
+     "reason"
+    ],
+    "title": "Urgency"
+   },
+   "UrgencyLevel": {
+    "type": "string",
+    "enum": [
+     "low",
+     "medium",
+     "high"
+    ],
+    "title": "UrgencyLevel"
+   }
+  }
+ }
+}
