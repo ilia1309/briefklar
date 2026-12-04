@@ -109,3 +109,49 @@ def test_rate_limit(client):
 
     assert statuses[:20] == [200] * 20
     assert statuses[20] == 429
+
+
+def test_templates_list(client):
+    ids = [t["id"] for t in client.get("/templates").json()]
+    assert "widerspruch" in ids and "generic" in ids
+
+
+def test_draft_from_template(client, fake):
+    response = client.post(
+        "/templates/kuendigung/draft",
+        json={"values": {"recipient": "FitX", "contract": "Gym"}, "lang": "ka"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["placeholders"] == ["[Ihr Name]"]
+    assert "Georgian" in fake.prompts[0]
+
+
+@pytest.mark.parametrize(
+    ("path", "body", "status", "code"),
+    [
+        ("/templates/nope/draft", {"values": {}}, 404, "unknown_template"),
+        ("/templates/kuendigung/draft", {"values": {"recipient": "FitX"}}, 422, "invalid_request"),
+    ],
+)
+def test_draft_errors(client, path, body, status, code):
+    response = client.post(path, json=body)
+    assert response.status_code == status
+    assert response.json()["error"]["code"] == code
+
+
+@pytest.mark.parametrize(
+    ("fmt", "magic", "mime"),
+    [("pdf", b"%PDF", "application/pdf"), ("docx", b"PK", "wordprocessingml")],
+)
+def test_export(client, fmt, magic, mime):
+    response = client.post(f"/reply/export?format={fmt}", json={"text": "Betreff: Test\n\nHallo"})
+
+    assert response.status_code == 200
+    assert response.content.startswith(magic)
+    assert mime in response.headers["content-type"]
+    assert f"antwort.{fmt}" in response.headers["content-disposition"]
+
+
+def test_export_rejects_empty_text(client):
+    assert client.post("/reply/export", json={"text": ""}).status_code == 422

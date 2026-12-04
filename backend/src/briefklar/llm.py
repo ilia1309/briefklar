@@ -5,14 +5,14 @@ from typing import Protocol
 
 import httpx
 import ollama
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
 from briefklar.ingest import LetterInput
-from briefklar.models import LetterExtraction
+from briefklar.models import LetterExtraction, ReplyDraft
 
 # One extra attempt with the validation errors fed back to the model.
 MAX_ATTEMPTS = 2
-# A full analysis is ~2000 tokens; the cap stops a looping model.
+# A full analysis is ~600-2000 tokens; the cap stops a looping model.
 MAX_OUTPUT_TOKENS = 4000
 
 
@@ -29,9 +29,15 @@ class LLMResult:
 
 
 class LLMBackend(Protocol):
-    """Anything that can turn a prompt + letter into a LetterExtraction."""
+    """What the app needs from a language model."""
 
-    def extract(self, prompt: str, letter: LetterInput) -> LLMResult: ...
+    def extract(self, prompt: str, letter: LetterInput) -> LLMResult:
+        """Analyse a letter (images + optional text) into a LetterExtraction."""
+        ...
+
+    def draft_reply(self, prompt: str) -> ReplyDraft:
+        """Write a reply letter from a text-only prompt."""
+        ...
 
 
 class OllamaBackend:
@@ -42,22 +48,31 @@ class OllamaBackend:
         self._model = model
 
     def extract(self, prompt: str, letter: LetterInput) -> LLMResult:
-        user_content = prompt
+        content = prompt
         if letter.text:
-            user_content += f"\n\n<letter_text>\n{letter.text}\n</letter_text>"
-        messages: list[dict[str, object]] = [
-            {"role": "user", "content": user_content, "images": letter.images}
-        ]
+            content += f"\n\n<letter_text>\n{letter.text}\n</letter_text>"
+        message = {"role": "user", "content": content, "images": letter.images}
+        extraction, input_tokens, output_tokens = self._structured([message], LetterExtraction)
+        return LLMResult(extraction, self._model, input_tokens, output_tokens)
 
+    def draft_reply(self, prompt: str) -> ReplyDraft:
+        draft, _, _ = self._structured([{"role": "user", "content": prompt}], ReplyDraft)
+        return draft
+
+    def _structured[T: BaseModel](
+        self, messages: list[dict[str, object]], schema: type[T]
+    ) -> tuple[T, int, int]:
+        """Ask for JSON matching `schema`; retry once with the validation errors."""
         input_tokens = output_tokens = 0
         for _ in range(MAX_ATTEMPTS):
-            content, prompt_count, eval_count = self._chat(messages)
+            content, prompt_count, eval_count = self._chat(messages, schema)
             input_tokens += prompt_count
             output_tokens += eval_count
             try:
-                extraction = LetterExtraction.model_validate_json(content)
+                return schema.model_validate_json(content), input_tokens, output_tokens
             except ValidationError as exc:
-                messages += [
+                messages = [
+                    *messages,
                     {"role": "assistant", "content": content},
                     {
                         "role": "user",
@@ -65,12 +80,11 @@ class OllamaBackend:
                         f"answer with the complete corrected JSON only:\n{exc}",
                     },
                 ]
-                continue
-            return LLMResult(extraction, self._model, input_tokens, output_tokens)
-
         raise LLMError("The model returned invalid data. Please try again.")
 
-    def _chat(self, messages: list[dict[str, object]]) -> tuple[str, int, int]:
+    def _chat(
+        self, messages: list[dict[str, object]], schema: type[BaseModel]
+    ) -> tuple[str, int, int]:
         """One streamed call. Streaming means the timeout applies between chunks, not in total.
 
         Returns (content, prompt tokens, output tokens).
@@ -80,7 +94,7 @@ class OllamaBackend:
             stream = self._client.chat(
                 model=self._model,
                 messages=messages,
-                format=LetterExtraction.model_json_schema(),
+                format=schema.model_json_schema(),
                 think=False,  # reasoning models: 5-10x slower, no gain for extraction
                 stream=True,
                 options={"temperature": 0, "num_ctx": 16384, "num_predict": MAX_OUTPUT_TOKENS},

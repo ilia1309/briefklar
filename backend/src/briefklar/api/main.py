@@ -20,10 +20,19 @@ from slowapi.util import get_remote_address
 
 from briefklar.analyze import analyze_letter
 from briefklar.config import APP_NAME, SUPPORTED_LANGUAGES, Settings, get_settings
+from briefklar.export import ReplyExport, to_docx, to_pdf
 from briefklar.ingest import IngestError, load_letter
 from briefklar.llm import LLMBackend, LLMError, OllamaBackend
 from briefklar.log_config import setup_logging
 from briefklar.models import LetterAnalysis
+from briefklar.templates import (
+    TEMPLATES,
+    DraftResult,
+    Template,
+    TemplateInputError,
+    prepare_draft,
+    write_draft,
+)
 
 settings = get_settings()
 setup_logging(settings.log_level)
@@ -114,6 +123,20 @@ async def request_context(
     return response
 
 
+async def _run_model[T](settings: Settings, func: Callable[..., T], *args: object) -> T:
+    """Wait for the model slot, run the blocking call in a thread, map errors to API errors."""
+    try:
+        await asyncio.wait_for(_model_slot.acquire(), timeout=settings.queue_timeout_s)
+    except TimeoutError as exc:
+        raise ApiError(503, "busy", "The model is busy. Please try again in a minute.") from exc
+    try:
+        return await run_in_threadpool(func, *args)
+    except LLMError as exc:
+        raise ApiError(502, "model_error", str(exc)) from exc
+    finally:
+        _model_slot.release()
+
+
 def get_llm_factory(
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> Callable[[Mode], LLMBackend]:
@@ -172,16 +195,7 @@ async def analyze(
     except IngestError as exc:
         raise ApiError(400, "invalid_file", str(exc)) from exc
 
-    try:
-        await asyncio.wait_for(_model_slot.acquire(), timeout=settings.queue_timeout_s)
-    except TimeoutError as exc:
-        raise ApiError(503, "busy", "The model is busy. Please try again in a minute.") from exc
-    try:
-        result = await run_in_threadpool(analyze_letter, letter, lang, llm_for(mode))
-    except LLMError as exc:
-        raise ApiError(502, "model_error", str(exc)) from exc
-    finally:
-        _model_slot.release()
+    result = await _run_model(settings, analyze_letter, letter, lang, llm_for(mode))
 
     meta = result.meta
     log.info(
@@ -195,3 +209,65 @@ async def analyze(
         dropped_dates=meta.dropped_dates,
     )
     return result
+
+
+class DraftRequest(BaseModel):
+    values: dict[str, str]
+    lang: str = "en"
+    mode: Mode = Mode.QUALITY
+
+
+class ExportFormat(StrEnum):
+    DOCX = "docx"
+    PDF = "pdf"
+
+
+EXPORT_TYPES = {
+    ExportFormat.DOCX: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ExportFormat.PDF: "application/pdf",
+}
+
+
+@app.get("/templates")
+def templates() -> list[Template]:
+    return list(TEMPLATES.values())
+
+
+@app.post(
+    "/templates/{template_id}/draft",
+    responses={code: {"model": ErrorResponse} for code in (404, 422, 429, 502, 503)},
+)
+@limiter.limit(settings.rate_limit)
+async def draft(
+    request: Request,  # read by the rate limiter
+    template_id: str,
+    body: DraftRequest,
+    settings: Annotated[Settings, Depends(get_settings)],
+    llm_for: Annotated[Callable[[Mode], LLMBackend], Depends(get_llm_factory)],
+) -> DraftResult:
+    if template_id not in TEMPLATES:
+        raise ApiError(404, "unknown_template", f"Unknown template '{template_id}'.")
+    try:
+        prompt = prepare_draft(template_id, body.values, body.lang)
+    except TemplateInputError as exc:
+        raise ApiError(422, "invalid_request", str(exc)) from exc
+    result = await _run_model(settings, write_draft, prompt, llm_for(body.mode))
+    log.info("drafted", template=template_id, lang=body.lang)
+    return result
+
+
+@app.post(
+    "/reply/export",
+    response_class=Response,
+    responses={
+        200: {"content": {t: {} for t in EXPORT_TYPES.values()}},
+        422: {"model": ErrorResponse},
+    },
+)
+def export_reply(reply: ReplyExport, format: ExportFormat = ExportFormat.DOCX) -> Response:
+    data = to_docx(reply) if format is ExportFormat.DOCX else to_pdf(reply)
+    return Response(
+        data,
+        media_type=EXPORT_TYPES[format],
+        headers={"Content-Disposition": f'attachment; filename="antwort.{format}"'},
+    )

@@ -7,7 +7,7 @@ from PIL import Image
 
 from briefklar.ingest import LetterInput
 from briefklar.llm import LLMResult
-from briefklar.models import LetterExtraction
+from briefklar.models import LetterExtraction, ReplyDraft
 
 SAMPLE_EXTRACTION = {
     "sender": {
@@ -62,6 +62,14 @@ class FakeBackend:
     def extract(self, prompt: str, letter: LetterInput) -> LLMResult:
         self.prompts.append(prompt)
         return LLMResult(self.extraction, model="fake", input_tokens=100, output_tokens=50)
+
+    def draft_reply(self, prompt: str) -> ReplyDraft:
+        self.prompts.append(prompt)
+        return ReplyDraft(
+            german_text="Betreff: Widerspruch\n\nSehr geehrte Damen und Herren,\n\n"
+            "hiermit lege ich Widerspruch ein.\n\nMit freundlichen Grüßen\n[Ihr Name]",
+            translation="Subject: Objection\n\nI hereby object.\n\n[Your name]",
+        )
 
 
 def make_image(width: int = 3000, height: int = 2000, fmt: str = "JPEG") -> bytes:
