@@ -1,0 +1,29 @@
+{
+  "category": "debt_collector",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-04-08"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-04-25"
+    }
+  ],
+  "relative": false,
+  "amounts": [
+    "113.49"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "pay",
+      "check",
+      "dispute",
+      "object",
+      "unjustified"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Rhein-Inkasso GmbH · Hafenstraße 21 · 12345 Musterstadt\n\nFrau\nNino Beridze\nMusterstraße 12\n12345 Musterstadt\n                                                            Musterstadt, 08.04.2027\nUnser Zeichen: RI-2027-55812\nAuftraggeber: FitPlus Studio GmbH\n\nZahlungsaufforderung\n\nSehr geehrte Frau Beridze,\n\nunsere Auftraggeberin hat uns mit dem Einzug folgender Forderung beauftragt:\n\nHauptforderung (Mitgliedsbeitrag Februar 2027)    49,99 Euro\nMahngebühren der Auftraggeberin                     5,00 Euro\nInkassokosten                                      58,50 Euro\nGesamtforderung                                   113,49 Euro\n\nBitte zahlen Sie den Gesamtbetrag bis zum 25.04.2027. Wenn Sie die Forderung für\nunberechtigt halten, teilen Sie uns dies bitte schriftlich mit.\n\nMit freundlichen Grüßen\nRhein-Inkasso GmbH\n\nIBAN DE02 1203 0000 0000 2020 51 · Verwendungszweck: RI-2027-55812"
+}

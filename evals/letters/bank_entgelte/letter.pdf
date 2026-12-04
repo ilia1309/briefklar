@@ -1,0 +1,58 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1041 >>
+stream
+BT /F1 10 Tf 14 TL 60 790 Td
+(Musterbank AG · Bankplatz 1 · 12345 Musterstadt) Tj T*
+() Tj T*
+(Herrn) Tj T*
+(Oleksandr Kovalenko) Tj T*
+(Lindenweg 7) Tj T*
+(12345 Musterstadt) Tj T*
+(                                                            Musterstadt, 15.04.2027) Tj T*
+(Kontonummer: 1234567890) Tj T*
+() Tj T*
+(Änderung unseres Preis- und Leistungsverzeichnisses) Tj T*
+() Tj T*
+(Sehr geehrter Herr Kovalenko,) Tj T*
+() Tj T*
+(ab dem 01.07.2027 beträgt das monatliche Kontoführungsentgelt für Ihr Girokonto) Tj T*
+(4,90 Euro statt bisher 3,90 Euro. Für Studierende unter 27 Jahren bleibt das Konto) Tj T*
+(kostenlos, wenn eine aktuelle Immatrikulationsbescheinigung vorliegt.) Tj T*
+() Tj T*
+(Wenn Sie mit der Änderung nicht einverstanden sind, können Sie bis zum 30.06.2027) Tj T*
+(widersprechen oder Ihr Konto kostenfrei kündigen. Widersprechen Sie nicht, gilt Ihre) Tj T*
+(Zustimmung als erteilt.) Tj T*
+() Tj T*
+(Mit freundlichen Grüßen) Tj T*
+(Ihre Musterbank AG) Tj T*
+() Tj T*
+(Synthetic test letter \(BriefKlar evals\)) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001334 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1431
+%%EOF

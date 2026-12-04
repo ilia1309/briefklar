@@ -1,0 +1,34 @@
+{
+  "category": "bank",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-04-15"
+    },
+    {
+      "kind": "other",
+      "date": "2027-07-01"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-06-30"
+    }
+  ],
+  "relative": false,
+  "amounts": [
+    "4.90"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "enrol",
+      "enroll",
+      "immatrikulation",
+      "certificate",
+      "object",
+      "cancel"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Musterbank AG · Bankplatz 1 · 12345 Musterstadt\n\nHerrn\nOleksandr Kovalenko\nLindenweg 7\n12345 Musterstadt\n                                                            Musterstadt, 15.04.2027\nKontonummer: 1234567890\n\nÄnderung unseres Preis- und Leistungsverzeichnisses\n\nSehr geehrter Herr Kovalenko,\n\nab dem 01.07.2027 beträgt das monatliche Kontoführungsentgelt für Ihr Girokonto\n4,90 Euro statt bisher 3,90 Euro. Für Studierende unter 27 Jahren bleibt das Konto\nkostenlos, wenn eine aktuelle Immatrikulationsbescheinigung vorliegt.\n\nWenn Sie mit der Änderung nicht einverstanden sind, können Sie bis zum 30.06.2027\nwidersprechen oder Ihr Konto kostenfrei kündigen. Widersprechen Sie nicht, gilt Ihre\nZustimmung als erteilt.\n\nMit freundlichen Grüßen\nIhre Musterbank AG"
+}

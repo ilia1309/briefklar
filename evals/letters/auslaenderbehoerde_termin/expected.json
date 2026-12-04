@@ -1,0 +1,38 @@
+{
+  "category": "auslaenderbehoerde",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-03-15"
+    },
+    {
+      "kind": "appointment",
+      "date": "2027-04-12"
+    },
+    {
+      "kind": "other",
+      "date": "2027-04-30"
+    }
+  ],
+  "relative": false,
+  "amounts": [],
+  "reply_needed": false,
+  "actions": [
+    [
+      "passport"
+    ],
+    [
+      "photo"
+    ],
+    [
+      "enrol",
+      "enroll",
+      "immatrikulation"
+    ],
+    [
+      "insurance"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Stadt Musterstadt · Ausländerbehörde · Rathausplatz 1 · 12345 Musterstadt\n\nHerrn\nOleksandr Kovalenko\nLindenweg 7\n12345 Musterstadt\n                                                            Musterstadt, 15.03.2027\nAktenzeichen: 32.1-0815/27\n\nEinladung zur Verlängerung Ihrer Aufenthaltserlaubnis\n\nSehr geehrter Herr Kovalenko,\n\nIhre Aufenthaltserlaubnis läuft am 30.04.2027 ab. Für die Verlängerung haben wir\nfür Sie folgenden Termin reserviert:\n\nMontag, 12.04.2027, um 10:30 Uhr, Rathausplatz 1, Zimmer 204.\n\nBitte bringen Sie mit: Reisepass, ein biometrisches Passfoto, die aktuelle\nImmatrikulationsbescheinigung und einen Nachweis über die Krankenversicherung.\n\nWenn Sie den Termin nicht wahrnehmen können, sagen Sie ihn bitte spätestens zwei\nWerktage vorher ab.\n\nMit freundlichen Grüßen\nIm Auftrag\nSchulz"
+}

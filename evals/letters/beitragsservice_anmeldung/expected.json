@@ -1,0 +1,27 @@
+{
+  "category": "beitragsservice",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-06-02"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-06-30"
+    }
+  ],
+  "relative": false,
+  "amounts": [],
+  "reply_needed": true,
+  "actions": [
+    [
+      "form",
+      "reply",
+      "respond",
+      "register",
+      "send"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "ARD ZDF Deutschlandradio Beitragsservice · 50656 Köln\n\nFrau\nNino Beridze\nMusterstraße 12\n12345 Musterstadt\n                                                            Köln, 02.06.2027\n\nIhre Wohnung: Musterstraße 12, 12345 Musterstadt\n\nSehr geehrte Frau Beridze,\n\nnach unseren Informationen sind Sie in einer Wohnung gemeldet, für die noch kein\nRundfunkbeitrag gezahlt wird. Für jede Wohnung ist ein Rundfunkbeitrag zu zahlen.\n\nBitte füllen Sie die beiliegende Antwort aus und senden Sie sie bis zum 30.06.2027\nan uns zurück. Teilen Sie uns mit, ob die Wohnung bereits unter einer anderen\nBeitragsnummer angemeldet ist, oder melden Sie die Wohnung an.\n\nMit freundlichen Grüßen\nIhr Beitragsservice"
+}

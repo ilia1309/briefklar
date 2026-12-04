@@ -1,0 +1,29 @@
+{
+  "category": "jobcenter",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-05-03"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-05-21"
+    }
+  ],
+  "relative": false,
+  "amounts": [],
+  "reply_needed": true,
+  "actions": [
+    [
+      "bank statement",
+      "statements"
+    ],
+    [
+      "rental",
+      "lease",
+      "tenancy"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Jobcenter Musterstadt · Agenturstraße 5 · 12345 Musterstadt\n\nFrau\nNino Beridze\nMusterstraße 12\n12345 Musterstadt\n                                                            Musterstadt, 03.05.2027\nBG-Nummer: 12345BG0011223\n\nAufforderung zur Mitwirkung\n\nSehr geehrte Frau Beridze,\n\nzur Prüfung Ihres Weiterbewilligungsantrags benötigen wir noch folgende Unterlagen:\n\n- Kontoauszüge der letzten drei Monate\n- den aktuellen Mietvertrag\n- die Nebenkostenabrechnung 2026\n\nBitte reichen Sie die Unterlagen bis zum 21.05.2027 ein. Wenn Sie die Unterlagen\nnicht einreichen, können die Leistungen ganz oder teilweise versagt werden\n(§ 66 SGB I).\n\nMit freundlichen Grüßen\nIhr Jobcenter Musterstadt"
+}

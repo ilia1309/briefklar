@@ -1,0 +1,21 @@
+{
+  "category": "finanzamt",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-01-12"
+    }
+  ],
+  "relative": false,
+  "amounts": [],
+  "reply_needed": false,
+  "actions": [
+    [
+      "keep",
+      "store",
+      "employer"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Bundeszentralamt für Steuern · 53221 Bonn\n\nFrau\nNino Beridze\nMusterstraße 12\n12345 Musterstadt\n                                                            12.01.2027\n\nMitteilung über Ihre Identifikationsnummer\n\nSehr geehrte Frau Beridze,\n\nwir teilen Ihnen Ihre steuerliche Identifikationsnummer mit: 12 345 678 901.\n\nDie Identifikationsnummer gilt lebenslang. Bitte bewahren Sie dieses Schreiben gut auf\nund geben Sie die Nummer Ihrem Arbeitgeber an, wenn Sie danach gefragt werden.\n\nSie müssen auf dieses Schreiben nicht antworten.\n\nMit freundlichen Grüßen\nBundeszentralamt für Steuern"
+}

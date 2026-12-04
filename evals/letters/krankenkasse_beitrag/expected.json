@@ -1,0 +1,26 @@
+{
+  "category": "krankenkasse",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-03-10"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-03-31"
+    }
+  ],
+  "relative": false,
+  "amounts": [
+    "96.50"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "pay",
+      "transfer"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Gesundheitskasse Musterstadt · Kassenstraße 3 · 12345 Musterstadt\n\nHerrn\nOleksandr Kovalenko\nLindenweg 7\n12345 Musterstadt\n                                                            10.03.2027\nVersichertennummer: K123456789\n\nBeitragsrückstand\n\nSehr geehrter Herr Kovalenko,\n\nfür Ihre studentische Krankenversicherung sind die Beiträge für Januar und Februar 2027\nnoch offen. Der Rückstand beträgt 2 x 48,25 Euro = 96,50 Euro.\n\nBitte überweisen Sie 96,50 Euro bis zum 31.03.2027. Sollten Sie bereits gezahlt haben,\nbetrachten Sie dieses Schreiben als gegenstandslos.\n\nBei weiterem Zahlungsverzug werden Säumniszuschläge erhoben.\n\nMit freundlichen Grüßen\nIhre Gesundheitskasse Musterstadt\n\nIBAN DE89 3704 0044 0532 0130 00 · Verwendungszweck: K123456789"
+}

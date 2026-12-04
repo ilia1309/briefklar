@@ -1,0 +1,30 @@
+{
+  "category": "jobcenter",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-04-19"
+    },
+    {
+      "kind": "appointment",
+      "date": "2027-05-03"
+    }
+  ],
+  "relative": false,
+  "amounts": [],
+  "reply_needed": false,
+  "actions": [
+    [
+      "appointment",
+      "attend",
+      "go to",
+      "come"
+    ],
+    [
+      "passport",
+      "id"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Jobcenter Musterstadt · Agenturstraße 5 · 12345 Musterstadt\n\nHerrn\nOleksandr Kovalenko\nLindenweg 7\n12345 Musterstadt\n                                                            Musterstadt, 19.04.2027\nBG-Nummer: 12345BG0067890\n\nEinladung\n\nSehr geehrter Herr Kovalenko,\n\nbitte kommen Sie am Montag, 03.05.2027, um 09:15 Uhr in das Jobcenter Musterstadt,\nAgenturstraße 5, Raum 1.12. Wir möchten mit Ihnen über Ihre berufliche Situation\nsprechen.\n\nBitte bringen Sie diese Einladung und Ihren Personalausweis oder Reisepass mit.\n\nRechtsfolgenbelehrung: Wenn Sie ohne wichtigen Grund nicht erscheinen, kann Ihr\nBürgergeld für drei Monate um 10 Prozent gemindert werden.\n\nMit freundlichen Grüßen\nIhr Jobcenter Musterstadt"
+}

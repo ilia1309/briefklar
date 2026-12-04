@@ -1,0 +1,26 @@
+{
+  "category": "university",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-02-18"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-03-01"
+    }
+  ],
+  "relative": false,
+  "amounts": [
+    "343.40"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "pay",
+      "transfer"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Universität Musterstadt · Studierendensekretariat · 12345 Musterstadt\n\nHerrn\nOleksandr Kovalenko\nLindenweg 7\n12345 Musterstadt\n                                                            Musterstadt, 18.02.2027\nMatrikelnummer: 3059876\n\nMahnung: Rückmeldung zum Sommersemester 2027\n\nSehr geehrter Herr Kovalenko,\n\ndie Rückmeldefrist ist am 15.02.2027 abgelaufen. Ihr Semesterbeitrag ist bei uns\nnoch nicht eingegangen.\n\nBitte überweisen Sie bis zum 01.03.2027 den Semesterbeitrag von 318,40 Euro und die\nSäumnisgebühr von 25,00 Euro, insgesamt 343,40 Euro.\n\nGeht der Betrag nicht fristgerecht ein, werden Sie zum Ende des Wintersemesters\nexmatrikuliert.\n\nMit freundlichen Grüßen\nStudierendensekretariat\n\nIBAN DE89 3704 0044 0532 0130 00 · Verwendungszweck: 3059876 SoSe27"
+}

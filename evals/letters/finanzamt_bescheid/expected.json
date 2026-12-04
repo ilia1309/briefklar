@@ -1,0 +1,26 @@
+{
+  "category": "finanzamt",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-03-10"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-04-14"
+    }
+  ],
+  "relative": true,
+  "amounts": [
+    "312.00"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "pay",
+      "transfer"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Finanzamt Musterstadt · Postfach 1100 · 12340 Musterstadt\n\nHerrn\nOleksandr Kovalenko\nLindenweg 7\n12345 Musterstadt\n                                                            Datum: 10.03.2027\nSteuernummer: 205/123/45678\n\nBescheid für 2025 über Einkommensteuer\n\nSehr geehrter Herr Kovalenko,\n\ndie Einkommensteuer für 2025 wird auf 1.842,00 Euro festgesetzt. Abzüglich der\neinbehaltenen Lohnsteuer von 1.530,00 Euro verbleibt eine Nachzahlung von 312,00 Euro.\n\nBitte zahlen Sie den Betrag von 312,00 Euro spätestens am 14.04.2027 unter Angabe\nder Steuernummer.\n\nRechtsbehelfsbelehrung: Der Bescheid kann mit dem Einspruch angefochten werden.\nDer Einspruch ist innerhalb eines Monats nach Bekanntgabe dieses Bescheids beim\nFinanzamt Musterstadt schriftlich oder elektronisch einzulegen.\n\nMit freundlichen Grüßen\nIhr Finanzamt Musterstadt\n\nBankverbindung: IBAN DE02 1203 0000 0000 2020 51"
+}

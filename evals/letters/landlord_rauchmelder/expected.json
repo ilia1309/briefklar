@@ -1,0 +1,26 @@
+{
+  "category": "landlord",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-05-20"
+    },
+    {
+      "kind": "appointment",
+      "date": "2027-06-18"
+    }
+  ],
+  "relative": false,
+  "amounts": [],
+  "reply_needed": false,
+  "actions": [
+    [
+      "access",
+      "home",
+      "key",
+      "neighbo"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Hausverwaltung Rheinblick GmbH · Uferweg 9 · 12345 Musterstadt\n\nAn alle Mieterinnen und Mieter\nLindenweg 7, 12345 Musterstadt\n                                                            Musterstadt, 20.05.2027\n\nWartung der Rauchmelder\n\nSehr geehrte Mieterinnen und Mieter,\n\ndie jährliche Wartung der Rauchmelder findet am Freitag, 18.06.2027, zwischen\n8:00 und 12:00 Uhr statt.\n\nBitte ermöglichen Sie dem Techniker den Zutritt zu Ihrer Wohnung. Wenn Sie nicht\nzu Hause sind, können Sie einen Schlüssel bei Ihren Nachbarn hinterlegen.\n\nMit freundlichen Grüßen\nHausverwaltung Rheinblick GmbH"
+}

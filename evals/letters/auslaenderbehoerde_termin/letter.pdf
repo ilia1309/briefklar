@@ -1,0 +1,62 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1116 >>
+stream
+BT /F1 10 Tf 14 TL 60 790 Td
+(Stadt Musterstadt · Ausländerbehörde · Rathausplatz 1 · 12345 Musterstadt) Tj T*
+() Tj T*
+(Herrn) Tj T*
+(Oleksandr Kovalenko) Tj T*
+(Lindenweg 7) Tj T*
+(12345 Musterstadt) Tj T*
+(                                                            Musterstadt, 15.03.2027) Tj T*
+(Aktenzeichen: 32.1-0815/27) Tj T*
+() Tj T*
+(Einladung zur Verlängerung Ihrer Aufenthaltserlaubnis) Tj T*
+() Tj T*
+(Sehr geehrter Herr Kovalenko,) Tj T*
+() Tj T*
+(Ihre Aufenthaltserlaubnis läuft am 30.04.2027 ab. Für die Verlängerung haben wir) Tj T*
+(für Sie folgenden Termin reserviert:) Tj T*
+() Tj T*
+(Montag, 12.04.2027, um 10:30 Uhr, Rathausplatz 1, Zimmer 204.) Tj T*
+() Tj T*
+(Bitte bringen Sie mit: Reisepass, ein biometrisches Passfoto, die aktuelle) Tj T*
+(Immatrikulationsbescheinigung und einen Nachweis über die Krankenversicherung.) Tj T*
+() Tj T*
+(Wenn Sie den Termin nicht wahrnehmen können, sagen Sie ihn bitte spätestens zwei) Tj T*
+(Werktage vorher ab.) Tj T*
+() Tj T*
+(Mit freundlichen Grüßen) Tj T*
+(Im Auftrag) Tj T*
+(Schulz) Tj T*
+() Tj T*
+(Synthetic test letter \(BriefKlar evals\)) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001409 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1506
+%%EOF

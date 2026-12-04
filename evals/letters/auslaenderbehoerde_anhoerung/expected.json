@@ -1,0 +1,30 @@
+{
+  "category": "auslaenderbehoerde",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-04-22"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-05-20"
+    }
+  ],
+  "relative": false,
+  "amounts": [],
+  "reply_needed": true,
+  "actions": [
+    [
+      "statement",
+      "respond",
+      "reply",
+      "written"
+    ],
+    [
+      "certificate",
+      "university"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Stadt Musterstadt · Ausländerbehörde · Rathausplatz 1 · 12345 Musterstadt\n\nFrau\nNino Beridze\nMusterstraße 12\n12345 Musterstadt\n                                                            Musterstadt, 22.04.2027\nAktenzeichen: 32.1-4711/27\n\nAnhörung nach § 28 Verwaltungsverfahrensgesetz\n\nSehr geehrte Frau Beridze,\n\nnach unseren Unterlagen haben Sie im Wintersemester 2026/27 keine Leistungsnachweise\nan der Universität Musterstadt erbracht. Wir prüfen daher, ob Ihre Aufenthaltserlaubnis\nzum Zweck des Studiums verlängert werden kann.\n\nSie haben Gelegenheit, sich bis zum 20.05.2027 schriftlich zu äußern. Bitte legen Sie\neine Bescheinigung der Universität über Ihren Studienverlauf vor.\n\nÄußern Sie sich nicht fristgerecht, entscheiden wir nach Aktenlage.\n\nMit freundlichen Grüßen\nIm Auftrag\nSchulz"
+}

@@ -1,0 +1,26 @@
+{
+  "category": "landlord",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-05-02"
+    },
+    {
+      "kind": "other",
+      "date": "2027-07-01"
+    }
+  ],
+  "relative": true,
+  "amounts": [
+    "184.37"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "pay",
+      "transfer"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Hausverwaltung Rheinblick GmbH · Uferweg 9 · 12345 Musterstadt\n\nHerrn\nOleksandr Kovalenko\nLindenweg 7\n12345 Musterstadt\n                                                            Musterstadt, 02.05.2027\nMieternummer: 4-112\n\nBetriebskostenabrechnung für das Jahr 2026\n\nSehr geehrter Herr Kovalenko,\n\nanbei erhalten Sie die Betriebskostenabrechnung für Ihre Wohnung (Lindenweg 7,\n2. OG links) für den Zeitraum 01.01.2026 bis 31.12.2026.\n\nIhre Kosten: 1.624,37 Euro. Ihre Vorauszahlungen: 1.440,00 Euro.\nEs ergibt sich eine Nachzahlung von 184,37 Euro.\n\nBitte überweisen Sie die Nachzahlung innerhalb von 30 Tagen nach Zugang dieses\nSchreibens. Ab dem 01.07.2027 beträgt Ihre monatliche Vorauszahlung 135,00 Euro\nstatt bisher 120,00 Euro.\n\nEinwendungen gegen die Abrechnung können Sie innerhalb von zwölf Monaten nach Zugang\ngeltend machen.\n\nMit freundlichen Grüßen\nHausverwaltung Rheinblick GmbH\n\nIBAN DE02 1203 0000 0000 2020 51 · Verwendungszweck: NK 2026 4-112"
+}

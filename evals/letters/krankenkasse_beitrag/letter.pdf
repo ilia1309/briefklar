@@ -1,0 +1,60 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1043 >>
+stream
+BT /F1 10 Tf 14 TL 60 790 Td
+(Gesundheitskasse Musterstadt · Kassenstraße 3 · 12345 Musterstadt) Tj T*
+() Tj T*
+(Herrn) Tj T*
+(Oleksandr Kovalenko) Tj T*
+(Lindenweg 7) Tj T*
+(12345 Musterstadt) Tj T*
+(                                                            10.03.2027) Tj T*
+(Versichertennummer: K123456789) Tj T*
+() Tj T*
+(Beitragsrückstand) Tj T*
+() Tj T*
+(Sehr geehrter Herr Kovalenko,) Tj T*
+() Tj T*
+(für Ihre studentische Krankenversicherung sind die Beiträge für Januar und Februar 2027) Tj T*
+(noch offen. Der Rückstand beträgt 2 x 48,25 Euro = 96,50 Euro.) Tj T*
+() Tj T*
+(Bitte überweisen Sie 96,50 Euro bis zum 31.03.2027. Sollten Sie bereits gezahlt haben,) Tj T*
+(betrachten Sie dieses Schreiben als gegenstandslos.) Tj T*
+() Tj T*
+(Bei weiterem Zahlungsverzug werden Säumniszuschläge erhoben.) Tj T*
+() Tj T*
+(Mit freundlichen Grüßen) Tj T*
+(Ihre Gesundheitskasse Musterstadt) Tj T*
+() Tj T*
+(IBAN DE89 3704 0044 0532 0130 00 · Verwendungszweck: K123456789) Tj T*
+() Tj T*
+(Synthetic test letter \(BriefKlar evals\)) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001336 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1433
+%%EOF

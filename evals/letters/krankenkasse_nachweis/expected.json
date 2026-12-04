@@ -1,0 +1,26 @@
+{
+  "category": "krankenkasse",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-03-18"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-04-15"
+    }
+  ],
+  "relative": false,
+  "amounts": [],
+  "reply_needed": true,
+  "actions": [
+    [
+      "enrol",
+      "enroll",
+      "immatrikulation",
+      "certificate"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Gesundheitskasse Musterstadt · Kassenstraße 3 · 12345 Musterstadt\n\nFrau\nNino Beridze\nMusterstraße 12\n12345 Musterstadt\n                                                            18.03.2027\nVersichertennummer: K987654321\n\nNachweis Ihrer Immatrikulation\n\nSehr geehrte Frau Beridze,\n\ndamit Sie weiter als Studentin versichert bleiben können, benötigen wir Ihre\nImmatrikulationsbescheinigung für das Sommersemester 2027.\n\nBitte senden Sie uns die Bescheinigung bis zum 15.04.2027 per Post oder laden Sie sie\nin unserer App hoch.\n\nLiegt uns der Nachweis nicht vor, müssen wir Sie als freiwilliges Mitglied versichern.\nDer Beitrag ist dann höher.\n\nMit freundlichen Grüßen\nIhre Gesundheitskasse Musterstadt"
+}

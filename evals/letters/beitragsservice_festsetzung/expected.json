@@ -1,0 +1,22 @@
+{
+  "category": "beitragsservice",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-05-05"
+    }
+  ],
+  "relative": true,
+  "amounts": [
+    "63.08"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "pay",
+      "transfer"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "ARD ZDF Deutschlandradio Beitragsservice · 50656 Köln\n\nHerrn\nOleksandr Kovalenko\nLindenweg 7\n12345 Musterstadt\n                                                            Köln, 05.05.2027\nBeitragsnummer: 456 789 123\n\nFestsetzungsbescheid\n\nSehr geehrter Herr Kovalenko,\n\nfür den Zeitraum 01.01.2027 bis 31.03.2027 setzen wir rückständige Rundfunkbeiträge\nin Höhe von 55,08 Euro fest. Zusätzlich wird ein Säumniszuschlag von 8,00 Euro fällig.\nDer Gesamtbetrag beträgt 63,08 Euro.\n\nBitte zahlen Sie den Gesamtbetrag innerhalb von zwei Wochen nach Bekanntgabe dieses\nBescheides.\n\nRechtsbehelfsbelehrung: Gegen diesen Bescheid kann innerhalb eines Monats nach\nBekanntgabe Widerspruch erhoben werden. Der Widerspruch ist schriftlich beim\nBeitragsservice einzulegen.\n\nMit freundlichen Grüßen\nIhr Beitragsservice\n\nBankverbindung: IBAN DE89 3704 0044 0532 0130 00 · Verwendungszweck: 456789123"
+}

@@ -1,0 +1,26 @@
+{
+  "category": "beitragsservice",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-03-01"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-03-15"
+    }
+  ],
+  "relative": false,
+  "amounts": [
+    "55.08"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "pay",
+      "transfer"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "ARD ZDF Deutschlandradio Beitragsservice · 50656 Köln\n\nFrau\nNino Beridze\nMusterstraße 12\n12345 Musterstadt\n                                                            Köln, 01.03.2027\nBeitragsnummer: 987 654 321\n\nZahlungserinnerung\n\nSehr geehrte Frau Beridze,\n\nfür den Zeitraum 01.10.2026 bis 31.12.2026 ist der Rundfunkbeitrag in Höhe von\n55,08 Euro noch nicht bei uns eingegangen.\n\nBitte überweisen Sie den offenen Betrag bis zum 15.03.2027 auf das unten genannte\nKonto. Geben Sie als Verwendungszweck Ihre Beitragsnummer an.\n\nGeht die Zahlung nicht fristgerecht ein, müssen wir die rückständigen Beiträge durch\neinen Festsetzungsbescheid festsetzen. Dabei wird ein Säumniszuschlag von 8,00 Euro\nfällig.\n\nWenn Sie BAföG erhalten, können Sie eine Befreiung von der Beitragspflicht beantragen.\n\nMit freundlichen Grüßen\nIhr Beitragsservice\n\nBankverbindung: IBAN DE89 3704 0044 0532 0130 00 · Verwendungszweck: 987654321"
+}

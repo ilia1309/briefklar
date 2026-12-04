@@ -1,0 +1,26 @@
+{
+  "category": "university",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-01-10"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-02-15"
+    }
+  ],
+  "relative": false,
+  "amounts": [
+    "318.40"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "pay",
+      "transfer"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Universität Musterstadt · Studierendensekretariat · 12345 Musterstadt\n\nFrau\nNino Beridze\nMusterstraße 12\n12345 Musterstadt\n                                                            Musterstadt, 10.01.2027\nMatrikelnummer: 3051234\n\nRückmeldung zum Sommersemester 2027\n\nSehr geehrte Frau Beridze,\n\ndie Rückmeldefrist für das Sommersemester 2027 endet am 15.02.2027.\n\nBitte überweisen Sie den Semesterbeitrag von 318,40 Euro bis zu diesem Datum.\nDer Beitrag enthält das Deutschlandsemesterticket und den Sozialbeitrag für das\nStudierendenwerk.\n\nWer sich nicht fristgerecht zurückmeldet, muss eine Säumnisgebühr von 25,00 Euro\nzahlen und kann exmatrikuliert werden.\n\nMit freundlichen Grüßen\nStudierendensekretariat\n\nIBAN DE89 3704 0044 0532 0130 00 · Verwendungszweck: 3051234 SoSe27"
+}

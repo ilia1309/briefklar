@@ -1,0 +1,65 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1295 >>
+stream
+BT /F1 10 Tf 14 TL 60 790 Td
+(Hausverwaltung Rheinblick GmbH · Uferweg 9 · 12345 Musterstadt) Tj T*
+() Tj T*
+(Herrn) Tj T*
+(Oleksandr Kovalenko) Tj T*
+(Lindenweg 7) Tj T*
+(12345 Musterstadt) Tj T*
+(                                                            Musterstadt, 02.05.2027) Tj T*
+(Mieternummer: 4-112) Tj T*
+() Tj T*
+(Betriebskostenabrechnung für das Jahr 2026) Tj T*
+() Tj T*
+(Sehr geehrter Herr Kovalenko,) Tj T*
+() Tj T*
+(anbei erhalten Sie die Betriebskostenabrechnung für Ihre Wohnung \(Lindenweg 7,) Tj T*
+(2. OG links\) für den Zeitraum 01.01.2026 bis 31.12.2026.) Tj T*
+() Tj T*
+(Ihre Kosten: 1.624,37 Euro. Ihre Vorauszahlungen: 1.440,00 Euro.) Tj T*
+(Es ergibt sich eine Nachzahlung von 184,37 Euro.) Tj T*
+() Tj T*
+(Bitte überweisen Sie die Nachzahlung innerhalb von 30 Tagen nach Zugang dieses) Tj T*
+(Schreibens. Ab dem 01.07.2027 beträgt Ihre monatliche Vorauszahlung 135,00 Euro) Tj T*
+(statt bisher 120,00 Euro.) Tj T*
+() Tj T*
+(Einwendungen gegen die Abrechnung können Sie innerhalb von zwölf Monaten nach Zugang) Tj T*
+(geltend machen.) Tj T*
+() Tj T*
+(Mit freundlichen Grüßen) Tj T*
+(Hausverwaltung Rheinblick GmbH) Tj T*
+() Tj T*
+(IBAN DE02 1203 0000 0000 2020 51 · Verwendungszweck: NK 2026 4-112) Tj T*
+() Tj T*
+(Synthetic test letter \(BriefKlar evals\)) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001588 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1685
+%%EOF
