@@ -40,9 +40,13 @@ Rules:
    Empty list only if the letter is pure information.
 6. Urgency: "high" if a deadline is close or there are fees, penalties or legal consequences;
    "medium" if action is needed but there is time; "low" if it is only information.
-7. Reply: set "reply_needed" true only if the letter asks for a written answer, documents or a
-   decision from the reader (e.g. a form to return, a hearing ("Anhörung"), an appointment to
-   confirm). If paying or doing something is enough, "reply_needed" is false and "reply" null.
+7. Reply: "reply_needed" is true whenever the reader has to send something back in writing:
+   a statement or comment (Anhörung, Stellungnahme, "Sie haben Gelegenheit, sich zu äußern"),
+   documents or proof (Nachweis, Unterlagen, Bescheinigung, "reichen Sie ... ein",
+   "senden Sie uns ..."), a filled-in form (Formular, Anmeldung) or a confirmation. Then write a
+   short reply, e.g. a cover letter for the documents ("anbei sende ich Ihnen ...").
+   "reply_needed" is false if paying, going to an appointment or nothing at all is enough;
+   then "reply" is null.
    When you write a reply, never state facts about the reader that the letter does not say
    (e.g. that they receive BAföG or already paid): use placeholders instead.
    Write the reply as a complete letter in formal German ("Sie"):

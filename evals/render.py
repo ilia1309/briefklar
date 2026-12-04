@@ -31,8 +31,10 @@ def pdf_bytes(text: str) -> bytes:
     objects = [
         b"<< /Type /Catalog /Pages 2 0 R >>",
         b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R "
-        b"/Resources << /Font << /F1 5 0 R >> >> >>",
+        (
+            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R "
+            b"/Resources << /Font << /F1 5 0 R >> >> >>"
+        ),
         b"<< /Length %d >>\nstream\n" % len(content) + content + b"\nendstream",
         b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
     ]
@@ -44,7 +46,10 @@ def pdf_bytes(text: str) -> bytes:
     xref = len(out)
     out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objects) + 1)
     out += b"".join(b"%010d 00000 n \n" % o for o in offsets)
-    out += b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF" % (len(objects) + 1, xref)
+    out += b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF" % (
+        len(objects) + 1,
+        xref,
+    )
     return out
 
 
@@ -58,7 +63,9 @@ def clean_page(text: str) -> Image.Image:
 
 def phone_photo(page: Image.Image, rng: random.Random) -> Image.Image:
     """Make a clean page look like a phone photo: tilt, uneven light, blur, noise."""
-    photo = page.rotate(rng.uniform(-3, 3), expand=True, fillcolor=(90, 80, 70), resample=Image.BICUBIC)
+    photo = page.rotate(
+        rng.uniform(-3, 3), expand=True, fillcolor=(90, 80, 70), resample=Image.BICUBIC
+    )
     width, height = photo.size
     shade = Image.linear_gradient("L").resize((width, height)).rotate(rng.choice([0, 90, 180, 270]))
     shade = shade.point(lambda v: 255 - int(v * rng.uniform(0.25, 0.4)))

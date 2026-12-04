@@ -1,0 +1,264 @@
+[
+ {
+  "id": "widerspruch",
+  "title": "Objection (Widerspruch / Einspruch)",
+  "description": "Object to a decision (Bescheid), e.g. a fee, tax assessment or refusal.",
+  "instruction": "Schreibe einen fristwahrenden Widerspruch gegen den genannten Bescheid. Wenn eine Begründung angegeben ist, nimm sie sachlich auf; sonst kündige an, dass die Begründung nachgereicht wird. Bitte um eine schriftliche Eingangsbestätigung. Bei einem Steuerbescheid heißt der Rechtsbehelf 'Einspruch' statt 'Widerspruch'.",
+  "fields": [
+   {
+    "name": "recipient",
+    "label": "Who is the letter to? (authority/company)",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "reference",
+    "label": "Reference number (Aktenzeichen, customer no.)",
+    "required": false,
+    "multiline": false
+   },
+   {
+    "name": "decision",
+    "label": "Which decision? (title and date)",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "reason",
+    "label": "Why do you object? (any language)",
+    "required": false,
+    "multiline": true
+   }
+  ]
+ },
+ {
+  "id": "fristverlaengerung",
+  "title": "Deadline extension (Fristverlängerung)",
+  "description": "Ask for more time to reply, pay or send documents.",
+  "instruction": "Bitte höflich um eine Verlängerung der genannten Frist bis zum gewünschten Datum und nenne kurz den Grund.",
+  "fields": [
+   {
+    "name": "recipient",
+    "label": "Who is the letter to? (authority/company)",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "reference",
+    "label": "Reference number (Aktenzeichen, customer no.)",
+    "required": false,
+    "multiline": false
+   },
+   {
+    "name": "deadline",
+    "label": "Current deadline",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "new_deadline",
+    "label": "New deadline you ask for",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "reason",
+    "label": "Reason (any language)",
+    "required": false,
+    "multiline": true
+   }
+  ]
+ },
+ {
+  "id": "ratenzahlung",
+  "title": "Payment plan (Ratenzahlung)",
+  "description": "Ask to pay an amount in monthly instalments.",
+  "instruction": "Bitte um Ratenzahlung für den genannten Betrag mit der angegebenen monatlichen Rate. Erkläre kurz die finanzielle Situation und bitte um schriftliche Bestätigung.",
+  "fields": [
+   {
+    "name": "recipient",
+    "label": "Who is the letter to? (authority/company)",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "reference",
+    "label": "Reference number (Aktenzeichen, customer no.)",
+    "required": false,
+    "multiline": false
+   },
+   {
+    "name": "amount",
+    "label": "Total amount (EUR)",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "monthly",
+    "label": "Monthly amount you can pay (EUR)",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "reason",
+    "label": "Your situation (any language)",
+    "required": false,
+    "multiline": true
+   }
+  ]
+ },
+ {
+  "id": "rundfunk_befreiung",
+  "title": "Licence fee exemption (Rundfunkbeitrag)",
+  "description": "Cover letter for an exemption request, e.g. because you receive BAföG.",
+  "instruction": "Schreibe an den ARD ZDF Deutschlandradio Beitragsservice: Antrag auf Befreiung von der Rundfunkbeitragspflicht aus dem genannten Grund ab dem genannten Datum. Erwähne, dass der Nachweis (z. B. BAföG-Bescheid) beiliegt.",
+  "fields": [
+   {
+    "name": "contribution_number",
+    "label": "Beitragsnummer (if you have one)",
+    "required": false,
+    "multiline": false
+   },
+   {
+    "name": "basis",
+    "label": "Reason (e.g. BAföG)",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "since",
+    "label": "Since when?",
+    "required": true,
+    "multiline": false
+   }
+  ]
+ },
+ {
+  "id": "kuendigung",
+  "title": "Cancellation (Kündigung)",
+  "description": "Cancel a contract: gym, phone, internet, insurance.",
+  "instruction": "Kündige den genannten Vertrag fristgerecht zum genannten Termin, sonst zum nächstmöglichen Zeitpunkt. Bitte um schriftliche Bestätigung der Kündigung mit Datum.",
+  "fields": [
+   {
+    "name": "recipient",
+    "label": "Who is the letter to? (authority/company)",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "contract",
+    "label": "Which contract?",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "reference",
+    "label": "Reference number (Aktenzeichen, customer no.)",
+    "required": false,
+    "multiline": false
+   },
+   {
+    "name": "end_date",
+    "label": "End date (empty = as soon as possible)",
+    "required": false,
+    "multiline": false
+   }
+  ]
+ },
+ {
+  "id": "terminanfrage",
+  "title": "Appointment request (Terminanfrage)",
+  "description": "Ask an office for an appointment.",
+  "instruction": "Bitte höflich um einen Termin für das genannte Anliegen und nenne die angegebenen Zeiten, zu denen die Person verfügbar ist.",
+  "fields": [
+   {
+    "name": "recipient",
+    "label": "Who is the letter to? (authority/company)",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "reference",
+    "label": "Reference number (Aktenzeichen, customer no.)",
+    "required": false,
+    "multiline": false
+   },
+   {
+    "name": "purpose",
+    "label": "What is it about?",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "availability",
+    "label": "When are you available?",
+    "required": false,
+    "multiline": false
+   }
+  ]
+ },
+ {
+  "id": "adressaenderung",
+  "title": "Change of address (Adressänderung)",
+  "description": "Tell an office or company your new address.",
+  "instruction": "Teile die neue Anschrift ab dem genannten Datum mit und bitte darum, sie für alle weiteren Schreiben zu verwenden.",
+  "fields": [
+   {
+    "name": "recipient",
+    "label": "Who is the letter to? (authority/company)",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "reference",
+    "label": "Reference number (Aktenzeichen, customer no.)",
+    "required": false,
+    "multiline": false
+   },
+   {
+    "name": "old_address",
+    "label": "Old address",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "new_address",
+    "label": "New address",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "move_date",
+    "label": "Moving date",
+    "required": true,
+    "multiline": false
+   }
+  ]
+ },
+ {
+  "id": "generic",
+  "title": "Other formal letter",
+  "description": "Describe what you want to say, get a formal German letter.",
+  "instruction": "Formuliere das Anliegen der Person als sachlichen, höflichen Brief.",
+  "fields": [
+   {
+    "name": "recipient",
+    "label": "Who is the letter to? (authority/company)",
+    "required": true,
+    "multiline": false
+   },
+   {
+    "name": "reference",
+    "label": "Reference number (Aktenzeichen, customer no.)",
+    "required": false,
+    "multiline": false
+   },
+   {
+    "name": "request",
+    "label": "What do you want to say? (any language)",
+    "required": true,
+    "multiline": true
+   }
+  ]
+ }
+]

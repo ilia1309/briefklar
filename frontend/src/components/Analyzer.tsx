@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Sample } from "@/demo/samples";
 import { analyzeLetter, type ApiError, type LetterAnalysis, type Mode } from "@/lib/api";
+import { DEMO_MODE, REPO_URL } from "@/lib/config";
 import { AnalysisView } from "./AnalysisView";
 import { LanguagePicker, ModePicker } from "./LanguagePicker";
+import { SampleLetters } from "./SampleLetters";
 import { buttonClass, ErrorBox, secondaryButtonClass } from "./ui";
 
 const MAX_FILES = 5;
@@ -42,14 +45,26 @@ export function Analyzer() {
     else setFiles((old) => [...old.filter((f) => f.type !== "application/pdf"), ...added].slice(0, MAX_FILES));
   }
 
+  function showResult(analysis: LetterAnalysis) {
+    setResult(analysis);
+    setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
+  }
+
+  async function pickSample(sample: Sample) {
+    setError(null);
+    if (DEMO_MODE) return showResult(sample.analysis);
+    const blob = await (await fetch(sample.image)).blob();
+    setResult(null);
+    setFiles([new File([blob], `${sample.id}.jpg`, { type: "image/jpeg" })]);
+  }
+
   async function submit() {
     setBusy(true);
     setElapsed(0);
     setError(null);
     setResult(null);
     try {
-      setResult(await analyzeLetter(files, lang, mode));
-      setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
+      showResult(await analyzeLetter(files, lang, mode));
     } catch (e) {
       setError((e as ApiError).message);
     } finally {
@@ -58,6 +73,21 @@ export function Analyzer() {
   }
 
   const step = [...STEPS].reverse().find(([after]) => elapsed >= after)![1];
+
+  if (DEMO_MODE) {
+    return (
+      <div className="space-y-6">
+        <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+          <p className="rounded-lg bg-blue-50 p-3 text-sm text-blue-900">
+            This is a demo with precomputed results. The real app runs the AI model locally (free,
+            private), so uploads are off here. <a className="underline" href={REPO_URL}>Run it yourself</a>.
+          </p>
+          <SampleLetters onPick={pickSample} />
+        </div>
+        <div ref={resultRef}>{result && <AnalysisView result={result} />}</div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -104,6 +134,8 @@ export function Analyzer() {
             ))}
           </ul>
         )}
+
+        <SampleLetters onPick={pickSample} />
 
         <div className="grid gap-4 sm:grid-cols-2">
           <LanguagePicker value={lang} onChange={setLang} />

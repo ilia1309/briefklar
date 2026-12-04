@@ -5,7 +5,7 @@ install:
 	cd frontend && pnpm install
 
 lint:
-	cd backend && uv run ruff check . && uv run ruff format --check .
+	cd backend && uv run ruff check . ../evals && uv run ruff format --check . ../evals
 	cd frontend && pnpm lint
 
 format:

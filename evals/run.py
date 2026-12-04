@@ -67,7 +67,10 @@ def score(letter_id: str, variant: str, expected: dict, result: LetterAnalysis) 
 
     amounts = {m.amount for m in result.money}
     wanted_amounts = {Decimal(a) for a in expected["amounts"]}
-    s.amounts_expected, s.amounts_found = len(wanted_amounts), len(wanted_amounts & amounts)
+    s.amounts_expected, s.amounts_found = (
+        len(wanted_amounts),
+        len(wanted_amounts & amounts),
+    )
     if not wanted_amounts:
         s.unexpected_money = len(amounts)
 
@@ -112,15 +115,18 @@ def summarize(scores: list[Score]) -> dict[str, str]:
 
 
 def print_table(rows: list[Score]) -> None:
-    print(f"{'letter':32} {'var':5} {'date':5} {'inv':3} {'amt':5} {'cat':3} {'rep':3} {'act':5} {'s':>4}")
+    columns = ["date ", "inv", "amt  ", "cat", "rep", "act  "]
+    print(f"{'letter':32} {'var':5} {' '.join(columns)} {'s':>4}")
     for s in rows:
         if s.error:
             print(f"{s.letter:32} {s.variant:5} ERROR {s.error}")
             continue
+        mark = {True: "✓", False: "✗"}
         print(
-            f"{s.letter:32} {s.variant:5} {s.dates_found}/{s.dates_expected}   {s.invented_dates:<3} "
-            f"{s.amounts_found}/{s.amounts_expected}   {'✓' if s.category_ok else '✗':3} "
-            f"{'✓' if s.reply_ok else '✗':3} {s.actions_found}/{s.actions_expected}   {s.latency_s:4.0f}"
+            f"{s.letter:32} {s.variant:5} {s.dates_found}/{s.dates_expected}   "
+            f"{s.invented_dates:<3} {s.amounts_found}/{s.amounts_expected}   "
+            f"{mark[s.category_ok]:3} {mark[s.reply_ok]:3} "
+            f"{s.actions_found}/{s.actions_expected}   {s.latency_s:4.0f}"
         )
 
 
@@ -154,7 +160,10 @@ def main() -> None:
             s = score(letter_id, variant, expected, result)
             scores.append(s)
             with run_file.open("a") as f:
-                f.write(json.dumps({"score": asdict(s), "analysis": result.model_dump(mode="json")}) + "\n")
+                f.write(
+                    json.dumps({"score": asdict(s), "analysis": result.model_dump(mode="json")})
+                    + "\n"
+                )
             print(f"{letter_id} {variant}: {s.latency_s:.0f}s", flush=True)
 
     print()
@@ -168,10 +177,17 @@ def main() -> None:
         if not results.exists():
             header = ["date", "model", "prompt", "variant", "lang", *summary]
             results.write_text(
-                "# Eval results\n\nOne row per run of `evals/run.py --record`. See evals/README.md.\n\n"
+                "# Eval results\n\n"
+                "One row per run of `evals/run.py --record`. See evals/README.md.\n\n"
                 f"| {' | '.join(header)} |\n|{'---|' * len(header)}\n"
             )
-        row = [time.strftime("%Y-%m-%d"), args.model, PROMPT_VERSION, args.variant, args.lang]
+        row = [
+            time.strftime("%Y-%m-%d"),
+            args.model,
+            PROMPT_VERSION,
+            args.variant,
+            args.lang,
+        ]
         with results.open("a") as f:
             f.write(f"| {' | '.join([*row, *summary.values()])} |\n")
 

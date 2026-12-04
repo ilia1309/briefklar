@@ -115,20 +115,28 @@ Open for Phase 2: Georgian (e.g. analyse in English, then translate with a model
 - **Done when:** baseline + model comparison recorded; best model set as default.
 
 ### Phase 3: API
-- [ ] `POST /analyze` (multipart `files[]`, `lang`, `model`) → `LetterAnalysis`
-- [ ] Validation (magic bytes, size, page/image count, language whitelist), error schema `{error: {code, message}}`
-- [ ] `slowapi` per-IP limit, request-ID middleware, content-free logging
-- [ ] Long-running request handling (local inference is slow): background job + polling, or streaming progress (decide in phase 3)
-- [ ] Tests with `FakeBackend` via FastAPI dependency override; OpenAPI → TypeScript types
+- [x] `POST /analyze` (multipart `files[]`, `lang`, `mode` = quality | fast) → `LetterAnalysis`
+- [x] Validation (magic bytes, size, page/image count, language whitelist), error schema `{error: {code, message}}`
+- [x] `slowapi` per-IP limit, request-ID middleware, content-free logging
+- [x] Long-running request handling: decided on a plain synchronous request + one-slot queue (see below)
+- [x] Tests with `FakeBackend` via FastAPI dependency override; OpenAPI → TypeScript types (done in Phase 4)
 - **Done when:** `curl -F files=@letter.pdf -F lang=en localhost:8000/analyze` works.
 
+**Phase 3 summary**
+- Endpoints: `GET /health`, `GET /languages`, `POST /analyze`. Errors are always `{error: {code, message}}`: 400 `invalid_file`, 413 `file_too_large`, 422 `unsupported_language` / `invalid_request`, 429 `rate_limited`, 502 `model_error`, 503 `busy`.
+- Decision (long requests): no job queue/polling. One analysis takes 20–60 s, and Ollama handles one request at a time anyway, so an `asyncio.Semaphore(1)` serialises model calls and a waiting request gets 503 `busy` after `QUEUE_TIMEOUT_S` (120 s). The blocking model call runs in a thread pool so the server stays responsive. Simpler, and nothing has to be stored between requests (privacy rule).
+- Logs (structlog, JSON): request ID, method, path, status, ms, model, page count, language, latency, tokens, dropped dates. Never letter content.
+- New deps: `structlog`, `slowapi`, `python-multipart`, `httpx2` (dev). All free/open source.
+- Run: `make dev-backend`, then `curl -F files=@evals/letters/finanzamt_bescheid/letter.pdf -F lang=en localhost:8000/analyze`. Docs at `localhost:8000/docs`.
+- Python notes: `Annotated[Settings, Depends(get_settings)]` is FastAPI dependency injection: FastAPI calls `get_settings()` and passes the result, and tests swap it via `app.dependency_overrides`. `async def` routes run on the event loop, so the slow model call is moved to a thread with `run_in_threadpool`. `asyncio.wait_for(sem.acquire(), timeout)` is a queue with a timeout in one line.
+
 ### Phase 4: Web app + templates
-- [ ] Upload (drag & drop, phone camera `capture="environment"`, multi-photo), language picker, progress indicator
-- [ ] Result page with all sections, copy buttons, `.ics` calendar export for deadlines
-- [ ] Reply download as `.docx` + `.pdf` (DIN 5008)
-- [ ] Templates: Widerspruch, Fristverlängerung, Ratenzahlung, Rundfunkbeitrag-Befreiung, Kündigung, Terminanfrage, Adressänderung, generic (form → LLM fills → Python checks placeholders)
-- [ ] Disclaimer on every result; Impressum/Datenschutz placeholder pages
-- [ ] Mobile-first, tested at 375 px
+- [x] Upload (drag & drop, phone camera `capture="environment"`, multi-photo), language picker, progress indicator
+- [x] Result page with all sections, copy buttons, `.ics` calendar export for deadlines
+- [x] Reply download as `.docx` + `.pdf` (DIN 5008)
+- [x] Templates: Widerspruch, Fristverlängerung, Ratenzahlung, Rundfunkbeitrag-Befreiung, Kündigung, Terminanfrage, Adressänderung, generic (form → LLM fills → Python checks placeholders)
+- [x] Disclaimer on every result; Impressum/Datenschutz placeholder pages
+- [x] Mobile-first, tested at 375 px (no horizontal overflow)
 
 ### Phase 5: Portfolio launch (free)
 - [ ] Dockerfiles + `docker-compose.yml` (backend, frontend, Ollama) → one-command local run

@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { draftFromTemplate, getTemplates, type ApiError, type DraftResult, type Mode, type Template } from "@/lib/api";
+import { DEMO_TEMPLATES } from "@/demo/samples";
+import { DEMO_MODE } from "@/lib/config";
 import { LanguagePicker } from "./LanguagePicker";
 import { ReplyEditor } from "./ReplyEditor";
 import { buttonClass, ErrorBox, inputClass, Section } from "./ui";
 
 export function TemplateDrafter() {
-  const [templates, setTemplates] = useState<Template[]>([]);
+  const [templates, setTemplates] = useState<Template[]>(DEMO_MODE ? DEMO_TEMPLATES : []);
   const [selected, setSelected] = useState<Template | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
   const [lang, setLang] = useState("en");
@@ -17,7 +19,7 @@ export function TemplateDrafter() {
   const mode: Mode = "quality";
 
   useEffect(() => {
-    getTemplates().then(setTemplates).catch((e: ApiError) => setError(e.message));
+    if (!DEMO_MODE) getTemplates().then(setTemplates).catch((e: ApiError) => setError(e.message));
   }, []);
 
   function choose(template: Template) {
@@ -70,7 +72,10 @@ export function TemplateDrafter() {
               </label>
             ))}
             <LanguagePicker value={lang} onChange={setLang} />
-            <button type="submit" className={buttonClass} disabled={busy}>
+            {DEMO_MODE && (
+              <p className="text-sm text-slate-600">Writing letters needs the local AI model, so it is off in this demo.</p>
+            )}
+            <button type="submit" className={buttonClass} disabled={busy || DEMO_MODE}>
               {busy ? "Writing the letter…" : "Write my letter"}
             </button>
           </form>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getLanguages, type Language } from "@/lib/api";
+import { DEMO_MODE } from "@/lib/config";
 import { inputClass } from "./ui";
 
 const FALLBACK: Language[] = [{ code: "en", name: "English" }];
@@ -9,6 +10,7 @@ const FALLBACK: Language[] = [{ code: "en", name: "English" }];
 export function LanguagePicker({ value, onChange }: { value: string; onChange: (code: string) => void }) {
   const [languages, setLanguages] = useState<Language[]>(FALLBACK);
   useEffect(() => {
+    if (DEMO_MODE) return;
     getLanguages().then(setLanguages).catch(() => setLanguages(FALLBACK));
   }, []);
   return (

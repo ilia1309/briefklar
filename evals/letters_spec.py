@@ -207,8 +207,17 @@ Mit freundlichen Grüßen
 Im Auftrag
 Schulz""",
         category="auslaenderbehoerde",
-        dates=[("letter_date", "2027-03-15"), ("appointment", "2027-04-12"), ("other", "2027-04-30")],
-        actions=[["passport"], ["photo"], ["enrol", "enroll", "immatrikulation"], ["insurance"]],
+        dates=[
+            ("letter_date", "2027-03-15"),
+            ("appointment", "2027-04-12"),
+            ("other", "2027-04-30"),
+        ],
+        actions=[
+            ["passport"],
+            ["photo"],
+            ["enrol", "enroll", "immatrikulation"],
+            ["insurance"],
+        ],
     ),
     Letter(
         id="auslaenderbehoerde_anhoerung",
@@ -237,7 +246,10 @@ Schulz""",
         category="auslaenderbehoerde",
         dates=[("letter_date", "2027-04-22"), ("due_date", "2027-05-20")],
         reply_needed=True,
-        actions=[["statement", "respond", "reply", "written"], ["certificate", "university"]],
+        actions=[
+            ["statement", "respond", "reply", "written"],
+            ["certificate", "university"],
+        ],
     ),
     Letter(
         id="krankenkasse_beitrag",
@@ -333,7 +345,7 @@ IBAN DE02 1203 0000 0000 2020 51 · Verwendungszweck: NK 2026 4-112""",
     ),
     Letter(
         id="landlord_rauchmelder",
-        text=f"""Hausverwaltung Rheinblick GmbH · Uferweg 9 · 12345 Musterstadt
+        text="""Hausverwaltung Rheinblick GmbH · Uferweg 9 · 12345 Musterstadt
 
 An alle Mieterinnen und Mieter
 Lindenweg 7, 12345 Musterstadt
@@ -526,7 +538,11 @@ Zustimmung als erteilt.
 Mit freundlichen Grüßen
 Ihre Musterbank AG""",
         category="bank",
-        dates=[("letter_date", "2027-04-15"), ("other", "2027-07-01"), ("due_date", "2027-06-30")],
+        dates=[
+            ("letter_date", "2027-04-15"),
+            ("other", "2027-07-01"),
+            ("due_date", "2027-06-30"),
+        ],
         amounts=["4.90"],
         actions=[["enrol", "enroll", "immatrikulation", "certificate", "object", "cancel"]],
     ),
