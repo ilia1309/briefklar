@@ -60,8 +60,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     ollama_host: str = "http://localhost:11434"
-    model_name: str = "qwen2.5vl:7b"
-    fast_model_name: str = "qwen2.5vl:3b"
+    model_name: str = "qwen3-vl:8b-instruct"
+    fast_model_name: str = "qwen3-vl:4b-instruct"
     max_upload_mb: int = 10
     max_pages: int = 5
     log_level: str = "INFO"

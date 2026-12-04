@@ -31,7 +31,8 @@ docs/
 ## Commands
 Run from repo root unless noted (Makefile added in phase 0).
 - `make lint`: `ruff check` + `ruff format --check` (backend), `pnpm lint` (frontend)
-- `make test`: `cd backend && uv run pytest`
+- `make test`: `cd backend && uv run pytest` (add `--local-llm` to also run real-model tests; needs Ollama)
+- Sample letter: `uv run --project backend python evals/make_sample_letter.py`
 - `make dev-backend`: `uv run uvicorn briefklar.api.main:app --reload`
 - `make dev-frontend`: `cd frontend && pnpm dev`
 - CLI: `cd backend && uv run python -m briefklar analyze PATH --lang en [--model NAME]` (needs `ollama serve` running)

@@ -29,11 +29,27 @@ Everything runs **locally with open-source models** (via [Ollama](https://ollama
 
 ## Setup
 
-Requirements: [uv](https://docs.astral.sh/uv/), Node.js 20+, [pnpm](https://pnpm.io), make.
+Requirements: [uv](https://docs.astral.sh/uv/), Node.js 20+, [pnpm](https://pnpm.io), make, [Ollama](https://ollama.com).
 
 ```bash
 make install
 cp backend/.env.example backend/.env
+```
+
+Start Ollama and download the default model (about 6 GB, one time):
+
+```bash
+brew install ollama && brew services start ollama
+```
+
+```bash
+ollama pull qwen3-vl:8b-instruct
+```
+
+Analyze a letter from the command line (a synthetic sample is in `evals/letters/`):
+
+```bash
+cd backend && uv run python -m briefklar analyze ../evals/letters/beitragsservice_reminder/letter.png --lang en
 ```
 
 Run the backend (http://localhost:8000/health, API docs at /docs):
