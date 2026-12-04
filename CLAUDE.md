@@ -4,9 +4,9 @@ Assistant that explains German official letters (photo/PDF) in the user's langua
 
 ## Working with Ilia
 - CS student; strong in C#/C++/JS, **learning Python**. In each phase summary, add 1–2 line explanations of Python features used (type hints, Pydantic, async, decorators, context managers, FastAPI DI). Keep code comments short.
-- One phase at a time. End of phase: run lint + tests, summarize, give exact run commands, commit, **stop and wait**.
+- Phases run back to back **without stopping or asking** (Ilia's call, 2026-12-04). End of each phase: run lint + tests, commit, push, and write the summary (with run commands) into the phase's section of PLAN.md. Pick sensible free defaults instead of asking. Steps that need Ilia's accounts (deploys, bot tokens) are prepared but left for Ilia.
 - **€0 budget** (CV/portfolio project): never introduce paid APIs, services or hosting. Free/open-source only.
-- Ask before: new dependencies not listed in PLAN.md, architecture changes, large downloads (models). Small things: pick a default and mention it.
+- New dependencies, architecture changes, model downloads: decide, keep it minimal and free, and list each one in the phase summary.
 - Small commits with clear messages. Never commit `.env`, API keys, or real letters.
 
 ## Layout
@@ -32,7 +32,7 @@ docs/
 Run from repo root unless noted (Makefile added in phase 0).
 - `make lint`: `ruff check` + `ruff format --check` (backend), `pnpm lint` (frontend)
 - `make test`: `cd backend && uv run pytest` (add `--local-llm` to also run real-model tests; needs Ollama)
-- Sample letter: `uv run --project backend python evals/make_sample_letter.py`
+- Synthetic letters (PDF + phone photo): `uv run --project backend python evals/render.py`
 - `make dev-backend`: `uv run uvicorn briefklar.api.main:app --reload`
 - `make dev-frontend`: `cd frontend && pnpm dev`
 - CLI: `cd backend && uv run python -m briefklar analyze PATH --lang en [--model NAME]` (needs `ollama serve` running)

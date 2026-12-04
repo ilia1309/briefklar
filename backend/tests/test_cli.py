@@ -8,7 +8,7 @@ from briefklar import __main__ as cli
 from tests.helpers import FakeBackend, make_image
 
 runner = CliRunner()
-SAMPLE_LETTER = Path(__file__).parents[2] / "evals/letters/beitragsservice_reminder/letter.png"
+SAMPLE_LETTER = Path(__file__).parents[2] / "evals/letters/beitragsservice_reminder/photo.jpg"
 
 
 @pytest.fixture

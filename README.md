@@ -49,7 +49,7 @@ ollama pull qwen3-vl:8b-instruct
 Analyze a letter from the command line (a synthetic sample is in `evals/letters/`):
 
 ```bash
-cd backend && uv run python -m briefklar analyze ../evals/letters/beitragsservice_reminder/letter.png --lang en
+cd backend && uv run python -m briefklar analyze ../evals/letters/beitragsservice_reminder/photo.jpg --lang en
 ```
 
 Run the backend (http://localhost:8000/health, API docs at /docs):
