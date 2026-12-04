@@ -1,0 +1,151 @@
+# BriefKlar: Project Plan
+
+> Status: **draft v2, waiting for approval** (2026-12-04)
+> Brief: explain German official letters to international students/expats in their language and draft a formal German reply.
+> **Constraint: €0 budget.** Portfolio/CV project. No paid APIs, no paid hosting, no paid services.
+
+---
+
+## 1. Key decisions
+
+| # | Decision | Choice | Why |
+|---|---|---|---|
+| D1 | Monorepo layout | `backend/`, `frontend/`, `evals/`, `docs/` | As in brief |
+| D2 | Python | 3.12 managed by `uv` (system has 3.15; uv installs 3.12 per project, free) | Stable, all libs support it |
+| D3 | Package layout | `backend/src/briefklar/` (src layout), run as `python -m briefklar` | Standard packaging, no accidental CWD imports |
+| D4 | **LLM runtime** | **Local models via Ollama** (free, open source) on your M5 / 16 GB. Python lib `ollama` | €0, and nothing leaves the machine: the privacy story becomes "your letter never leaves your computer" |
+| D5 | **Provider-agnostic LLM layer** | `LLMBackend` protocol (`analyze(images, text, schema) -> result + usage`). Implementations: `OllamaBackend` (real), `FakeBackend` (tests). A hosted backend (Claude, etc.) is one extra file later if you ever get credits; **not built now** | Clean architecture, testable, and swapping models is a talking point in interviews |
+| D6 | Model choice | Pick the best **vision** model that fits 16 GB RAM (≈ 7–12B params, 4-bit). Shortlist 2–3 candidates in Phase 1, choose by **eval scores** in Phase 2. Model name in config. A smaller text model is the "fast mode" | Decided by data, not by guessing |
+| D7 | Structured output | Ollama `format=<JSON schema>` generated from the Pydantic model (`LetterAnalysis.model_json_schema()`), then `model_validate_json()`. On validation failure: one repair retry, then a clear error | Constrained decoding gives valid JSON even from small models |
+| D8 | PDFs | Digital PDFs: extract the **text layer** (`pypdf`) and render pages to images (`pypdfium2`), send both. Scanned PDFs: images only. Page limit in config (default 5) | Small local models read clean text far better than page images |
+| D9 | Images | Pillow: EXIF-rotate, grayscale/contrast option, resize so long edge ≤ 1500 px. HEIC via `pillow-heif` | Faster local inference |
+| D10 | **Deadlines (code-enforced)** | LLM returns each date with a **verbatim source quote**; Python verifies the quote appears in the text (fuzzy match for OCR/photo noise) and the date matches the quote. Unverifiable → dropped and counted. Relative deadlines ("innerhalb eines Monats nach Bekanntgabe") computed in Python (incl. the 3-day *Bekanntgabefiktion*), shown with calculation, flagged "estimate — verify" | Small models hallucinate more, so the guarantee must come from code |
+| D11 | Sensitive data | IBAN/reference shown to the user only; `redact()` for anything logged; no persistence | DSGVO by default |
+| D12 | Logging | `structlog` JSON: request ID, latency, token counts, model, error type. Never content | Brief requirement |
+| D13 | Prompt | `prompts/analyze_letter.v1.md`, version in every result and eval run | Prompt changes tracked against eval results |
+| D14 | Languages | `SUPPORTED_LANGUAGES` in config (`en`, `de-simple`, `ka`, `ru`, `uk`). Georgian quality on small local models may be weak: measured in evals, documented honestly | One-line change to add a language |
+| D15 | Rate limiting (phase 3) | `slowapi` (in-memory, per IP) | Simple |
+| D16 | Frontend | Next.js (App Router) + TypeScript + Tailwind, `pnpm` | Brief |
+| D17 | Reply export (phase 4) | `python-docx` (.docx) + PDF via a free library (choose in phase 4) in DIN 5008 layout | Server-side layout control |
+| D18 | Tests | `pytest`; unit tests use `FakeBackend`; real-model tests marked `@pytest.mark.local_llm`, skipped unless Ollama is running | Fast, deterministic CI |
+| D19 | CI | GitHub Actions (free for public repos): ruff + pytest + frontend lint/build | Green badge on the README for your CV |
+| D20 | **Public demo (free)** | Frontend deployed to Vercel Hobby (free) in **demo mode**: precomputed analyses of the synthetic letters, clearly labelled. Real analysis runs locally (`docker compose up`: backend + frontend + Ollama) | Hosting an LLM is not free; a demo + 1-minute video + good README is what recruiters actually look at |
+
+**Dropped because of €0 budget:** Claude/OpenAI APIs, paid hosting, waitlist + Postgres, Plausible analytics, Sentry, custom domain, cost-per-letter tracking in €. Cost guardrails (Phase 5) become *performance* guardrails (timeouts, max pages, max image size).
+
+### Trade-offs to be honest about
+- **Quality:** a 7–12B local model is clearly weaker than frontier APIs, especially for Georgian and formal German drafting. The evals will show exactly how big the gap is; that measurement *is* the AI-engineering part of the project.
+- **Speed:** expect roughly 20–90 s per letter on an M5 with 16 GB (measured in Phase 2). The "< 20 s" target is replaced by "< 60 s p90 locally".
+- **RAM / disk:** one model ≈ 5–9 GB download; you have 305 GB free. Close heavy apps while running it.
+
+### ❓ Open questions
+1. **Install Ollama?** It's a free macOS app (`brew install ollama` or the installer from ollama.com) plus 5–9 GB per model. OK to install it in Phase 1?
+2. **Public GitHub repo?** For a CV it should be public (also gives free CI). OK to create one at the end of Phase 0? (You'd create it or I'd use `gh` if you're logged in.)
+3. **Photo variants for evals:** besides clean synthetic PDFs, also generate "phone photo" versions (rotation, shadow, noise)? Default: yes, a few.
+4. **Simple German:** target "Einfache Sprache" (≈ B1) rather than strict "Leichte Sprache"? Default: yes.
+
+---
+
+## 2. Output schema (Pydantic, phase 1)
+
+```
+LetterAnalysis
+├── meta: prompt_version, model, target_language, page_count, latency_s
+├── sender: name, category (enum: finanzamt, beitragsservice, auslaenderbehoerde,
+│           krankenkasse, jobcenter, landlord, university, bank, buergeramt, other),
+│           letter_type, reference_number | None
+├── summary: str (3–5 sentences, target language)
+├── action_items: list[ActionItem(text, due_date_ref | None)]
+├── dates: list[ExtractedDate(kind: letter_date|due_date|appointment|other,
+│           date | None, source_quote, verified: bool, is_estimate, calculation | None)]
+├── urgency: Urgency(level: low|medium|high, reason)
+├── money: list[MoneyItem(amount: Decimal, currency, purpose, iban | None, payment_reference | None)]
+├── reply: ReplyDraft(needed, german_text | None, translation | None, placeholders) | None
+├── glossary: list[GlossaryTerm(term, explanation)] (3–8)
+└── disclaimer: str (fixed, localized text from config, NOT LLM-generated)
+```
+
+Implementation note: a small model may do better with **two calls** (1: German extraction of facts/dates/amounts; 2: explanation + reply in the target language) than one big call. Phase 2 evals decide.
+
+---
+
+## 3. Phases
+
+Each phase ends with: tests green, `ruff` clean, summary + Python notes, exact run commands, commit(s), **stop and wait**.
+
+### Phase 0: Plan & scaffold
+- [ ] `git init`, `.gitignore`, `.editorconfig`, MIT license
+- [ ] `PLAN.md`, `CLAUDE.md`, `README.md` (setup steps)
+- [ ] `backend/`: `uv init`, deps (`fastapi`, `uvicorn`, `pydantic`, `pydantic-settings`, `structlog`), dev deps (`pytest`, `ruff`, `httpx`)
+- [ ] `config.py` (`Settings`; `APP_NAME = "BriefKlar"`)
+- [ ] `GET /health` + test
+- [ ] `frontend/`: `pnpm create next-app` (TS, Tailwind, App Router, ESLint), placeholder page
+- [ ] `.env.example`: `OLLAMA_HOST`, `MODEL_NAME`, `FAST_MODEL_NAME`, `MAX_UPLOAD_MB`, `MAX_PAGES`, `LOG_LEVEL`
+- [ ] `Makefile`: `lint`, `test`, `dev-backend`, `dev-frontend`
+- [ ] GitHub Actions CI workflow
+- **Done when:** `make lint && make test` pass; `/health` returns `{"status":"ok"}`; Next.js page loads.
+
+### Phase 1: Core pipeline as a CLI
+- [ ] Install Ollama + pull 2–3 candidate vision models (after your OK)
+- [ ] `models.py` (schema above), `ingest.py` (magic-byte type detection, image preprocessing, PDF text layer + page rendering, multi-photo letters)
+- [ ] `llm.py`: `LLMBackend` protocol, `OllamaBackend`, `FakeBackend`
+- [ ] `prompts/analyze_letter.v1.md`
+- [ ] `deadlines.py`: quote verification, relative-deadline calculation
+- [ ] `analyze.py` pipeline; CLI `python -m briefklar analyze letter.pdf --lang en [--model NAME] [--json]` (`typer` + `rich`)
+- [ ] Unit tests: ingest, deadline math, schema validation, pipeline with `FakeBackend`
+- **Done when:** a synthetic letter produces all 9 sections; latency printed.
+
+### Phase 2: Evals (the core of the CV story)
+- [ ] 18 synthetic letters (Finanzamt, Beitragsservice incl. Mahnung, Ausländerbehörde appointment, Krankenkasse, Nebenkostenabrechnung, Rückmeldung, Inkasso, Jobcenter, a "no deadline" trap, a prompt-injection trap). Fake names/addresses/IBANs only. Generated HTML → PDF (+ photo variants)
+- [ ] `expected.yaml` per letter (sender category, dates by kind, amounts, required actions, reply_needed)
+- [ ] `evals/run.py` scores: deadline accuracy, **invented deadlines (target 0)**, amount accuracy, action-item recall (local LLM judge + keyword fallback), German draft checks (formal "Sie", salutation/closing, no English), latency p50/p90, tokens
+- [ ] Model comparison table (2–3 local models × 1–2 prompt variants) → `evals/results.md`
+- **Done when:** baseline + model comparison recorded; best model set as default.
+
+### Phase 3: API
+- [ ] `POST /analyze` (multipart `files[]`, `lang`, `model`) → `LetterAnalysis`
+- [ ] Validation (magic bytes, size, page/image count, language whitelist), error schema `{error: {code, message}}`
+- [ ] `slowapi` per-IP limit, request-ID middleware, content-free logging
+- [ ] Long-running request handling (local inference is slow): background job + polling, or streaming progress (decide in phase 3)
+- [ ] Tests with `FakeBackend` via FastAPI dependency override; OpenAPI → TypeScript types
+- **Done when:** `curl -F files=@letter.pdf -F lang=en localhost:8000/analyze` works.
+
+### Phase 4: Web app + templates
+- [ ] Upload (drag & drop, phone camera `capture="environment"`, multi-photo), language picker, progress indicator
+- [ ] Result page with all sections, copy buttons, `.ics` calendar export for deadlines
+- [ ] Reply download as `.docx` + `.pdf` (DIN 5008)
+- [ ] Templates: Widerspruch, Fristverlängerung, Ratenzahlung, Rundfunkbeitrag-Befreiung, Kündigung, Terminanfrage, Adressänderung, generic (form → LLM fills → Python checks placeholders)
+- [ ] Disclaimer on every result; Impressum/Datenschutz placeholder pages
+- [ ] Mobile-first, tested at 375 px
+
+### Phase 5: Portfolio launch (free)
+- [ ] Dockerfiles + `docker-compose.yml` (backend, frontend, Ollama) → one-command local run
+- [ ] Demo mode + deploy frontend to Vercel Hobby (free)
+- [ ] README for recruiters: problem, architecture diagram, eval results table, screenshots/GIF, "what I learned", limitations
+- [ ] Short demo video/GIF
+
+### Phase 6 (later, optional): Telegram bot
+- Local-only bot (`python-telegram-bot`, long polling from your machine; free) reusing `analyze()`.
+
+---
+
+## 4. Success criteria (adapted to €0)
+
+| Criterion | Target | Measured by |
+|---|---|---|
+| Deadline extraction accuracy | ≥ 90 % | `evals/run.py` |
+| Invented deadlines | **0** (enforced by code checks) | `evals/run.py` + trap letter |
+| Amounts correct | ≥ 95 % | `evals/run.py` |
+| Latency (1–2 pages, M5 16 GB) | p90 < 60 s | `evals/run.py` |
+| Money spent | **€0** | — |
+| Understandable for non-German speakers | 2–3 friends test it | manual, phase 4 |
+
+---
+
+## 5. Risks
+
+- **Local model too weak** → text-layer extraction, two-step prompting, code-side checks; evals quantify the gap; honest "limitations" section in README.
+- **Date hallucination** → quote verification in code + trap letters.
+- **Bad photos** → preprocessing + "please retake" signal.
+- **Legal (RDG)** → prompt wording rules, fixed disclaimer, eval check for "you will win"/"you must".
+- **Prompt injection via letter text** → letter passed as data, schema-constrained output, eval trap.

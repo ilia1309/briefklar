@@ -1,0 +1,39 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+
+# Letters: never commit real documents. Only synthetic eval letters are allowed.
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.HEIC
+!evals/letters/**
+!frontend/public/**
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
