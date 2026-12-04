@@ -74,26 +74,38 @@ Implementation note: a small model may do better with **two calls** (1: German e
 Each phase ends with: tests green, `ruff` clean, summary + Python notes, exact run commands, commit(s), **stop and wait**.
 
 ### Phase 0: Plan & scaffold
-- [ ] `git init`, `.gitignore`, `.editorconfig`, MIT license
-- [ ] `PLAN.md`, `CLAUDE.md`, `README.md` (setup steps)
-- [ ] `backend/`: `uv init`, deps (`fastapi`, `uvicorn`, `pydantic`, `pydantic-settings`, `structlog`), dev deps (`pytest`, `ruff`, `httpx`)
-- [ ] `config.py` (`Settings`; `APP_NAME = "BriefKlar"`)
-- [ ] `GET /health` + test
-- [ ] `frontend/`: `pnpm create next-app` (TS, Tailwind, App Router, ESLint), placeholder page
-- [ ] `.env.example`: `OLLAMA_HOST`, `MODEL_NAME`, `FAST_MODEL_NAME`, `MAX_UPLOAD_MB`, `MAX_PAGES`, `LOG_LEVEL`
-- [ ] `Makefile`: `lint`, `test`, `dev-backend`, `dev-frontend`
-- [ ] GitHub Actions CI workflow
+- [x] `git init`, `.gitignore`, `.editorconfig`, MIT license
+- [x] `PLAN.md`, `CLAUDE.md`, `README.md` (setup steps)
+- [x] `backend/`: `uv init`, deps (`fastapi`, `uvicorn`, `pydantic`, `pydantic-settings`, `structlog`), dev deps (`pytest`, `ruff`, `httpx2`); structlog deferred to Phase 3
+- [x] `config.py` (`Settings`; `APP_NAME = "BriefKlar"`)
+- [x] `GET /health` + test
+- [x] `frontend/`: `pnpm create next-app` (TS, Tailwind, App Router, ESLint), placeholder page
+- [x] `.env.example`: `OLLAMA_HOST`, `MODEL_NAME`, `FAST_MODEL_NAME`, `MAX_UPLOAD_MB`, `MAX_PAGES`, `LOG_LEVEL`
+- [x] `Makefile`: `lint`, `test`, `dev-backend`, `dev-frontend`
+- [x] GitHub Actions CI workflow
 - **Done when:** `make lint && make test` pass; `/health` returns `{"status":"ok"}`; Next.js page loads.
 
 ### Phase 1: Core pipeline as a CLI
-- [ ] Install Ollama + pull 2–3 candidate vision models (after your OK)
-- [ ] `models.py` (schema above), `ingest.py` (magic-byte type detection, image preprocessing, PDF text layer + page rendering, multi-photo letters)
-- [ ] `llm.py`: `LLMBackend` protocol, `OllamaBackend`, `FakeBackend`
-- [ ] `prompts/analyze_letter.v1.md`
-- [ ] `deadlines.py`: quote verification, relative-deadline calculation
-- [ ] `analyze.py` pipeline; CLI `python -m briefklar analyze letter.pdf --lang en [--model NAME] [--json]` (`typer` + `rich`)
-- [ ] Unit tests: ingest, deadline math, schema validation, pipeline with `FakeBackend`
+- [x] Install Ollama + pull candidate model (`qwen3-vl:8b-instruct`; more candidates in Phase 2)
+- [x] `models.py` (schema above), `ingest.py` (magic-byte type detection, image preprocessing, PDF text layer + page rendering, multi-photo letters)
+- [x] `llm.py`: `LLMBackend` protocol, `OllamaBackend` (streaming, retry on invalid JSON); `FakeBackend` lives in `tests/`
+- [x] `prompts/analyze_letter.v1.md`
+- [x] `deadlines.py`: quote verification, relative-deadline calculation
+- [x] `analyze.py` pipeline; CLI `python -m briefklar analyze letter.pdf --lang en [--model NAME] [--json]` (`typer` + `rich`)
+- [x] Unit tests: ingest, deadline math, schema validation, pipeline with `FakeBackend`
 - **Done when:** a synthetic letter produces all 9 sections; latency printed.
+
+**Phase 1 findings** (sample Beitragsservice letter, M5 / 16 GB, 2026-12-04):
+
+| Setup | Latency | Output tokens | Result |
+|---|---|---|---|
+| `qwen3-vl:8b` (thinking variant, `think=False` is ignored) | 267 s | 5,593 | dates OK; wrong sender category, missing IBAN, needless reply |
+| same, after prompt fixes + compact JSON | 64–80 s | 1,400–1,800 | still spends ~4,600 chars on hidden thinking |
+| `qwen3-vl:8b-instruct` | **25 s** (en), 28 s (ru), 35 s (de-simple) | ~560 | all key facts correct, 0 dropped dates, deterministic |
+| `qwen3-vl:8b-instruct`, Georgian | timeout | 4,000 (cap) | **fails**: ungrammatical Georgian, then a repetition loop; `repeat_penalty` 1.1 didn't help |
+
+Lessons: pick instruct (non-thinking) variants; ask for compact JSON (indentation tripled token count); normalize German number formats in code ("55,08") instead of hoping the model complies (it caused a retry on every call).
+Open for Phase 2: Georgian (e.g. analyse in English, then translate with a model better at Georgian), Russian run returned no action items, model misses "Beitragsnummer" as reference number, and wording like "you must pay" vs the RDG wording rule.
 
 ### Phase 2: Evals (the core of the CV story)
 - [ ] 18 synthetic letters (Finanzamt, Beitragsservice incl. Mahnung, Ausländerbehörde appointment, Krankenkasse, Nebenkostenabrechnung, Rückmeldung, Inkasso, Jobcenter, a "no deadline" trap, a prompt-injection trap). Fake names/addresses/IBANs only. Generated HTML → PDF (+ photo variants)
