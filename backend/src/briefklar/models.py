@@ -9,7 +9,7 @@ import datetime as dt
 from decimal import Decimal
 from enum import StrEnum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class SenderCategory(StrEnum):
@@ -83,6 +83,17 @@ class MoneyItem(BaseModel):
     purpose: str = Field(description="What the amount is for, in the target language")
     iban: str | None = None
     payment_reference: str | None = Field(default=None, description="Verwendungszweck")
+
+    @field_validator("amount", mode="before")
+    @classmethod
+    def accept_german_number_format(cls, value: object) -> object:
+        """Models often copy amounts as printed: '1.234,56 €' -> '1234.56'."""
+        if not isinstance(value, str):
+            return value
+        cleaned = value.replace("€", "").replace("EUR", "").replace(" ", "")
+        if "," in cleaned:
+            cleaned = cleaned.replace(".", "").replace(",", ".")
+        return cleaned
 
 
 class ReplyDraft(BaseModel):
