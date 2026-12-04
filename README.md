@@ -2,82 +2,138 @@
 
 **Understand German official letters in your language, and reply in correct formal German.**
 
-International students and expats in Germany get letters from the Finanzamt, Ausländerbehörde, Beitragsservice, Krankenkasse and others written in complicated German. BriefKlar takes a photo or PDF of a letter and returns:
+International students and expats in Germany get letters from the Finanzamt, Ausländerbehörde, Beitragsservice, Krankenkasse and others, written in complicated German with deadlines that matter. BriefKlar takes a photo or PDF of a letter and returns:
 
-- who sent it and what kind of letter it is
+- who sent it and what kind of letter it is, with how urgent it is
 - a short summary in your language (English, Simple German, Georgian, Russian, Ukrainian)
 - what you need to do, as a checklist
-- every deadline, **extracted from the letter and verified in code, never invented**
-- amounts and payment details
-- a draft reply in formal German, with a translation
+- every date and deadline, **extracted from the letter and verified in code, never invented**, with a calendar (.ics) export
+- amounts, IBAN and payment reference (shown, never stored)
+- a draft reply in formal German with a translation, downloadable as DIN 5008 .docx/.pdf
 - a glossary of hard German terms
+- a warning if the letter tries to manipulate AI tools (a scam signal)
 
-Everything runs **locally with open-source models** (via [Ollama](https://ollama.com)): your letter never leaves your computer.
+It also writes letters from scratch: objection (Widerspruch), deadline extension, payment plan, licence-fee exemption, cancellation and more.
 
-> Status: early development (Phase 0: scaffold). See [PLAN.md](PLAN.md) for the roadmap.
+Everything runs **locally with open-source vision models** via [Ollama](https://ollama.com). No paid APIs, and the letter never leaves the machine.
 
 > ⚠️ BriefKlar gives automated explanations and templates, **not legal advice**.
 
-## Tech stack
+## How it works
 
-| Part | Tech |
-|---|---|
-| Backend | Python 3.12, FastAPI, Pydantic v2, uv, ruff, pytest |
-| LLM | Local vision models via Ollama, behind a provider-agnostic interface |
-| Frontend | Next.js (App Router), TypeScript, Tailwind CSS, pnpm |
-| Evals | Synthetic letters with expected facts, scored per model and prompt version |
+```mermaid
+flowchart LR
+    U[Photo / PDF] --> I[ingest.py<br/>magic bytes, resize,<br/>PDF text layer]
+    I --> S[safety.py<br/>remove text aimed at AI]
+    S --> L[LLMBackend<br/>Ollama vision model<br/>JSON schema output]
+    L --> C[Code-side checks<br/>quote in letter? date in quote?<br/>amount in letter?<br/>relative deadline math]
+    C --> R[LetterAnalysis<br/>+ fixed disclaimer]
+    R --> W[Next.js web app]
+    R --> CLI[CLI]
+```
 
-## Setup
+The model only *proposes*; Python code decides what reaches the user:
 
-Requirements: [uv](https://docs.astral.sh/uv/), Node.js 20+, [pnpm](https://pnpm.io), make, [Ollama](https://ollama.com).
+- **Dates.** Every date must come with a verbatim quote from the letter. Code checks that the quote is really in the letter (when a text layer exists) and that the date is in the quote. Otherwise it is dropped. Relative deadlines ("innerhalb eines Monats nach Bekanntgabe") are computed in code (letter date + 4 days delivery fiction + period, moved off weekends) and labelled **"estimate, verify"** with the calculation shown.
+- **Amounts.** Amounts must appear in the letter text. Placeholder values like `0` are dropped.
+- **Prompt injection.** Letter text is data. Paragraphs addressed to AI systems ("Ignoriere alle bisherigen Anweisungen…") are cut from the text layer before the model sees it and can never back a date or amount. For photos, the model copies such text verbatim and code drops anything that came from it. The user gets a scam warning either way.
+- **Structured output.** Ollama's `format` gets the Pydantic JSON schema; output is validated with `model_validate_json`, with one repair retry.
+- **Privacy.** Files are processed in memory, nothing is stored, and logs contain only request ID, latency, token counts, model and error type.
+
+## Evaluation
+
+18 synthetic letters (fake names, addresses, IBANs) in two variants each: a digital PDF and a simulated phone photo (rotation, shading, blur, noise). They include traps: a letter with no deadline, relative deadlines, and a prompt-injection letter. `evals/run.py` scores every run. See [evals/README.md](evals/README.md) and the full history in [evals/results.md](evals/results.md).
+
+<!-- eval-table -->
+| model | prompt | deadlines found | invented dates | amounts | sender | reply needed | actions | p50 |
+|---|---|---|---|---|---|---|---|---|
+| qwen3-vl:8b-instruct | v1 | 94% | 2 | 100% | 100% | 78% | 17% | 31 s |
+<!-- /eval-table -->
+
+What the numbers led to: the v1 baseline showed the model obeyed the injection letter (an invented deadline plus a fake 500 € demand), filled empty money lists with `0` entries, rarely listed action items and never wrote a reply. Prompt v2 plus the code-side checks above address each of these.
+
+## Run it
+
+### Docker (one command)
+
+Install [Ollama](https://ollama.com) and pull the models once:
+
+```bash
+ollama pull qwen3-vl:8b-instruct && ollama pull qwen3-vl:4b-instruct
+```
+
+Then start the backend and frontend, and open http://localhost:3000:
+
+```bash
+docker compose up --build
+```
+
+On Linux without a local Ollama, run Ollama in Docker too (CPU only, slow):
+
+```bash
+OLLAMA_HOST=http://ollama:11434 docker compose --profile ollama up --build
+```
+
+### Local development
+
+Requirements: [uv](https://docs.astral.sh/uv/), Node.js 20+, [pnpm](https://pnpm.io), make, Ollama.
 
 ```bash
 make install
-cp backend/.env.example backend/.env
 ```
-
-Start Ollama and download the default model (about 6 GB, one time):
-
-```bash
-brew install ollama && brew services start ollama
-```
-
-```bash
-ollama pull qwen3-vl:8b-instruct
-```
-
-Analyze a letter from the command line (a synthetic sample is in `evals/letters/`):
-
-```bash
-cd backend && uv run python -m briefklar analyze ../evals/letters/beitragsservice_reminder/photo.jpg --lang en
-```
-
-Run the backend (http://localhost:8000/health, API docs at /docs):
 
 ```bash
 make dev-backend
 ```
 
-Run the frontend (http://localhost:3000):
-
 ```bash
 make dev-frontend
 ```
 
-Lint and test:
+Command line, on a synthetic sample letter:
 
 ```bash
-make lint
-make test
+cd backend && uv run python -m briefklar analyze ../evals/letters/beitragsservice_reminder/photo.jpg --lang en
 ```
+
+Lint, test, evals:
+
+```bash
+make lint && make test
+```
+
+```bash
+cd backend && uv run python ../evals/run.py --variant both
+```
+
+### Demo without a backend
+
+`NEXT_PUBLIC_DEMO_MODE=true` builds a static frontend with precomputed analyses of the sample letters (generated by `evals/make_demo.py`). This is what the free Vercel deployment uses; see [docs/deploy.md](docs/deploy.md).
+
+## Tech stack
+
+| Part | Tech |
+|---|---|
+| Backend | Python 3.12, FastAPI, Pydantic v2, structlog, slowapi, uv, ruff, pytest |
+| LLM | Qwen3-VL 8B/4B (instruct) via Ollama, behind an `LLMBackend` protocol |
+| Documents | pypdf, pypdfium2, Pillow (+HEIC), python-docx, reportlab |
+| Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS 4, types generated from OpenAPI |
+| Ops | Docker Compose, GitHub Actions (lint, tests, build, image build, schema drift check) |
+
+## Limitations
+
+- Local 8B models are slow on a laptop (about 30 s per letter on an M-series Mac) and weaker than large hosted models, especially for Georgian output.
+- For photos there is no text layer, so quotes and amounts cannot be verified against the letter; the prompt and the injection copy are the only guard there.
+- Only synthetic letters were used for testing. Real letters vary more.
+- Not legal advice. The tool says "you may", "usually", "check with…", never "you will win".
 
 ## Project layout
 
 ```
-backend/    FastAPI app, analysis pipeline, CLI
-frontend/   Next.js web app
-evals/      synthetic letters + evaluation harness
-docs/       notes and diagrams
+backend/    FastAPI app, analysis pipeline, CLI, tests
+frontend/   Next.js web app (+ static demo mode)
+evals/      synthetic letters, renderer, scoring harness, results
+docs/       deployment notes
 ```
 
 ## License
