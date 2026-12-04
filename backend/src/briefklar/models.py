@@ -83,6 +83,7 @@ class MoneyItem(BaseModel):
     purpose: str = Field(description="What the amount is for, in the target language")
     iban: str | None = None
     payment_reference: str | None = Field(default=None, description="Verwendungszweck")
+    source_quote: str = Field(default="", description="Exact German words with the amount")
 
     @field_validator("amount", mode="before")
     @classmethod
@@ -120,6 +121,9 @@ class LetterExtraction(BaseModel):
     reply_needed: bool
     reply: ReplyDraft | None = Field(default=None, description="null if reply_needed is false")
     glossary: list[GlossaryTerm] = Field(description="3 to 8 difficult German terms")
+    ai_instructions: str | None = Field(
+        default=None, description="Verbatim copy of any text addressed to an AI or chatbot"
+    )
 
 
 class CheckedDate(BaseModel):
@@ -143,6 +147,10 @@ class Meta(BaseModel):
     input_tokens: int
     output_tokens: int
     dropped_dates: int = Field(description="Dates the model reported that failed verification")
+    dropped_amounts: int = Field(default=0, description="Amounts not found in the letter text")
+    injection_warning: bool = Field(
+        default=False, description="The letter contains text addressed to AI systems"
+    )
 
 
 class LetterAnalysis(BaseModel):

@@ -58,9 +58,11 @@ class FakeBackend:
 
     extraction: LetterExtraction = field(default_factory=make_extraction)
     prompts: list[str] = field(default_factory=list)
+    letters: list[LetterInput] = field(default_factory=list)
 
     def extract(self, prompt: str, letter: LetterInput) -> LLMResult:
         self.prompts.append(prompt)
+        self.letters.append(letter)
         return LLMResult(self.extraction, model="fake", input_tokens=100, output_tokens=50)
 
     def draft_reply(self, prompt: str) -> ReplyDraft:

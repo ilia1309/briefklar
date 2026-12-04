@@ -2,13 +2,15 @@
 
 import re
 import time
+from dataclasses import replace
 from importlib.resources import files
 
 from briefklar.config import APP_NAME, PROMPT_VERSION, SUPPORTED_LANGUAGES
-from briefklar.deadlines import check_dates
+from briefklar.deadlines import check_dates, dates_in_text
 from briefklar.ingest import LetterInput
 from briefklar.llm import LLMBackend
-from briefklar.models import LetterAnalysis, Meta
+from briefklar.models import LetterAnalysis, Meta, MoneyItem
+from briefklar.safety import amount_in_text, is_injection, remove_injections
 
 _PLACEHOLDER = re.compile(r"\[[^\[\]\n]{1,40}\]")
 
@@ -25,12 +27,26 @@ def analyze_letter(letter: LetterInput, lang: str, llm: LLMBackend) -> LetterAna
             f"Unsupported language '{lang}'. Choose from: {', '.join(SUPPORTED_LANGUAGES)}"
         )
 
+    # Text addressed to AI systems is removed before the model sees the text layer and before
+    # any check, so it can never back a date or an amount.
+    text, injected = remove_injections(letter.text) if letter.text else (None, 0)
+
     started = time.perf_counter()
-    result = llm.extract(load_prompt(language.prompt_name), letter)
+    result = llm.extract(load_prompt(language.prompt_name), replace(letter, text=text))
     latency_s = time.perf_counter() - started
 
     extraction = result.extraction
-    dates, dropped = check_dates(extraction.dates, letter.text)
+    # Photos have no text layer: the model copies AI-addressed text, and nothing in it counts.
+    ai_text = extraction.ai_instructions or ""
+    ai_dates = dates_in_text(ai_text)
+    raw_dates = [
+        d
+        for d in extraction.dates
+        if not is_injection(d.source_quote) and (d.date is None or d.date not in ai_dates)
+    ]
+    dates, dropped = check_dates(raw_dates, text)
+    dropped += len(extraction.dates) - len(raw_dates)
+    money = [m for m in extraction.money if _money_supported(m, text, ai_text)]
     reply = extraction.reply if extraction.reply_needed else None
     placeholders = sorted(set(_PLACEHOLDER.findall(reply.german_text))) if reply else []
 
@@ -45,15 +61,25 @@ def analyze_letter(letter: LetterInput, lang: str, llm: LLMBackend) -> LetterAna
             input_tokens=result.input_tokens,
             output_tokens=result.output_tokens,
             dropped_dates=dropped,
+            dropped_amounts=len(extraction.money) - len(money),
+            injection_warning=injected > 0 or bool(ai_text.strip()),
         ),
         sender=extraction.sender,
         summary=extraction.summary,
         action_items=extraction.action_items,
         dates=dates,
         urgency=extraction.urgency,
-        money=extraction.money,
+        money=money,
         reply=reply,
         placeholders=placeholders,
         glossary=extraction.glossary,
         disclaimer=language.disclaimer,
     )
+
+
+def _money_supported(item: MoneyItem, text: str | None, ai_text: str) -> bool:
+    if item.amount <= 0:  # models fill "0" / "none" when the letter has no amount
+        return False
+    if is_injection(item.source_quote) or amount_in_text(item.amount, ai_text):
+        return False
+    return text is None or amount_in_text(item.amount, text)  # photos: no text to check against

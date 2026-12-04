@@ -59,6 +59,11 @@ def print_analysis(result: LetterAnalysis) -> None:
     if sender.reference_number:
         title += f" (ref. {sender.reference_number})"
 
+    if result.meta.injection_warning:
+        console.print(
+            "[bold red]Warning:[/] this letter contains text addressed to AI tools. Real "
+            "authorities never do this; it may be a scam. Its claims were ignored."
+        )
     console.print(Panel(result.summary, title=title, title_align="left"))
     console.print(
         f"[bold {urgency_color}]Urgency: {result.urgency.level.upper()}[/] {result.urgency.reason}"
@@ -114,7 +119,7 @@ def print_analysis(result: LetterAnalysis) -> None:
     console.print(
         f"[dim]{meta.model} · {meta.prompt_version} · {meta.latency_s}s · "
         f"{meta.input_tokens}+{meta.output_tokens} tokens · "
-        f"{meta.dropped_dates} unverified dates dropped[/dim]"
+        f"{meta.dropped_dates} dates / {meta.dropped_amounts} amounts dropped as unverified[/dim]"
     )
 
 

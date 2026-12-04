@@ -6,7 +6,7 @@ from pydantic import BaseModel
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 APP_NAME = "BriefKlar"
-PROMPT_VERSION = "analyze_letter.v1"
+PROMPT_VERSION = "analyze_letter.v2"
 
 
 class Language(BaseModel):
