@@ -1,0 +1,150 @@
+"""Data models.
+
+`LetterExtraction` is what the LLM must return (its JSON schema is sent to the model).
+`LetterAnalysis` is the final result: the extraction after code-side checks, plus metadata
+and the fixed disclaimer.
+"""
+
+import datetime as dt
+from decimal import Decimal
+from enum import StrEnum
+
+from pydantic import BaseModel, Field
+
+
+class SenderCategory(StrEnum):
+    FINANZAMT = "finanzamt"
+    BEITRAGSSERVICE = "beitragsservice"
+    AUSLAENDERBEHOERDE = "auslaenderbehoerde"
+    KRANKENKASSE = "krankenkasse"
+    JOBCENTER = "jobcenter"
+    LANDLORD = "landlord"
+    UNIVERSITY = "university"
+    BANK = "bank"
+    BUERGERAMT = "buergeramt"
+    DEBT_COLLECTOR = "debt_collector"
+    OTHER = "other"
+
+
+class DateKind(StrEnum):
+    LETTER_DATE = "letter_date"
+    DUE_DATE = "due_date"
+    APPOINTMENT = "appointment"
+    OTHER = "other"
+
+
+class UrgencyLevel(StrEnum):
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
+
+
+class Sender(BaseModel):
+    name: str = Field(
+        description="Sender as written in the letter, e.g. 'Finanzamt Bonn-Innenstadt'"
+    )
+    category: SenderCategory
+    letter_type: str = Field(description="Short type in the target language, e.g. 'tax assessment'")
+    reference_number: str | None = Field(
+        default=None, description="Aktenzeichen / Steuernummer / Kundennummer, exactly as written"
+    )
+
+
+class ActionItem(BaseModel):
+    text: str = Field(description="One concrete thing the reader should do, in the target language")
+
+
+class RawDate(BaseModel):
+    """A date as the LLM reports it. Verified in code before it is shown."""
+
+    kind: DateKind
+    label: str = Field(description="What the date is, in the target language")
+    date: dt.date | None = Field(
+        default=None, description="ISO date if the letter states an exact date, else null"
+    )
+    source_quote: str = Field(
+        description="The exact German words from the letter that contain this date or deadline"
+    )
+    relative_rule: str | None = Field(
+        default=None,
+        description="If the deadline is relative (e.g. 'innerhalb eines Monats nach Bekanntgabe'),"
+        " the German rule as written; else null",
+    )
+
+
+class Urgency(BaseModel):
+    level: UrgencyLevel
+    reason: str = Field(description="One sentence in the target language")
+
+
+class MoneyItem(BaseModel):
+    amount: Decimal
+    currency: str = "EUR"
+    purpose: str = Field(description="What the amount is for, in the target language")
+    iban: str | None = None
+    payment_reference: str | None = Field(default=None, description="Verwendungszweck")
+
+
+class ReplyDraft(BaseModel):
+    german_text: str = Field(
+        description="Complete formal German letter body. Use placeholders like [Ihr Name]"
+    )
+    translation: str = Field(description="Translation of the draft into the target language")
+
+
+class GlossaryTerm(BaseModel):
+    term: str = Field(description="German term from the letter")
+    explanation: str = Field(description="Plain explanation in the target language")
+
+
+class LetterExtraction(BaseModel):
+    """Schema the LLM fills in."""
+
+    sender: Sender
+    summary: str = Field(description="3 to 5 sentences in the target language")
+    action_items: list[ActionItem]
+    dates: list[RawDate]
+    urgency: Urgency
+    money: list[MoneyItem]
+    reply_needed: bool
+    reply: ReplyDraft | None = Field(default=None, description="null if reply_needed is false")
+    glossary: list[GlossaryTerm] = Field(description="3 to 8 difficult German terms")
+
+
+class CheckedDate(BaseModel):
+    """A date after code-side verification."""
+
+    kind: DateKind
+    label: str
+    date: dt.date | None
+    source_quote: str
+    is_estimate: bool = Field(description="True if computed from a relative rule: verify!")
+    calculation: str | None = None
+
+
+class Meta(BaseModel):
+    app: str
+    prompt_version: str
+    model: str
+    target_language: str
+    page_count: int
+    latency_s: float
+    input_tokens: int
+    output_tokens: int
+    dropped_dates: int = Field(description="Dates the model reported that failed verification")
+
+
+class LetterAnalysis(BaseModel):
+    """Final result shown to the user."""
+
+    meta: Meta
+    sender: Sender
+    summary: str
+    action_items: list[ActionItem]
+    dates: list[CheckedDate]
+    urgency: Urgency
+    money: list[MoneyItem]
+    reply: ReplyDraft | None
+    placeholders: list[str]
+    glossary: list[GlossaryTerm]
+    disclaimer: str

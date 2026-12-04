@@ -6,8 +6,15 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.165.1",
+    "ollama>=0.6.5",
+    "pillow>=13.0.0",
+    "pillow-heif>=1.9.0",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
+    "pypdf>=7.2.0",
+    "pypdfium2>=5.15.2",
+    "rich>=15.0.0",
+    "typer>=0.29.3",
     "uvicorn>=0.55.0",
 ]
 
@@ -33,6 +40,8 @@ select = ["E", "F", "I", "UP", "B", "SIM", "ANN", "RUF"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["ANN"]
+# Disclaimers are real Cyrillic/Georgian text, not look-alike characters.
+"src/briefklar/config.py" = ["RUF001"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
