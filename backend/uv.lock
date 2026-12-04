@@ -39,6 +39,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
+    { name = "httpx" },
     { name = "ollama" },
     { name = "pillow" },
     { name = "pillow-heif" },
@@ -61,6 +62,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.165.1" },
+    { name = "httpx", specifier = ">=0.29.0" },
     { name = "ollama", specifier = ">=0.6.5" },
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "pillow-heif", specifier = ">=1.9.0" },

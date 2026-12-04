@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.165.1",
+    "httpx>=0.29.0",
     "ollama>=0.6.5",
     "pillow>=13.0.0",
     "pillow-heif>=1.9.0",
