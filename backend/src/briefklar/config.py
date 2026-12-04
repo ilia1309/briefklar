@@ -2,7 +2,7 @@
 
 from functools import lru_cache
 
-from pydantic import BaseModel
+from pydantic import BaseModel, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 APP_NAME = "BriefKlar"
@@ -69,6 +69,9 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["http://localhost:3000"]
     rate_limit: str = "20/hour"  # per IP, for POST /analyze
     queue_timeout_s: float = 120.0  # max wait for a free model slot before answering "busy"
+    # Telegram bot (optional): token from @BotFather, only via .env / environment
+    telegram_bot_token: SecretStr | None = None
+    bot_analyses_per_hour: int = 5  # per Telegram user
 
 
 @lru_cache

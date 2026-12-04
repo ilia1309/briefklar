@@ -123,5 +123,16 @@ def print_analysis(result: LetterAnalysis) -> None:
     )
 
 
+@app.command()
+def bot() -> None:
+    """Run the Telegram bot (needs TELEGRAM_BOT_TOKEN and a running Ollama)."""
+    from briefklar.bot import run_bot  # imported here so the CLI starts fast without it
+    from briefklar.log_config import setup_logging
+
+    settings = get_settings()
+    setup_logging(settings.log_level)
+    run_bot(settings)
+
+
 if __name__ == "__main__":
     app()

@@ -25,6 +25,16 @@ services:
     depends_on:
       backend: { condition: service_healthy }
 
+  bot:  # Telegram bot: TELEGRAM_BOT_TOKEN=... docker compose --profile bot up --build
+    profiles: [bot]
+    build: ./backend
+    command: ["/app/.venv/bin/python", "-m", "briefklar", "bot"]
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+      MODEL_NAME: ${MODEL_NAME:-qwen3-vl:8b-instruct}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
   ollama:
     profiles: [ollama]
     image: ollama/ollama

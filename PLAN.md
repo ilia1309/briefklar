@@ -147,13 +147,30 @@ Open for Phase 2: Georgian (e.g. analyse in English, then translate with a model
 - Python notes: `class DraftResult(BaseModel)` + returning it from a route makes FastAPI validate the output and document it in OpenAPI. `io.BytesIO()` is an in-memory file, so exports never touch the disk. `importlib.resources.files("briefklar.prompts")` reads prompt files from inside the installed package.
 
 ### Phase 5: Portfolio launch (free)
-- [ ] Dockerfiles + `docker-compose.yml` (backend, frontend, Ollama) → one-command local run
-- [ ] Demo mode + deploy frontend to Vercel Hobby (free)
-- [ ] README for recruiters: problem, architecture diagram, eval results table, screenshots/GIF, "what I learned", limitations
-- [ ] Short demo video/GIF
+- [x] Dockerfiles + `docker-compose.yml` (backend, frontend, Ollama) → one-command local run
+- [x] Demo mode (prepared); **deploy to Vercel Hobby is left for Ilia** (needs the account): steps in `docs/deploy.md`
+- [x] README for recruiters: problem, architecture diagram, eval results table, limitations
+- [ ] Screenshots and a short demo GIF (left for Ilia: a screen recording of the demo site)
+
+**Phase 5 summary**
+- `docker compose up --build` runs backend + frontend against Ollama on the host (`host.docker.internal`, keeps GPU speed on a Mac); `--profile ollama` runs Ollama in a container too (and pulls the models once), `--profile bot` runs the Telegram bot. Backend image: python:3.12-slim + uv, locked deps, non-root user. Frontend image: Next.js `output: "standalone"` (only the traced files), non-root.
+- Docker isn't installed on the dev Mac, so CI builds both images on every push (`docker` job). CI also fails if `frontend/openapi.json` is out of date with the API.
+- Demo mode: `NEXT_PUBLIC_DEMO_MODE=true` gives a static site with three synthetic sample letters and precomputed results (`evals/make_demo.py`), templates listed but drafting disabled. Works on Vercel Hobby for €0 with no backend. The normal app also offers the samples as one-click test files.
+- Guardrails: per-IP rate limit (API), per-user limit (bot), one model call at a time, 10 MB / 5 page limits, output token cap, `busy` after 120 s in the queue.
+- New deps: none at runtime (Docker images are free). Base images: `python:3.12-slim`, `node:24-alpine`, `ghcr.io/astral-sh/uv`, `ollama/ollama`.
+- Run: `docker compose up --build`, open http://localhost:3000. Demo locally: `NEXT_PUBLIC_DEMO_MODE=true pnpm --dir frontend dev`.
+- Python notes: `COPY --from=ghcr.io/astral-sh/uv` copies only the uv binary into the image; `uv sync --locked --no-install-project` installs dependencies first, so Docker caches them across code changes.
 
 ### Phase 6 (later, optional): Telegram bot
-- Local-only bot (`python-telegram-bot`, long polling from your machine; free) reusing `analyze()`.
+- [x] Local-only bot (`python-telegram-bot`, long polling from your machine; free) reusing `analyze()`.
+- [ ] Create the bot with @BotFather and put the token in `backend/.env` (left for Ilia).
+
+**Phase 6 summary**
+- `briefklar/bot.py`: `/start` (language buttons), `/lang`, photo/PDF/image-document handler. Same pipeline and checks as the web app; the answer is HTML (all model text escaped), split under Telegram's 4096-char limit; the reply also comes as `antwort.docx`. In-memory only: the file, the result and the chosen language are never written anywhere; logs hold language, latency and error type only.
+- Guardrails: 5 analyses per user per hour (sliding window), one analysis at a time (`asyncio.Lock`), size limit from config. One photo per message (albums are not combined yet).
+- New dep: `python-telegram-bot` (free, open source).
+- Run: set `TELEGRAM_BOT_TOKEN` in `backend/.env`, then `cd backend && uv run python -m briefklar bot` (needs Ollama), or `docker compose --profile bot up --build`.
+- Python notes: `async def` handlers run on one event loop; the blocking model call goes to a thread with `asyncio.to_thread` so the bot keeps answering. `SecretStr` hides the token in logs and reprs; `.get_secret_value()` reads it. `deque` + `popleft()` makes the sliding-window rate limiter O(1) per event.
 
 ---
 
