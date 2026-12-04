@@ -138,6 +138,14 @@ Open for Phase 2: Georgian (e.g. analyse in English, then translate with a model
 - [x] Disclaimer on every result; Impressum/Datenschutz placeholder pages
 - [x] Mobile-first, tested at 375 px (no horizontal overflow)
 
+**Phase 4 summary**
+- Backend: `templates.py` (8 templates; form answers are wrapped in `<field>` tags and treated as data), `prompts/draft_reply.v1.md`, `export.py` (DIN 5008-style `.docx` via python-docx and `.pdf` via reportlab; the "Betreff:" line becomes a bold subject without the label). Endpoints: `GET /templates`, `POST /templates/{id}/draft`, `POST /reply/export?format=docx|pdf`. The form is validated *before* waiting for the model slot.
+- Frontend (Next.js 16, client components, Tailwind): upload with drag & drop, camera capture and up to 5 photos; language and quality/fast pickers; progress steps with elapsed time; result page with scam warning, summary, to-do checklist, dates with source quotes, "estimate, verify" badges and `.ics` export (3-day reminder), money with copy buttons, editable German reply with placeholder warnings and DOCX/PDF download, glossary, disclaimer. `/templates` page, Impressum/Datenschutz placeholders. Types are generated from the OpenAPI schema (`make api-types`).
+- Checked in the browser: a real analysis of the injection letter (4B model) and the templates page; mobile layout at 375 px in demo mode.
+- New deps: `python-docx`, `reportlab` (backend); `openapi-typescript` (frontend, dev). All free/open source.
+- Run: `make dev-backend` and `make dev-frontend`, then open http://localhost:3000.
+- Python notes: `class DraftResult(BaseModel)` + returning it from a route makes FastAPI validate the output and document it in OpenAPI. `io.BytesIO()` is an in-memory file, so exports never touch the disk. `importlib.resources.files("briefklar.prompts")` reads prompt files from inside the installed package.
+
 ### Phase 5: Portfolio launch (free)
 - [ ] Dockerfiles + `docker-compose.yml` (backend, frontend, Ollama) → one-command local run
 - [ ] Demo mode + deploy frontend to Vercel Hobby (free)
