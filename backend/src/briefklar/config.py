@@ -65,6 +65,10 @@ class Settings(BaseSettings):
     max_upload_mb: int = 10
     max_pages: int = 5
     log_level: str = "INFO"
+    # API
+    cors_origins: list[str] = ["http://localhost:3000"]
+    rate_limit: str = "20/hour"  # per IP, for POST /analyze
+    queue_timeout_s: float = 120.0  # max wait for a free model slot before answering "busy"
 
 
 @lru_cache

@@ -1,11 +1,62 @@
-"""FastAPI application."""
+"""FastAPI application: POST /analyze and helpers for the web app."""
 
-from fastapi import FastAPI
+import asyncio
+import time
+import uuid
+from collections.abc import Awaitable, Callable
+from enum import StrEnum
+from typing import Annotated
+
+import structlog
+from fastapi import Depends, FastAPI, File, Form, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
+from slowapi import Limiter
+from slowapi.errors import RateLimitExceeded
+from slowapi.util import get_remote_address
 
-from briefklar.config import APP_NAME
+from briefklar.analyze import analyze_letter
+from briefklar.config import APP_NAME, SUPPORTED_LANGUAGES, Settings, get_settings
+from briefklar.ingest import IngestError, load_letter
+from briefklar.llm import LLMBackend, LLMError, OllamaBackend
+from briefklar.log_config import setup_logging
+from briefklar.models import LetterAnalysis
 
-app = FastAPI(title=APP_NAME)
+settings = get_settings()
+setup_logging(settings.log_level)
+log = structlog.get_logger()
+
+app = FastAPI(title=f"{APP_NAME} API", version="0.1.0")
+app.add_middleware(
+    CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["GET", "POST"]
+)
+limiter = Limiter(key_func=get_remote_address)
+app.state.limiter = limiter
+
+# Ollama works on one request at a time; more would only slow every request down.
+_model_slot = asyncio.Semaphore(1)
+
+
+class Mode(StrEnum):
+    QUALITY = "quality"
+    FAST = "fast"
+
+
+class ApiError(Exception):
+    def __init__(self, status: int, code: str, message: str) -> None:
+        self.status, self.code, self.message = status, code, message
+
+
+class ErrorBody(BaseModel):
+    code: str
+    message: str
+
+
+class ErrorResponse(BaseModel):
+    error: ErrorBody
 
 
 class HealthResponse(BaseModel):
@@ -13,6 +64,134 @@ class HealthResponse(BaseModel):
     app: str
 
 
+class LanguageOut(BaseModel):
+    code: str
+    name: str
+
+
+def _error(status: int, code: str, message: str) -> JSONResponse:
+    body = ErrorResponse(error=ErrorBody(code=code, message=message))
+    return JSONResponse(status_code=status, content=body.model_dump())
+
+
+@app.exception_handler(ApiError)
+async def handle_api_error(_: Request, exc: ApiError) -> JSONResponse:
+    log.info("request_failed", code=exc.code, status=exc.status)
+    return _error(exc.status, exc.code, exc.message)
+
+
+@app.exception_handler(RequestValidationError)
+async def handle_validation_error(_: Request, exc: RequestValidationError) -> JSONResponse:
+    fields = ", ".join(".".join(str(p) for p in e["loc"][1:]) for e in exc.errors())
+    return _error(422, "invalid_request", f"Missing or invalid fields: {fields}")
+
+
+@app.exception_handler(RateLimitExceeded)
+async def handle_rate_limit(_: Request, exc: RateLimitExceeded) -> JSONResponse:
+    return _error(429, "rate_limited", f"Too many requests ({exc.detail}). Try again later.")
+
+
+@app.middleware("http")
+async def request_context(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    request_id = uuid.uuid4().hex[:12]
+    structlog.contextvars.bind_contextvars(request_id=request_id)
+    started = time.perf_counter()
+    try:
+        response = await call_next(request)
+    finally:
+        structlog.contextvars.unbind_contextvars("request_id")
+    response.headers["X-Request-ID"] = request_id
+    log.info(
+        "request",
+        request_id=request_id,
+        method=request.method,
+        path=request.url.path,
+        status=response.status_code,
+        ms=round((time.perf_counter() - started) * 1000),
+    )
+    return response
+
+
+def get_llm_factory(
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> Callable[[Mode], LLMBackend]:
+    """Dependency: builds the backend for a mode. Tests override this with a fake."""
+
+    def build(mode: Mode) -> LLMBackend:
+        model = settings.fast_model_name if mode is Mode.FAST else settings.model_name
+        return OllamaBackend(host=settings.ollama_host, model=model)
+
+    return build
+
+
 @app.get("/health")
 def health() -> HealthResponse:
     return HealthResponse(status="ok", app=APP_NAME)
+
+
+@app.get("/languages")
+def languages() -> list[LanguageOut]:
+    return [
+        LanguageOut(code=code, name=lang.display_name) for code, lang in SUPPORTED_LANGUAGES.items()
+    ]
+
+
+@app.post(
+    "/analyze",
+    responses={code: {"model": ErrorResponse} for code in (400, 413, 422, 429, 502, 503)},
+)
+@limiter.limit(settings.rate_limit)
+async def analyze(
+    request: Request,  # read by the rate limiter
+    files: Annotated[list[UploadFile], File(description="One PDF, or one photo per page")],
+    settings: Annotated[Settings, Depends(get_settings)],
+    llm_for: Annotated[Callable[[Mode], LLMBackend], Depends(get_llm_factory)],
+    lang: Annotated[str, Form()] = "en",
+    mode: Annotated[Mode, Form()] = Mode.QUALITY,
+) -> LetterAnalysis:
+    if lang not in SUPPORTED_LANGUAGES:
+        raise ApiError(
+            422, "unsupported_language", f"Choose one of: {', '.join(SUPPORTED_LANGUAGES)}"
+        )
+
+    limit = settings.max_upload_mb * 1024 * 1024
+    contents, total = [], 0
+    for upload in files:
+        data = await upload.read(limit + 1)  # kept in memory only, never written to disk
+        total += len(data)
+        if total > limit:
+            raise ApiError(
+                413, "file_too_large", f"Upload is larger than {settings.max_upload_mb} MB."
+            )
+        contents.append(data)
+
+    try:
+        letter = load_letter(contents, max_pages=settings.max_pages)
+    except IngestError as exc:
+        raise ApiError(400, "invalid_file", str(exc)) from exc
+
+    try:
+        await asyncio.wait_for(_model_slot.acquire(), timeout=settings.queue_timeout_s)
+    except TimeoutError as exc:
+        raise ApiError(503, "busy", "The model is busy. Please try again in a minute.") from exc
+    try:
+        result = await run_in_threadpool(analyze_letter, letter, lang, llm_for(mode))
+    except LLMError as exc:
+        raise ApiError(502, "model_error", str(exc)) from exc
+    finally:
+        _model_slot.release()
+
+    meta = result.meta
+    log.info(
+        "analyzed",
+        model=meta.model,
+        pages=meta.page_count,
+        lang=lang,
+        latency_s=meta.latency_s,
+        input_tokens=meta.input_tokens,
+        output_tokens=meta.output_tokens,
+        dropped_dates=meta.dropped_dates,
+    )
+    return result
