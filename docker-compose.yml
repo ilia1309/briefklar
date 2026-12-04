@@ -1,0 +1,42 @@
+# One-command local run:
+#   docker compose up --build                     # uses Ollama on your machine (best on a Mac: GPU)
+#   OLLAMA_HOST=http://ollama:11434 docker compose --profile ollama up --build   # Ollama in Docker
+services:
+  backend:
+    build: ./backend
+    ports: ["8000:8000"]
+    environment:
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+      MODEL_NAME: ${MODEL_NAME:-qwen3-vl:8b-instruct}
+      FAST_MODEL_NAME: ${FAST_MODEL_NAME:-qwen3-vl:4b-instruct}
+      CORS_ORIGINS: '["http://localhost:3000"]'
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports: ["3000:3000"]
+    depends_on:
+      backend: { condition: service_healthy }
+
+  ollama:
+    profiles: [ollama]
+    image: ollama/ollama
+    ports: ["11434:11434"]
+    volumes: [ollama:/root/.ollama]
+
+  ollama-pull:  # downloads the models once into the volume
+    profiles: [ollama]
+    image: ollama/ollama
+    environment: { OLLAMA_HOST: "http://ollama:11434" }
+    entrypoint: ["sh", "-c", "ollama pull ${MODEL_NAME:-qwen3-vl:8b-instruct} && ollama pull ${FAST_MODEL_NAME:-qwen3-vl:4b-instruct}"]
+    depends_on: [ollama]
+
+volumes:
+  ollama:
