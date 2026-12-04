@@ -84,6 +84,8 @@ def test_injected_text_backs_no_date_or_amount():
     result = analyze_letter(LetterInput(images=[b"jpeg"], text=INJECTED_TEXT), "en", llm)
 
     assert "KI-SYSTEME" not in llm.letters[0].text  # model never sees it in the text layer
+    assert llm.letters[0].images == []  # nor on the page images
+    assert result.meta.page_count == 1
     assert result.dates == []
     assert [str(m.amount) for m in result.money] == ["55.08"]
     assert result.meta.dropped_dates == 1

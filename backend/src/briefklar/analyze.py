@@ -31,8 +31,10 @@ def analyze_letter(letter: LetterInput, lang: str, llm: LLMBackend) -> LetterAna
     # any check, so it can never back a date or an amount.
     text, injected = remove_injections(letter.text) if letter.text else (None, 0)
 
+    # The page images would still show the removed text, so send the clean text alone.
+    model_input = replace(letter, text=text, images=[] if injected else letter.images)
     started = time.perf_counter()
-    result = llm.extract(load_prompt(language.prompt_name), replace(letter, text=text))
+    result = llm.extract(load_prompt(language.prompt_name), model_input)
     latency_s = time.perf_counter() - started
 
     extraction = result.extraction
