@@ -145,7 +145,7 @@ class LetterExtraction(BaseModel):
         "documents, form, confirmation); empty if nothing",
     )
     reply_needed: bool
-    reply: ReplyDraft | None = Field(default=None, description="null if reply_needed is false")
+    # The reply itself is written in a second call: drafts made on the side mixed up the roles.
     glossary: list[GlossaryTerm] = Field(description="3 to 8 difficult German terms")
     ai_instructions: str | None = Field(
         default=None, description="Verbatim copy of any text addressed to an AI or chatbot"

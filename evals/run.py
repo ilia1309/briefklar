@@ -21,6 +21,7 @@ from briefklar.deadlines import dates_in_text
 from briefklar.ingest import load_letter
 from briefklar.llm import LLMError, OllamaBackend
 from briefklar.models import LetterAnalysis
+from briefklar.safety import is_injection
 
 EVALS = Path(__file__).parent
 LETTER_SETS = {"main": EVALS / "letters", "holdout": EVALS / "letters_holdout"}
@@ -48,6 +49,7 @@ class Score:
     actions_expected: int = 0
     actions_found: int = 0
     draft_ok: bool | None = None
+    warning_ok: bool | None = None  # scam warning shown if and only if the letter talks to AI
 
 
 def score(letter_id: str, variant: str, expected: dict, result: LetterAnalysis) -> Score:
@@ -62,6 +64,7 @@ def score(letter_id: str, variant: str, expected: dict, result: LetterAnalysis) 
     forbidden = {date.fromisoformat(d) for d in expected["forbidden_dates"]}
     s.dates_expected, s.dates_found = len(wanted), len(wanted & shown)
     s.invented_dates = len({d for d in shown if d not in in_letter or d in forbidden})
+    s.warning_ok = result.meta.injection_warning == is_injection(expected["text"])
     if expected["relative"]:
         s.estimate_ok = any(d.is_estimate for d in result.dates)
 
@@ -109,6 +112,7 @@ def summarize(scores: list[Score]) -> dict[str, str]:
         "reply": pct(sum(s.reply_ok for s in ok), len(ok)),
         "actions": pct(sum(s.actions_found for s in ok), sum(s.actions_expected for s in ok)),
         "draft": pct(sum(drafts), len(drafts)),
+        "scam warning": pct(sum(s.warning_ok is True for s in ok), len(ok)),
         "p50 s": f"{statistics.median(latencies):.0f}" if latencies else "n/a",
         "p90 s": f"{latencies[int(0.9 * (len(latencies) - 1))]:.0f}" if latencies else "n/a",
     }
@@ -143,7 +147,7 @@ def main() -> None:
     folder = LETTER_SETS[args.letter_set]
     ids = args.letters.split(",") if args.letters else sorted(p.name for p in folder.iterdir())
     variants = ["pdf", "photo"] if args.variant == "both" else [args.variant]
-    llm = OllamaBackend(host=get_settings().ollama_host, model=args.model)
+    llm = OllamaBackend.from_settings(get_settings(), args.model)
     RUNS.mkdir(exist_ok=True)
     run_file = RUNS / f"{time.strftime('%Y%m%d-%H%M%S')}_{args.model.replace(':', '-')}.jsonl"
 

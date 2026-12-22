@@ -20,7 +20,7 @@ def test_analysis_combines_llm_output_checks_and_fixed_disclaimer():
     assert result.meta.page_count == 1
     assert result.meta.dropped_dates == 0
     assert [str(d.date) for d in result.dates] == ["2027-03-01", "2027-03-15"]
-    assert result.placeholders == ["[Beitragsnummer]", "[Ihr Name]"]
+    assert result.placeholders == ["[Ihr Name]"]
 
 
 def test_reply_is_hidden_when_model_says_none_needed():
@@ -133,3 +133,15 @@ def test_no_second_call_when_no_reply_needed():
     analyze_letter(LETTER, "en", llm)
 
     assert len(llm.prompts) == 1
+
+
+@pytest.mark.parametrize("harmless", ["Synthetic test letter", "None", "Bitte ausdrucken"])
+def test_harmless_text_reported_by_the_model_is_no_scam_warning(harmless):
+    llm = FakeBackend(make_extraction(ai_instructions=harmless))
+    assert not analyze_letter(LETTER, "en", llm).meta.injection_warning
+
+
+def test_statement_gets_a_placeholder_for_the_readers_own_words():
+    llm = FakeBackend(make_extraction(reply_reason="a written statement"))
+    analyze_letter(LETTER, "en", llm)
+    assert "[Ihre Begründung]" in llm.prompts[1]

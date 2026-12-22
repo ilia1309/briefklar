@@ -22,6 +22,7 @@ from briefklar.safety import amount_in_text, is_injection, remove_injections
 from briefklar.templates import MAX_FIELD_CHARS, prepare_draft
 from briefklar.translate import analysis_language, translate_analysis
 
+_STATEMENT = re.compile(r"statement|comment|explain|explanation|äußer|Stellung", re.IGNORECASE)
 _PLACEHOLDER = re.compile(r"\[[^\[\]\n]{1,40}\]")
 
 
@@ -56,7 +57,9 @@ def analyze_letter(letter: LetterInput, lang: str, llm: LLMBackend) -> LetterAna
     result = llm.extract(load_prompt(language.prompt_name), model_input)
     extraction = result.extraction
     # Photos have no text layer: the model copies AI-addressed text, and nothing in it counts.
-    ai_text = extraction.ai_instructions or ""
+    # Models also report harmless text here (a footer, "none"), so the known patterns decide.
+    reported = extraction.ai_instructions or ""
+    ai_text = reported if is_injection(reported) else ""
     ai_dates = dates_in_text(ai_text)
     raw_dates = [
         d
@@ -73,8 +76,7 @@ def analyze_letter(letter: LetterInput, lang: str, llm: LLMBackend) -> LetterAna
     reply = None
     asked = reply_request(text) if text else None
     if extraction.reply_needed or asked:
-        # Models often set reply_needed but skip the long reply field: draft it separately.
-        reply = extraction.reply or llm.draft_reply(_reply_prompt(extraction, lang, asked))
+        reply = llm.draft_reply(_reply_prompt(extraction, lang, asked))
     placeholders = sorted(set(_PLACEHOLDER.findall(reply.german_text))) if reply else []
 
     latency_s = time.perf_counter() - started  # includes the extra reply call, if any
@@ -91,7 +93,7 @@ def analyze_letter(letter: LetterInput, lang: str, llm: LLMBackend) -> LetterAna
             output_tokens=result.output_tokens,
             dropped_dates=dropped,
             dropped_amounts=len(extraction.money) - len(money),
-            injection_warning=injected > 0 or bool(ai_text.strip()),
+            injection_warning=injected > 0 or bool(ai_text),
         ),
         sender=extraction.sender,
         summary=extraction.summary,
@@ -132,7 +134,17 @@ def _with_letter_date(raw_dates: list[RawDate], text: str) -> list[RawDate]:
 
 def _reply_prompt(extraction: LetterExtraction, lang: str, asked: str | None) -> str:
     asks = extraction.reply_reason or asked or "; ".join(a.text for a in extraction.action_items)
-    request = f"Antwort auf das Schreiben ({extraction.sender.letter_type}). Verlangt wird: {asks}"
+    sender = extraction.sender
+    request = (
+        f"Ich habe einen Brief von {sender.name} bekommen ({sender.letter_type}) und antworte. "
+        f"Ich bin die Privatperson, {sender.name} ist der Empfänger. Verlangt wird von mir: {asks} "
+        "Verlangte Unterlagen lege ich bei."
+    )
+    if _STATEMENT.search(asks):
+        request += (
+            " Meine Stellungnahme schreibe ich selbst: Setze dafür nur [Ihre Begründung] als "
+            "eigenen Absatz ein."
+        )
     values = {
         "recipient": extraction.sender.name,
         "reference": extraction.sender.reference_number or "",

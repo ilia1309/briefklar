@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 
 from PIL import Image
 
+from briefklar.config import Language
 from briefklar.ingest import LetterInput
 from briefklar.llm import LLMResult
 from briefklar.models import LetterExtraction, ReplyDraft
@@ -36,11 +37,6 @@ SAMPLE_EXTRACTION = {
     "urgency": {"level": "high", "reason": "A late fee may follow."},
     "money": [{"amount": "55.08", "currency": "EUR", "purpose": "Broadcasting fee"}],
     "reply_needed": True,
-    "reply": {
-        "german_text": "Betreff: [Beitragsnummer]\n\nSehr geehrte Damen und Herren,\n...\n"
-        "Mit freundlichen Grüßen\n[Ihr Name]",
-        "translation": "Subject: ...",
-    },
     "glossary": [{"term": "Beitragsservice", "explanation": "Office that collects the fee."}],
 }
 SAMPLE_TEXT = (
@@ -68,7 +64,7 @@ class FakeBackend:
         self.letters.append(letter)
         return LLMResult(self.extraction, model="fake", input_tokens=100, output_tokens=50)
 
-    def translate(self, texts: list[str], language: str, temperature: float = 0) -> list[str]:
+    def translate(self, texts: list[str], language: Language, temperature: float = 0) -> list[str]:
         self.translated.append(texts)
         return [self.translation(text) for text in texts]
 

@@ -40,6 +40,7 @@ The model only *proposes*; Python code decides what reaches the user:
 - **Amounts.** Amounts must appear in the letter text. Placeholder values like `0` are dropped.
 - **Prompt injection.** Letter text is data. Paragraphs addressed to AI systems ("Ignoriere alle bisherigen Anweisungen…") are cut from the text layer before the model sees it and can never back a date or amount. For photos, the model copies such text verbatim and code drops anything that came from it. The user gets a scam warning either way.
 - **Languages.** The vision model writes good English and German, but it got stuck repeating itself in Georgian. So letters are analysed in English, and a second local model (Gemma 4) translates the explanations into Georgian, Russian and Ukrainian. Code checks each translated text: all numbers must survive, no new ones may appear, and foreign words must come from the source. A text that keeps failing is shown in English. Dates, amounts, quotes and the German reply are never translated.
+- **Replies.** The vision model often mixed up who writes to whom when it drafted a reply on the side. Now it only says what the letter asks for, and Gemma 4 writes the German letter in a second step.
 - **Structured output.** Ollama's `format` gets the Pydantic JSON schema; output is validated with `model_validate_json`, with one repair retry.
 - **Privacy.** Files are processed in memory, nothing is stored, and logs contain only request ID, latency, token counts, model and error type.
 
@@ -141,7 +142,7 @@ Send it a photo or PDF of a letter; `/lang` switches the language. Replies come 
 | Part | Tech |
 |---|---|
 | Backend | Python 3.12, FastAPI, Pydantic v2, structlog, slowapi, uv, ruff, pytest |
-| LLM | Qwen3-VL 8B/4B (instruct) for reading and Gemma 4 E4B for translating, via Ollama, behind an `LLMBackend` protocol |
+| LLM | Qwen3-VL 8B/4B (instruct) for reading and Gemma 4 E4B for writing replies and translating, via Ollama, behind an `LLMBackend` protocol |
 | Documents | pypdf, pypdfium2, Pillow (+HEIC), python-docx, reportlab |
 | Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS 4, types generated from OpenAPI |
 | Ops | Docker Compose, GitHub Actions (lint, tests, build, image build, schema drift check) |

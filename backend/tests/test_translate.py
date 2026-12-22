@@ -1,13 +1,15 @@
 import pytest
 
 from briefklar.analyze import analyze_letter
+from briefklar.config import SUPPORTED_LANGUAGES
 from briefklar.ingest import LetterInput
 from briefklar.llm import OllamaBackend
 from briefklar.translate import analysis_language, is_faithful, translate_texts
 from tests.helpers import FakeBackend
 from tests.test_llm import FakeClient, chunks
 
-GEORGIAN = "[ა-ჰ]"
+GEORGIAN = SUPPORTED_LANGUAGES["ka"].script
+RUSSIAN = SUPPORTED_LANGUAGES["ru"].script
 SOURCE = "Please pay 55.08 EUR within two weeks, by 15 March 2027."
 PHOTO = LetterInput(images=[b"jpeg"], text=None)
 
@@ -29,6 +31,16 @@ PHOTO = LetterInput(images=[b"jpeg"], text=None)
 )
 def test_is_faithful(translation, ok):
     assert is_faithful(SOURCE, translation, GEORGIAN) is ok
+
+
+def test_month_names_and_thousands_separators_may_change():
+    source = "You owe 1,842.00 Euro. Pay it by April 14, 2027."
+    assert is_faithful(source, "Вы должны 1 842,00 евро. Оплатите до 14.04.2027.", RUSSIAN)
+    assert not is_faithful(source, "Вы должны 1 842,00 евро. Оплатите до 14.05.2027.", RUSSIAN)
+
+
+def test_repeated_word_is_rejected():
+    assert not is_faithful("Send the proof.", "გაგზავნეთ დამადასტურებელი დამადასტურებელი", GEORGIAN)
 
 
 def test_only_weak_languages_are_translated():
@@ -69,5 +81,5 @@ def test_backend_splits_the_list_when_the_count_is_wrong():
     )
     backend = OllamaBackend("http://unused", "vision", "translator")
     backend._client = client  # type: ignore[assignment]
-    assert backend.translate(["a", "b"], "Georgian") == ["ა", "ბ"]
+    assert backend.translate(["a", "b"], SUPPORTED_LANGUAGES["ka"]) == ["ა", "ბ"]
     assert {call["model"] for call in client.calls} == {"translator"}

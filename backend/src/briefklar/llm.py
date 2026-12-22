@@ -9,7 +9,7 @@ import httpx
 import ollama
 from pydantic import BaseModel, ValidationError
 
-from briefklar.config import Settings
+from briefklar.config import Language, Settings
 from briefklar.ingest import LetterInput
 from briefklar.models import LetterExtraction, ReplyDraft, Translations
 
@@ -42,7 +42,7 @@ class LLMBackend(Protocol):
         """Write a reply letter from a text-only prompt."""
         ...
 
-    def translate(self, texts: list[str], language: str, temperature: float = 0) -> list[str]:
+    def translate(self, texts: list[str], language: Language, temperature: float = 0) -> list[str]:
         """Translate English texts. Returns one text per input, in the same order."""
         ...
 
@@ -51,17 +51,15 @@ class OllamaBackend:
     """Local models served by Ollama (https://ollama.com)."""
 
     def __init__(
-        self, host: str, model: str, translation_model: str = "", timeout_s: float = 120.0
+        self, host: str, model: str, text_model: str = "", timeout_s: float = 120.0
     ) -> None:
         self._client = ollama.Client(host=host, timeout=timeout_s)
         self._model = model
-        self._translation_model = translation_model or model
+        self._text_model = text_model or model
 
     @classmethod
     def from_settings(cls, settings: Settings, model: str | None = None) -> "OllamaBackend":
-        return cls(
-            settings.ollama_host, model or settings.model_name, settings.translation_model_name
-        )
+        return cls(settings.ollama_host, model or settings.model_name, settings.text_model_name)
 
     def extract(self, prompt: str, letter: LetterInput) -> LLMResult:
         content = prompt
@@ -72,18 +70,25 @@ class OllamaBackend:
         return LLMResult(extraction, self._model, input_tokens, output_tokens)
 
     def draft_reply(self, prompt: str) -> ReplyDraft:
-        draft, _, _ = self._structured([{"role": "user", "content": prompt}], ReplyDraft)
+        draft, _, _ = self._structured(
+            [{"role": "user", "content": prompt}], ReplyDraft, self._text_model
+        )
         return draft
 
-    def translate(self, texts: list[str], language: str, temperature: float = 0) -> list[str]:
+    def translate(self, texts: list[str], language: Language, temperature: float = 0) -> list[str]:
         template = files("briefklar.prompts").joinpath("translate.v1.md").read_text("utf-8")
         numbered = "\n".join(f"{i}. {json.dumps(t)}" for i, t in enumerate(texts, start=1))
-        prompt = template.format(target_language=language, count=len(texts), texts=numbered)
+        prompt = template.format(
+            target_language=language.prompt_name,
+            count=len(texts),
+            texts=numbered,
+            hint=f"- {language.translation_hint}\n" if language.translation_hint else "",
+        )
         try:
             answer, _, _ = self._structured(
                 [{"role": "user", "content": prompt}],
                 Translations,
-                self._translation_model,
+                self._text_model,
                 temperature,
             )
         except LLMError:
