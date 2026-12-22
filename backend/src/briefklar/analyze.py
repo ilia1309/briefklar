@@ -151,7 +151,8 @@ def _reply_prompt(extraction: LetterExtraction, lang: str, asked: str | None) ->
     asks = extraction.reply_reason or asked or "; ".join(a.text for a in extraction.action_items)
     sender = extraction.sender
     request = (
-        f"Ich habe einen Brief von {sender.name} bekommen ({sender.letter_type}) und antworte. "
+        f"Ich habe einen Brief von {sender.name} bekommen ({sender.letter_type}) und "
+        "antworte per Brief, nicht per E-Mail. "
         f"Ich bin die Privatperson, {sender.name} ist der Empfänger. Verlangt wird von mir: {asks} "
         "Verlangte Unterlagen lege ich bei. Nenne keine Fristen."
     )

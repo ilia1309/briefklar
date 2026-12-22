@@ -21,6 +21,16 @@ Everything runs **locally with open-source vision models** via [Ollama](https://
 
 > ⚠️ BriefKlar gives automated explanations and templates, **not legal advice**.
 
+## What it looks like
+
+| A tax letter explained in English | The same letter in Georgian, on a phone |
+|---|---|
+| <img src="docs/screenshots/letter-english.jpg" width="520" alt="Summary, to-do list, deadlines and amounts of a tax letter in English"> | <img src="docs/screenshots/letter-georgian-phone.jpg" width="240" alt="The same tax letter explained in Georgian on a phone screen"> |
+
+A letter with a hidden instruction for AI tools gets a warning:
+
+<img src="docs/screenshots/scam-warning.jpg" width="640" alt="Red warning above the explanation of a registration letter">
+
 ## How it works
 
 ```mermaid
@@ -40,7 +50,7 @@ The model only *proposes*; Python code decides what reaches the user:
 - **Amounts.** Amounts must appear in the letter text. Placeholder values like `0` are dropped.
 - **Prompt injection.** Letter text is data. Paragraphs addressed to AI systems ("Ignoriere alle bisherigen Anweisungen…") are cut from the text layer before the model sees it and can never back a date or amount. For photos, the model copies such text verbatim and code drops anything that came from it. The user gets a scam warning either way.
 - **Languages.** The vision model writes good English and German, but it got stuck repeating itself in Georgian. So letters are analysed in English, and a second local model (Gemma 4) translates the explanations into Georgian, Russian and Ukrainian. Code checks each translated text: all numbers must survive, no new ones may appear, and foreign words must come from the source. A text that keeps failing is shown in English. Dates, amounts, quotes and the German reply are never translated.
-- **Replies.** The vision model often mixed up who writes to whom when it drafted a reply on the side. Now it only says what the letter asks for, and Gemma 4 writes the German letter in a second step.
+- **Replies.** The vision model often mixed up who writes to whom when it drafted a reply on the side. Now it only says what the letter asks for, and Gemma 4 writes the German letter in a second step. If a letter only demands money, no reply is drafted: test drafts admitted the debt or promised to pay it, even when told not to.
 - **Structured output.** Ollama's `format` gets the Pydantic JSON schema; output is validated with `model_validate_json`, with one repair retry.
 - **Privacy.** Files are processed in memory, nothing is stored, and logs contain only request ID, latency, token counts, model and error type.
 
@@ -149,9 +159,10 @@ Send it a photo or PDF of a letter; `/lang` switches the language. Replies come 
 
 ## Limitations
 
-- Local 8B models are slow on a laptop (about 45 s per letter on an M-series Mac) and weaker than large hosted models. Georgian, Russian and Ukrainian take 10 to 30 seconds longer. The translation checks catch wrong numbers and foreign words, not every unnatural phrase.
+- Local 8B models are slow on a laptop (about 45 s per letter on an M-series Mac) and weaker than large hosted models. Georgian, Russian and Ukrainian take 10 to 30 seconds longer. The translation checks catch wrong numbers and foreign words, not every unnatural phrase: the Georgian is understandable but has grammar mistakes, so the app reminds readers that the German letter is what counts.
 - For photos there is no text layer, so quotes and amounts cannot be verified against the letter; the prompt and the injection copy are the only guard there.
 - The scores measure the English analysis. The translations were only checked by the code and by reading samples, not scored.
+- A reply can still be drafted when none is needed, for example for a bill that also explains how to object. Read every draft before sending it.
 - Only synthetic letters were used for testing. Real letters vary more.
 - Not legal advice. The tool says "you may", "usually", "check with…", never "you will win".
 
