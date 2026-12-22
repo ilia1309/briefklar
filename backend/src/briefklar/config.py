@@ -74,7 +74,9 @@ SUPPORTED_LANGUAGES: dict[str, Language] = {
         translation_hint="Use these words: late = დაგვიანებული, late payment fee = საურავი, "
         "deadline = ვადა, winter semester = ზამთრის სემესტრი, objection = გასაჩივრება, "
         "immigration office = საიმიგრაციო სამსახური, tax office = საგადასახადო სამსახური, "
-        "contribution number = გადამხდელის ნომერი, you receive BAföG = იღებთ BAföG-ს.",
+        "contribution number = გადამხდელის ნომერი, you receive BAföG = იღებთ BAföG-ს, "
+        "failure to pay = გადაუხდელობა, after deducting = გამოკლების შემდეგ, Frau = ქალბატონი, "
+        "payment reference = გადახდის დანიშნულება, you owe = უნდა გადაიხადოთ.",
     ),
     "ru": Language(
         display_name="Русский",
