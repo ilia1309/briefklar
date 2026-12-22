@@ -134,7 +134,7 @@ def estimate_relative_deadline(rule: str, letter_date: date) -> tuple[date, str]
 
 
 def _rule_in_quote(quote: str) -> str | None:
-    """The model sometimes quotes a relative deadline but forgets to name the rule."""
+    """The model sometimes quotes a relative deadline but leaves the rule out or translates it."""
     quote = re.sub(r"\s+", " ", quote)
     match = RELATIVE_DEADLINE.search(quote)
     return match.group(0) if match and STARTS_ON_ARRIVAL.match(quote, match.end()) else None
@@ -161,9 +161,10 @@ def check_dates(raw_dates: list[RawDate], letter_text: str | None) -> tuple[list
             continue
 
         estimate = None
-        rule = raw.relative_rule or _rule_in_quote(raw.source_quote)
-        if rule and letter_date:
-            estimate = estimate_relative_deadline(rule, letter_date)
+        if letter_date:
+            # The model may leave the rule out or translate it, so the German quote is the fallback.
+            for rule in (raw.relative_rule, _rule_in_quote(raw.source_quote)):
+                estimate = estimate or (rule and estimate_relative_deadline(rule, letter_date))
         if estimate:
             deadline, calculation = estimate
             checked.append(_checked(raw, deadline, is_estimate=True, calculation=calculation))

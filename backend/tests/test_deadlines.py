@@ -117,11 +117,12 @@ def test_check_dates_keeps_undated_items_without_inventing_a_date():
     assert not dates[0].is_estimate
 
 
-def test_relative_deadline_is_calculated_from_the_quote_when_the_rule_is_missing():
+@pytest.mark.parametrize("rule", [None, "within one week after receipt"])
+def test_relative_deadline_is_calculated_from_the_quote_when_the_rule_is_unusable(rule):
     dates, _ = check_dates(
         [
             raw(DateKind.LETTER_DATE, "Musterstadt, 01.03.2027", date(2027, 3, 1)),
-            raw(DateKind.DUE_DATE, "binnen einer\nWoche ab Zugang dieses Schreibens"),
+            raw(DateKind.DUE_DATE, "binnen einer\nWoche ab Zugang dieses Schreibens", rule=rule),
             raw(DateKind.OTHER, "Wir antworten Ihnen innerhalb von 3 Tagen."),
         ],
         None,

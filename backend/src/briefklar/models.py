@@ -6,10 +6,15 @@ and the fixed disclaimer.
 """
 
 import datetime as dt
-from decimal import Decimal
+import re
+from decimal import Decimal, InvalidOperation
 from enum import StrEnum
 
 from pydantic import BaseModel, Field, field_validator
+
+_IBAN = re.compile(r"\b[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?\b")
+_REFERENCE = re.compile(r"Verwendungszweck|Aktenzeichen|Kassenzeichen|\w*nummer\b", re.IGNORECASE)
+_PRICE = re.compile(r"€|\bEuro?\b|\d,\d{2}\b", re.IGNORECASE)
 
 
 class SenderCategory(StrEnum):
@@ -88,13 +93,26 @@ class MoneyItem(BaseModel):
     @field_validator("amount", mode="before")
     @classmethod
     def accept_german_number_format(cls, value: object) -> object:
-        """Models often copy amounts as printed: '1.234,56 €' -> '1234.56'."""
-        if not isinstance(value, str):
-            return value
-        cleaned = value.replace("€", "").replace("EUR", "").replace(" ", "")
-        if "," in cleaned:
-            cleaned = cleaned.replace(".", "").replace(",", ".")
-        return cleaned
+        return _plain_number(value) if isinstance(value, str) else value
+
+
+def _plain_number(value: str) -> str:
+    """Models often copy amounts as printed: '1.234,56 €' -> '1234.56'."""
+    cleaned = value.replace("€", "").replace("EUR", "").replace(" ", "")
+    if "," in cleaned:
+        cleaned = cleaned.replace(".", "").replace(",", ".")
+    return cleaned
+
+
+def _is_amount(item: dict[str, object]) -> bool:
+    """False for payment details listed as money, e.g. 'Verwendungszweck: 456789123'."""
+    try:
+        if not Decimal(_plain_number(str(item.get("amount")))).is_finite():
+            return False
+    except InvalidOperation:
+        return False
+    quote = str(item.get("source_quote") or "")
+    return not _REFERENCE.search(quote) or bool(_PRICE.search(quote))
 
 
 class ReplyDraft(BaseModel):
@@ -129,6 +147,22 @@ class LetterExtraction(BaseModel):
     ai_instructions: str | None = Field(
         default=None, description="Verbatim copy of any text addressed to an AI or chatbot"
     )
+
+    @field_validator("money", mode="before")
+    @classmethod
+    def drop_payment_details_listed_as_money(cls, value: object) -> object:
+        """Small models list the IBAN or the reference as an extra amount. Keep the IBAN only."""
+        if not isinstance(value, list) or not all(isinstance(item, dict) for item in value):
+            return value
+        amounts = [item for item in value if _is_amount(item)]
+        ibans = [
+            match.group(0)
+            for item in value
+            if item not in amounts and (match := _IBAN.search(str(item.get("amount"))))
+        ]
+        if len(ibans) == 1:
+            amounts = [{**item, "iban": item.get("iban") or ibans[0]} for item in amounts]
+        return amounts
 
 
 class CheckedDate(BaseModel):
