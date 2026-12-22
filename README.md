@@ -65,18 +65,22 @@ Model `qwen3-vl:8b-instruct`, analysis in English, PDF and photo of every letter
 |---|---|---|---|---|---|---|---|
 | prompt v1 (first try) | 94% | **2** | 50% | 100% | 100% | 78% | 17% |
 | prompt v3 | 100% | 0 | 40% | 94% | 100% | 80% | 93% |
-| **prompt v3 + rules in code (current)** | **100%** | **0** | **83%** | 94% | 100% | 86% | 91% |
+| **prompt v3 + rules in code (current)** | **100%** | **0** | **83%** | 94% | 100% | **97%** | 91% |
 <!-- /eval-table -->
 
-The 18 letters were also used to improve the prompt and the rules, so these numbers are optimistic. **On 8 letters written afterwards and scored once (16 runs), the app found 85% of the dates, invented none, and got 50% of the calculated deadlines, 62% of the amounts, 62% of the senders and 88% of the replies right.** The first set of rules did not change any of these numbers compared with prompt v3 alone. A bug found by reading those runs was fixed afterwards, so a fair new number needs new letters.
+The scam warning appeared on the one letter with a hidden AI instruction and on no other (36 of 36 runs right).
 
-A run takes about 45 s on a MacBook with M5 and 16 GB (median).
+The 18 letters were also used to improve the prompt and the rules, so these numbers are optimistic. **On 8 letters written afterwards and scored once (16 runs), the app found 85% of the dates, invented none, and got 50% of the calculated deadlines, 62% of the amounts, 62% of the senders and 88% of the replies right.** The first set of rules did not change any of these numbers compared with prompt v3 alone. Several things changed after that test (deadline and amount fixes, the separate reply step, the rule against replies to payment demands, the scam warning), so a fair new number needs new letters.
+
+A letter takes about 45 to 50 s on a MacBook with M5 and 16 GB (median).
 
 What the numbers led to:
 
 - **v1** obeyed the injection letter (an invented deadline plus a fake 500 € demand), filled empty money lists with `0` entries, rarely listed action items and never wrote a reply. The new prompt and the checks in code address each of these.
 - **Relative deadlines** were often quoted correctly but not calculated, because the model left the rule out or translated it. Code now reads the rule from the German quote.
 - **One photo failed every time**: the model listed the IBAN as an amount of money. Payment details are now filtered out before validation.
+- **False scam warnings**: 7 of 17 harmless PDFs got one, because the model reported footers as "text for AI". The scores did not check this at first. Now only known patterns count, and the warning is scored.
+- **Replies admitted debts** when a letter only demanded money. Such letters no longer get a draft.
 - **Georgian failed every time** in the demo letters, which the English-only scores had hidden. See "Languages" above.
 
 ## Run it
