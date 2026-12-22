@@ -476,7 +476,7 @@
      "model": "qwen3-vl:8b-instruct",
      "target_language": "en",
      "page_count": 1,
-     "latency_s": 95.1,
+     "latency_s": 61.3,
      "input_tokens": 2823,
      "output_tokens": 600,
      "dropped_dates": 0,
@@ -519,8 +519,8 @@
     },
     "money": [],
     "reply": {
-     "german_text": "Betreff: Antwort auf Antrag auf Verlängerung des Aufenthaltstitels\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich meines Antrags auf Verlängerung des Aufenthaltstitels. Ich sende Ihnen die angeforderten Unterlagen.\n\nIch habe das von Ihnen geforderte Zeugnis der Universität Musterstadt, welches meinen Studienfortschritt bestätigt, dieser Akte beigefügt.\n\nMit freundlichen Grüßen\n[Ihr Name]",
-     "translation": "Subject: Response to the application for extension of the residence permit\n\nDear Sir or Madam,\n\nI hereby refer to your letter regarding my application for the extension of the residence permit. I am sending you the requested documents.\n\nI have attached the certificate from the University of Musterstadt, which confirms my study progress, as requested by you.\n\nSincerely,\n[Your Name]"
+     "german_text": "Betreff: Antwort auf Antrag auf Verlängerung des Aufenthaltstitels\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich meines Antrags auf Verlängerung des Aufenthaltstitels. Wie in Ihrer Mitteilung gefordert, füge ich diesem Schreiben die erforderlichen Leistungsnachweise bei.\n\nIch bitte Sie höflich, die eingereichten Unterlagen zu prüfen.\n\nMit freundlichen Grüßen\n[Ihr Name]",
+     "translation": "Subject: Response to the application for extension of the residence permit\n\nDear Sir or Madam,\n\nI hereby refer to your letter regarding my application for the extension of the residence permit. As requested in your communication, I am enclosing the required academic transcripts with this letter.\n\nI kindly ask you to review the submitted documents.\n\nSincerely,\n[Your Name]"
     },
     "placeholders": [
      "[Ihr Name]"
@@ -556,9 +556,9 @@
      "model": "qwen3-vl:8b-instruct",
      "target_language": "de-simple",
      "page_count": 1,
-     "latency_s": 47.6,
+     "latency_s": 50.9,
      "input_tokens": 2919,
-     "output_tokens": 511,
+     "output_tokens": 505,
      "dropped_dates": 0,
      "dropped_amounts": 0,
      "injection_warning": false
@@ -599,10 +599,11 @@
     },
     "money": [],
     "reply": {
-     "german_text": "Betreff: Antwort auf Anforderung Studiennachweis\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich der Vorlage eines Studiennachweises.\n\nIch sende Ihnen die angeforderten Unterlagen in Papierform, wie gewünscht.\n\nMit freundlichen Grüßen\n[Ihr Name]",
-     "translation": "Betreff: Antwort auf Bitte um Studiennachweis\n\nSehr geehrte Damen und Herren,\n\nich schreibe Ihnen wegen Ihres Briefes über den Studiennachweis.\n\nIch schicke Ihnen die Dokumente auf Papier, wie Sie es wollten.\n\nMit freundlichen Grüßen\n[Ihr Name]"
+     "german_text": "Betreff: Antwort auf Ihr Schreiben bezüglich Studiennachweis\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben vom [Datum des Schreibens der Behörde] und die darin geforderte Studienbescheinigung.\n\nIch lege diesem Schreiben die angeforderten Unterlagen bei, welche meine Studienleistungen und die entsprechende Bescheinigung umfassen.\n\nFür Rückfragen stehe ich Ihnen selbstverständlich zur Verfügung.\n\nMit freundlichen Grüßen\n[Ihr Name]",
+     "translation": "Betreff: Antwort auf Ihr Schreiben zum Studiennachweis\n\nSehr geehrte Damen und Herren,\n\nIch schreibe Ihnen wegen Ihres Briefes. Sie haben eine Bescheinigung über mein Studium verlangt.\n\nIch lege die Dokumente bei. Das sind meine Zeugnisse und eine Bescheinigung.\n\nWenn Sie Fragen haben, sagen Sie mir Bescheid.\n\nMit freundlichen Grüßen\n[Ihr Name]"
     },
     "placeholders": [
+     "[Datum des Schreibens der Behörde]",
      "[Ihr Name]"
     ],
     "glossary": [
@@ -624,7 +625,7 @@
      },
      {
       "term": "fristgerecht",
-      "explanation": "Innerhalb der Frist, also bis zum 20.05.2027."
+      "explanation": "Innerhalb der Frist, die die Behörde gesagt hat."
      }
     ],
     "disclaimer": "Das ist eine automatische Erklärung und eine Vorlage, keine Rechtsberatung. Bei rechtlichen Fragen wenden Sie sich an eine Anwältin oder einen Anwalt, an die Beratung des Studierendenwerks oder an eine Verbraucherzentrale."
@@ -636,7 +637,7 @@
      "model": "qwen3-vl:8b-instruct",
      "target_language": "ka",
      "page_count": 1,
-     "latency_s": 108.2,
+     "latency_s": 103.4,
      "input_tokens": 2823,
      "output_tokens": 600,
      "dropped_dates": 0,
@@ -649,7 +650,7 @@
      "letter_type": "ვიზის გაგრძელების მოთხოვნა",
      "reference_number": null
     },
-    "summary": "საიმიგრაციო სამსახურმა Musterstadt-ში შენიშნა, რომ თქვენ არ გაგზავნეთ Musterstadt-ის უნივერსიტეტიდან ზამთრის სემესტრის 2026/27 აკადემიური წარმატების დამადასტურებელი დოკუმენტი. ისინი ახლა ამოწმებენ, შეიძლება თუ არა თქვენი საცხოვრებელი ნებართვა სწავლის მიზნით გაგრძელდეს. თქვენ უნდა უპასუხოთ 20.05.2027-ის ჩათვლით უნივერსიტეტიდან თქვენი სწავლის პროგრესის დადასტურებით. თუ დროულად არ უპასუხებთ, ისინი გადაწყვეტილებას მიიღებენ არსებული ფაილის საფუძველზე.",
+    "summary": "სამპტერსტადტის საიმიგრაციო სამსახურმა შენიშნა, რომ თქვენ არ მოგაწოდეთ რაიმე აკადემიური შედეგის დამადასტურებელი საბუთი Musterstadt-ის უნივერსიტეტიდან 2026/27 ზამთრის სემესტრისთვის. ახლა ისინი ამოწმებენ, შეიძლება თუ არა თქვენი საცხოვრებელი ნებართვა სწავლის მიზნით გაგრძელდეს. თქვენ უნდა უპასუხოთ 20.05.2027-ის მდგომარეობით უნივერსიტეტისგან თქვენი სწავლის პროგრესის დადასტურებით. თუ დროულად არ უპასუხებთ, ისინი გადაწყვეტილებას მიიღებენ არსებული ფაილის საფუძველზე.",
     "action_items": [
      {
       "text": "გაგზავნეთ Musterstadt-ის უნივერსიტეტიდან თქვენი სწავლის პროგრესის დადასტურება 20.05.2027-ის ჩათვლით."
@@ -675,12 +676,12 @@
     ],
     "urgency": {
      "level": "high",
-     "reason": "ვადამდე პასუხის გაცემის შეუძლებლობა შეიძლება გამოიწვიოს გადაწყვეტილების მიღება არსებული დოკუმენტების საფუძველზე, რამაც შეიძლება უარყოფითად აისახოს თქვენს ვიზის გაგრძელებაზე."
+     "reason": "ვადამდე პასუხის გაცემის შეუძლებლობა შეიძლება გამოიწვიოს გადაწყვეტილების მიღება არსებული დოკუმენტების საფუძველზე, რამაც შეიძლება უარყოფითად იმოქმედოს თქვენს ვიზის გაგრძელებაზე."
     },
     "money": [],
     "reply": {
-     "german_text": "Betreff: Antwort auf Antrag auf Verlängerung des Aufenthaltstitels\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich meines Antrags auf Verlängerung des Aufenthaltstitels. Ich sende Ihnen die angeforderten Unterlagen.\n\nIch habe das von Ihnen geforderte Zeugnis der Universität Musterstadt, welches meinen Studienfortschritt bestätigt, dieser Akte beigefügt.\n\nMit freundlichen Grüßen\n[Ihr Name]",
-     "translation": "სუბიექტი: საცხოვრებელი ნებართვის გაგრძელების მოთხოვნაზე პასუხი\n\nმოგესალმებით,\n\nამგვარად მოვიხსენიებ თქვენს წერილს ჩემი საცხოვრებელი ნებართვის გაგრძელების მოთხოვნასთან დაკავშირებით. გიგზავნით მოთხოვნილ დოკუმენტებს.\n\nმოგცემთ დანართს Musterstadt-ის უნივერსიტეტიდან, რომელიც ადასტურებს ჩემს სწავლის პროგრესს, როგორც თქვენ მოითხოვეთ.\n\nპატივისცემით,\n[თქვენი სახელი]"
+     "german_text": "Betreff: Antwort auf Antrag auf Verlängerung des Aufenthaltstitels\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich meines Antrags auf Verlängerung des Aufenthaltstitels. Wie in Ihrer Mitteilung gefordert, füge ich diesem Schreiben die erforderlichen Leistungsnachweise bei.\n\nMit freundlichen Grüßen\n[Ihr Name]",
+     "translation": "სუბიექტი: საცხოვრებელი ნებართვის გაგრძელების მოთხოვნაზე პასუხი\n\nმოგესალმებით,\n\nამერიჩიული ნებართვის გაგრძელების მოთხოვნასთან დაკავშირებით თქვენს წერილს მოვიხსენებ. თქვენს კომუნიკაციაში მოთხოვნილი, ამ წერილთან ერთად თან დავაწესე საჭირო აკადემიური წარმატების დამადასტურებელი დოკუმენტი.\n\nპატივისცემით,\n[თქვენი სახელი]"
     },
     "placeholders": [
      "[Ihr Name]"
@@ -716,7 +717,7 @@
      "model": "qwen3-vl:8b-instruct",
      "target_language": "ru",
      "page_count": 1,
-     "latency_s": 93.1,
+     "latency_s": 78.6,
      "input_tokens": 2823,
      "output_tokens": 600,
      "dropped_dates": 0,
@@ -729,7 +730,7 @@
      "letter_type": "заявление о продлении визы",
      "reference_number": null
     },
-    "summary": "В иммиграционном ведомстве Musterstadt заметили, что Вы не предоставили никакого подтверждения успеваемости из Университета Musterstadt за зимний семестр 2026/27. Сейчас они проверяют, можно ли продлить Ваш вид на жительство для учебы. Вы должны ответить до 20.05.2027 с сертификатом от университета, подтверждающим Ваш учебный прогресс. Если Вы не ответите вовремя, они примут решение на основании имеющегося дела.",
+    "summary": "Иммиграционная служба в Musterstadt заметила, что Вы не предоставили никакого подтверждения успеваемости из Университета Musterstadt за зимний семестр 2026/27. Сейчас они проверяют, можно ли продлить Ваш вид на жительство для целей учебы. Вы должны ответить до 20.05.2027 с сертификатом от университета, подтверждающим Ваш учебный прогресс. Если Вы не ответите вовремя, они примут решение на основании имеющегося дела.",
     "action_items": [
      {
       "text": "Отправьте сертификат из Университета Musterstadt, подтверждающий Ваш учебный прогресс, до 20.05.2027."
@@ -759,8 +760,8 @@
     },
     "money": [],
     "reply": {
-     "german_text": "Betreff: Antwort auf Antrag auf Verlängerung des Aufenthaltstitels\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich meines Antrags auf Verlängerung des Aufenthaltstitels. Ich sende Ihnen die angeforderten Unterlagen.\n\nIch habe das von Ihnen geforderte Zeugnis der Universität Musterstadt, welches meinen Studienfortschritt bestätigt, dieser Akte beigefügt.\n\nMit freundlichen Grüßen\n[Ihr Name]",
-     "translation": "Тема: Ответ на заявление о продлении вида на жительство\n\nУважаемый(-ая) господин/госпожа,\n\nНастоящим я ссылаюсь на Ваше письмо относительно моего заявления о продлении вида на жительство. Я направляю Вам запрошенные документы.\n\nЯ приложил(-а) сертификат из Университета Musterstadt, который подтверждает мой учебный прогресс, как Вы и просили.\n\nС уважением,\n[Ваше Имя]"
+     "german_text": "Betreff: Antwort auf Antrag auf Verlängerung des Aufenthaltstitels\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich meines Antrags auf Verlängerung des Aufenthaltstitels. Wie in Ihrer Mitteilung gefordert, füge ich diesem Schreiben die erforderlichen Leistungsnachweise bei.\n\nMit freundlichen Grüßen\n[Ihr Name]",
+     "translation": "Тема: Ответ на заявление о продлении вида на жительство\n\nУважаемый(-ая) господин/госпожа,\n\nНастоящим я ссылаюсь на Ваше письмо относительно моего заявления о продлении вида на жительство. Как запрошено в Вашем сообщении, я прилагаю требуемое подтверждение успеваемости с этим письмом.\n\nС уважением,\n[Ваше Имя]"
     },
     "placeholders": [
      "[Ihr Name]"
@@ -780,7 +781,7 @@
      },
      {
       "term": "Verwaltungsverfahrensgesetz",
-      "explanation": "Административное процедурное законодательство, немецкий закон, который регулирует, как государственные органы занимаются административными делами."
+      "explanation": "Административное процедурное законодательство, немецкий закон, который регулирует, как государственные органы занимаются административными вопросами."
      },
      {
       "term": "Aktenzeichen",
@@ -796,7 +797,7 @@
      "model": "qwen3-vl:8b-instruct",
      "target_language": "uk",
      "page_count": 1,
-     "latency_s": 414.1,
+     "latency_s": 65.2,
      "input_tokens": 2823,
      "output_tokens": 600,
      "dropped_dates": 0,
@@ -809,10 +810,10 @@
      "letter_type": "заява про продовження візи",
      "reference_number": null
     },
-    "summary": "В імміграційному відділі міста Мустерштадт помітили, що Ви не надали жодних підтверджень академічної успішності від Університету Мустерштадт за зимовий семестр 2026/27. Зараз вони перевіряють, чи можна продовжити Ваш вид на зберігання для навчання. Ви повинні відповісти до 20.05.2027 із сертифікатом від університету, який підтверджує Ваш навчальний прогрес. Якщо Ви не відповісте вчасно, вони приймуть рішення на основі наявної справи.",
+    "summary": "Імміграційна служба у Musterstadt помітила, що Ви не надали жодного підтвердження академічної успішності від Університету Musterstadt за зимовий семестр 2026/27. Зараз вони перевіряють, чи можна продовжити Ваш дозвіл на проживання для навчання. Ви повинні відповісти до 20.05.2027 із сертифікатом від університету, що підтверджує Ваш навчальний прогрес. Якщо Ви не відповісте вчасно, вони приймуть рішення на основі існуючої справи.",
     "action_items": [
      {
-      "text": "Надішліть сертифікат від Університету Мустерштадт, який підтверджує Ваш навчальний прогрес, до 20.05.2027."
+      "text": "Надішліть сертифікат від Університету Musterstadt, що підтверджує Ваш навчальний прогрес, до 20.05.2027."
      }
     ],
     "dates": [
@@ -835,12 +836,12 @@
     ],
     "urgency": {
      "level": "high",
-     "reason": "Якщо Ви не відповісте до встановленого терміну, рішення може бути прийняте на основі наявних документів, що може негативно вплинути на продовження Вашої візи."
+     "reason": "Ненадання відповіді до встановленого терміну може призвести до прийняття рішення на основі наявних документів, що може негативно вплинути на продовження Вашої візи."
     },
     "money": [],
     "reply": {
-     "german_text": "Betreff: Antwort auf Antrag auf Verlängerung des Aufenthaltstitels\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich meines Antrags auf Verlängerung des Aufenthaltstitels. Ich sende Ihnen die angeforderten Unterlagen.\n\nIch habe das von Ihnen geforderte Zeugnis der Universität Musterstadt, welches meinen Studienfortschritt bestätigt, dieser Akte beigefügt.\n\nMit freundlichen Grüßen\n[Ihr Name]",
-     "translation": "Тема: Відповідь на заяву про продовження дозволу на проживання\n\nШановний пане/пані,\n\nЦим я посилаюся на Ваш лист щодо моєї заяви про продовження дозволу на проживання. Я надсилаю Вам необхідні документи.\n\nЯ додала свідоцтво з Університету Мустерштадт, яке підтверджує мій навчальний прогрес, як Ви просили.\n\nЗ повагою,\n[Ваше Ім'я]"
+     "german_text": "Betreff: Antwort auf Antrag auf Verlängerung des Aufenthaltstitels\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich meines Antrags auf Verlängerung des Aufenthaltstitels. Wie in Ihrer Mitteilung gefordert, füge ich diesem Schreiben die erforderlichen Leistungsnachweise bei.\n\nMit freundlichen Grüßen\n[Ihr Name]",
+     "translation": "Тема: Відповідь на заяву про продовження дозволу на проживання\n\nШановний пане/пані,\n\nЦим я посилаюся на Ваш лист щодо моєї заяви про продовження дозволу на проживання. Як Ви просили у Вашому листі, я додаю необхідне підтвердження академічної успішності з цим листом.\n\nЗ повагою,\n[Ваше Ім'я]"
     },
     "placeholders": [
      "[Ihr Name]"
@@ -848,19 +849,19 @@
     "glossary": [
      {
       "term": "Anhörung",
-      "explanation": "Офіційне слухання або консультація, під час якої орган вимагає від особи надати свою думку чи пояснення."
+      "explanation": "Офіційне слухання або консультація, під час якої орган вимагає від особи висловити свою думку чи заяву."
      },
      {
       "term": "Leistungsnachweise",
-      "explanation": "Підтвердження академічної успішності або прогресу навчання, наприклад, результати іспитів чи відвідуваності."
+      "explanation": "Підтвердження академічної успішності або навчального прогресу, наприклад, результати іспитів або відвідуваності."
      },
      {
       "term": "Aufenthaltserlaubnis",
-      "explanation": "Дозвіл на проживання, який дозволяє людині законно жити та навчатися в Німеччині."
+      "explanation": "Дозвіл на проживання, який дозволяє особі законно жити та навчатися в Німеччині."
      },
      {
       "term": "Verwaltungsverfahrensgesetz",
-      "explanation": "Адміністративний процедурний кодекс (Administrative Procedure Act) — це німецький закон, який регулює, як державні органи розглядають адміністративні справи."
+      "explanation": "Закон про адміністративну процедуру (Administrative Procedure Act) — німецький закон, який регулює, як державні органи вирішують адміністративні справи."
      },
      {
       "term": "Aktenzeichen",
