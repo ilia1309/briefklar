@@ -315,3 +315,10 @@ def test_a_short_quote_on_a_photo_does_not_cost_the_amount():
     result = analyze_letter(LetterInput(images=[b"x"]), "en", llm, origin=Origin.WORLD)
     assert [m.purpose for m in result.money] == ["due"]
     assert result.meta.dropped_amounts == 1
+
+
+def test_a_german_task_that_asks_for_papers_gets_a_reply():
+    task = {"text": "Senden Sie eine Kopie des Mietvertrags an die Steuerbehörde."}
+    llm = world_backend(reply_needed=False, reply_reason="", action_items=[task])
+    result = analyze_letter(LetterInput(text=TEXT), "de-simple", llm, origin=Origin.WORLD)
+    assert result.reply is not None

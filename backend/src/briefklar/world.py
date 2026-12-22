@@ -389,8 +389,16 @@ _PAPERS = re.compile(
 )
 
 
+# Simple German is written by the vision model itself, not translated from English.
+_PAPERS_GERMAN = re.compile(
+    r"^(?:bitte )?(?:senden|schicken|reichen|geben) sie\b.*"
+    r"(?:kopien?|dokumente?|unterlagen|nachweise?|belege?|formular|erklärung|bescheinigung)",
+    re.IGNORECASE,
+)
+
+
 def _asks_for_papers(task: str) -> bool:
-    return bool(_PAPERS.search(task))
+    return bool(_PAPERS.search(task) or _PAPERS_GERMAN.search(task))
 
 
 def _prompt(version: str, **values: str) -> str:

@@ -30,6 +30,15 @@ _GERMAN_TERMS = re.compile(
     r"finanzamt|ausländerbehörde|bürgeramt|krankenkasse|jobcenter|widerspruch|bescheid",
     re.IGNORECASE,
 )
+# Seen in practice: in Georgian a tax deduction became a debt and a tax office the immigration
+# office. These words need a reason in the English text.
+_GEORGIAN_NEEDS = {
+    "დავალიანებ": re.compile(
+        r"\b(?:ow(?:e|es|ed|ing)|debts?|due|unpaid|overdue|outstanding|balance|arrears|payable)\b",
+        re.IGNORECASE,
+    ),
+    "საიმიგრაციო": re.compile(r"immigra|migration|foreign|residence", re.IGNORECASE),
+}
 MIN_CHECKED_LENGTH = 25  # shorter texts may be a name that stays in Latin letters
 
 
@@ -45,6 +54,8 @@ def is_faithful(source: str, translation: str, script: str | None) -> bool:
     if len(source) >= MIN_CHECKED_LENGTH and not _in_target_language(translation, script):
         return False
     if _REPEATED_WORD.search(translation):
+        return False
+    if any(w in translation and not need.search(source) for w, need in _GEORGIAN_NEEDS.items()):
         return False
     terms = {term.lower() for term in _GERMAN_TERMS.findall(translation)}
     if not terms <= {term.lower() for term in _GERMAN_TERMS.findall(source)}:

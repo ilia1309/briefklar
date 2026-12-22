@@ -97,7 +97,9 @@ SUPPORTED_LANGUAGES: dict[str, Language] = {
         "immigration office = საიმიგრაციო სამსახური, tax office = საგადასახადო სამსახური, "
         "contribution number = გადამხდელის ნომერი, you receive BAföG = იღებთ BAföG-ს, "
         "failure to pay = გადაუხდელობა, after deducting = გამოკლების შემდეგ, Frau = ქალბატონი, "
-        "payment reference = გადახდის დანიშნულება, you owe = უნდა გადაიხადოთ.",
+        "payment reference = გადახდის დანიშნულება, you owe = უნდა გადაიხადოთ, "
+        "tax deduction = საგადასახადო გამოქვითვა, tax credit = საგადასახადო შეღავათი, "
+        "tax year = საგადასახადო წელი, rent = ქირა, records = ჩანაწერები.",
     ),
     "ru": Language(
         display_name="Русский",
