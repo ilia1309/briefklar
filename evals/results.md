@@ -17,3 +17,5 @@ One row per run of `evals/run.py --record`. See evals/README.md.
 | 2026-12-22 | qwen3-vl:8b-instruct | v3 + text rules, quote fallback, gemma4 replies, none for payment-only letters | both | en | 36/36 | 100% | 0 | 83% | 94% | 0 | 100% | 97% | 91% | 100% | 100% | 48 | 70 |
 | 2026-12-22 | qwen3-vl:8b-instruct | analyze_world.v1 | both, world | en | 16/16 | 82% | 0 | 100% | 100% | 0 | 94% | 88% | 94% | 100% | 100% | 40 | 45 |
 | 2026-12-22 | qwen3-vl:8b-instruct | analyze_world.v1 | both, world-holdout | en | 9/10 | 88% | 0 | 100% | 100% | 0 | 100% | 100% | 91% | 100% | 100% | 43 | 47 |
+| 2026-12-22 | qwen3-vl:8b-instruct | analyze_world.v1 | both, world | en | 16/16 | 82% | 0 | 100% | 85% | 0 | 94% | 88% | 100% | 100% | 100% | 43 | 168 |
+| 2026-12-22 | qwen3-vl:8b-instruct | analyze_world.v1 | both, world | en | 16/16 | 82% | 0 | 100% | 100% | 0 | 94% | 88% | 100% | 100% | 100% | 41 | 168 |

@@ -301,6 +301,11 @@ def analyze_world(
         raw_dates, text, deadline_words or language.deadline_words
     )
 
+    # On a photo the only check is that the model says the amount twice. Its quote is sometimes
+    # cut short ("Amount due"), so the summary, the tasks and the date quotes count as well.
+    written = [extraction.summary, *(a.text for a in extraction.action_items)]
+    written += [d.source_quote for d in extraction.dates]
+    elsewhere = amounts_in_text("\n".join(s for s in written if not is_injection(s)))
     printed, ai_amounts = amounts_in_text(text) if text else None, amounts_in_text(ai_text)
     money = [
         m
@@ -309,7 +314,9 @@ def analyze_world(
         and not is_injection(m.source_quote)
         and m.amount not in ai_amounts
         and (
-            m.amount in amounts_in_text(m.source_quote) if printed is None else m.amount in printed
+            m.amount in amounts_in_text(m.source_quote) | elsewhere
+            if printed is None
+            else m.amount in printed
         )
     ]
 

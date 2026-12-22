@@ -100,6 +100,12 @@ export function AnalysisView({ result }: { result: LetterAnalysis }) {
         </Section>
       )}
 
+      {meta.dropped_dates + droppedAmounts > 0 && (
+        <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          {t("dropped", { d: meta.dropped_dates, a: droppedAmounts })}
+        </p>
+      )}
+
       {result.money.length > 0 && (
         <Section title={t("money")}>
           <ul className="space-y-3">
@@ -157,8 +163,6 @@ export function AnalysisView({ result }: { result: LetterAnalysis }) {
       <p className="rounded-xl bg-slate-100 p-4 text-sm text-slate-700">{result.disclaimer}</p>
       <p className="text-xs text-slate-400">
         {meta.model} · {meta.prompt_version} · {meta.latency_s}s · {t("pages", { n: meta.page_count })}
-        {meta.dropped_dates + droppedAmounts > 0 &&
-          ` · ${t("dropped", { d: meta.dropped_dates, a: droppedAmounts })}`}
       </p>
     </div>
   );

@@ -302,3 +302,16 @@ def test_a_task_to_send_papers_gets_a_draft(task, replies):
     llm = world_backend(reply_needed=False, reply_reason="", action_items=[{"text": task}])
     result = analyze_letter(LetterInput(text=TEXT), "en", llm, origin=Origin.WORLD)
     assert (result.reply is not None) == replies
+
+
+def test_a_short_quote_on_a_photo_does_not_cost_the_amount():
+    """Seen with three photos: the quote was cut to "Amount due" and the amount got lost."""
+    due = {"amount": "1205.36", "currency": "USD", "purpose": "due", "source_quote": "Amount due"}
+    llm = world_backend(
+        summary="The tax office wants money.",
+        action_items=[{"text": "Pay $1,205.36 by 04/19/2027."}],
+        money=[due, due | {"amount": "77.00", "purpose": "said only once"}],
+    )
+    result = analyze_letter(LetterInput(images=[b"x"]), "en", llm, origin=Origin.WORLD)
+    assert [m.purpose for m in result.money] == ["due"]
+    assert result.meta.dropped_amounts == 1

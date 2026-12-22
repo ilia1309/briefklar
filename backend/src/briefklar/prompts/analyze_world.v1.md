@@ -35,7 +35,6 @@ Rules:
    "reference_number" is the number the reader must quote, exactly as printed.
 5. Summary: 3 to 5 short, simple sentences. Say what happened and what the letter wants. Speak to
    the reader as "you" ("you owe", "you must send"), never as "he", "she", "the recipient" or by name.
-   Name the sender ("the tax office asks for ..."), never write "we" or "us".
 6. Action items: concrete steps for the reader, most important first, in {target_language}, each
    with its deadline if there is one. If the letter asks the reader to pay, send, sign, bring,
    register, reply or come to an appointment, each of these is an action item. Empty list only if
