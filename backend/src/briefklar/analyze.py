@@ -23,6 +23,12 @@ from briefklar.templates import MAX_FIELD_CHARS, prepare_draft
 from briefklar.translate import analysis_language, translate_analysis
 
 _STATEMENT = re.compile(r"statement|comment|explain|explanation|äußer|Stellung", re.IGNORECASE)
+_PAYMENT = re.compile(r"\b(re)?pay|transfer|überweis|(be|ein|ge)?zahl", re.IGNORECASE)
+_ANSWER = re.compile(
+    r"document|proof|certificate|form\b|submit|provide|appointment|sign\b|"
+    r"unterlage|nachweis|bescheinigung|formular|ausfüll|einreich|termin\b",
+    re.IGNORECASE,
+)
 _PLACEHOLDER = re.compile(r"\[[^\[\]\n]{1,40}\]")
 
 
@@ -78,7 +84,7 @@ def analyze_letter(
     money = [m for m in extraction.money if _money_supported(m, text, ai_text)]
     reply = None
     asked = reply_request(text) if text else None
-    if extraction.reply_needed or asked:
+    if asked or (extraction.reply_needed and not _only_payment(extraction)):
         reply = llm.draft_reply(_reply_prompt(extraction, lang, asked))
     placeholders = sorted(set(_PLACEHOLDER.findall(reply.german_text))) if reply else []
 
@@ -135,13 +141,19 @@ def _with_letter_date(raw_dates: list[RawDate], text: str) -> list[RawDate]:
     return [found, *raw_dates]
 
 
+def _only_payment(extraction: LetterExtraction) -> bool:
+    """A draft for a plain demand for money tends to admit the debt or promise to pay it."""
+    asks = " ".join([extraction.reply_reason or "", *(a.text for a in extraction.action_items)])
+    return bool(_PAYMENT.search(asks)) and not (_ANSWER.search(asks) or _STATEMENT.search(asks))
+
+
 def _reply_prompt(extraction: LetterExtraction, lang: str, asked: str | None) -> str:
     asks = extraction.reply_reason or asked or "; ".join(a.text for a in extraction.action_items)
     sender = extraction.sender
     request = (
         f"Ich habe einen Brief von {sender.name} bekommen ({sender.letter_type}) und antworte. "
         f"Ich bin die Privatperson, {sender.name} ist der Empfänger. Verlangt wird von mir: {asks} "
-        "Verlangte Unterlagen lege ich bei."
+        "Verlangte Unterlagen lege ich bei. Nenne keine Fristen."
     )
     if _STATEMENT.search(asks):
         request += (

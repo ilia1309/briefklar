@@ -145,3 +145,18 @@ def test_statement_gets_a_placeholder_for_the_readers_own_words():
     llm = FakeBackend(make_extraction(reply_reason="a written statement"))
     analyze_letter(LETTER, "en", llm)
     assert "[Ihre Begründung]" in llm.prompts[1]
+
+
+@pytest.mark.parametrize(
+    ("task", "drafted"),
+    [
+        ("Pay 113.49 Euro by 25.04.2027.", False),
+        ("Zahlen Sie 63,08 Euro bis zum 15.03.2027.", False),
+        ("Pay 20 Euro and send the signed form.", True),
+        ("Send proof of enrolment.", True),
+    ],
+)
+def test_no_reply_is_drafted_when_the_letter_only_wants_money(task, drafted):
+    llm = FakeBackend(make_extraction(reply_reason=task, action_items=[{"text": task}]))
+    letter = LetterInput(text=None, images=LETTER.images)
+    assert (analyze_letter(letter, "en", llm).reply is not None) == drafted

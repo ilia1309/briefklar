@@ -37,6 +37,7 @@ SAMPLE_EXTRACTION = {
     "urgency": {"level": "high", "reason": "A late fee may follow."},
     "money": [{"amount": "55.08", "currency": "EUR", "purpose": "Broadcasting fee"}],
     "reply_needed": True,
+    "reply_reason": "proof that you receive BAföG",
     "glossary": [{"term": "Beitragsservice", "explanation": "Office that collects the fee."}],
 }
 SAMPLE_TEXT = (
