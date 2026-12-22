@@ -84,10 +84,10 @@ A letter takes about 45 to 50 s on a MacBook with M5 and 16 GB (median).
 
 | set | runs that finished | dates found | invented dates | calculated deadlines | amounts | sender | reply needed | actions |
 |---|---|---|---|---|---|---|---|---|
-| 8 letters used for tuning | 16 of 16 | 82% | 0 | 100% | 100% | 94% | 88% | 94% |
+| 8 letters used for tuning | 16 of 16 | 82% | 0 | 100% | 100% | 94% | 88% | 100% |
 | **5 letters scored once at the end** | **9 of 10** | **88%** | **0** | **100%** | **100%** | **100%** | **100%** | **91%** |
 
-The percentages count finished runs only. The tenth run failed: the model repeated itself until the length limit, twice in a row. BriefKlar then shows an error and no result. Both sets are small and were written at the same time by the same author, so real letters will be harder.
+The percentages count finished runs only. The tenth run failed: the model repeated itself until the length limit, twice in a row. BriefKlar then shows an error and no result. After that, the second attempt got a penalty for repeating. The failed letter then worked, but the table keeps the first result, and the 5 letters were not scored again. On 3 of the 8 tuning photos the first attempt still runs into the limit, so these take about 3 minutes instead of 40 seconds. Both sets are small and were written at the same time by the same author, so real letters will be harder.
 
 What the numbers led to:
 
