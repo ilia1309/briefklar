@@ -160,3 +160,10 @@ def test_no_reply_is_drafted_when_the_letter_only_wants_money(task, drafted):
     llm = FakeBackend(make_extraction(reply_reason=task, action_items=[{"text": task}]))
     letter = LetterInput(text=None, images=LETTER.images)
     assert (analyze_letter(letter, "en", llm).reply is not None) == drafted
+
+
+def test_reply_prompt_names_documents_as_the_letter_does():
+    terms = ["Immatrikulationsbescheinigung", "freiwilliges Mitglied", "Nachweis"]
+    llm = FakeBackend(make_extraction(glossary=[{"term": t, "explanation": "x"} for t in terms]))
+    analyze_letter(LetterInput(text=None, images=LETTER.images), "en", llm)
+    assert f"im Brief: {terms[0]}." in llm.prompts[1]

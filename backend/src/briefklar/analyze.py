@@ -29,6 +29,9 @@ _ANSWER = re.compile(
     r"unterlage|nachweis|bescheinigung|formular|ausfüll|einreich|termin\b",
     re.IGNORECASE,
 )
+_DOCUMENT = re.compile(
+    r"bescheinigung|\wnachweis|formular|auszüge?|vertrag|zeugnis|abrechnung|ausweis", re.IGNORECASE
+)
 _PLACEHOLDER = re.compile(r"\[[^\[\]\n]{1,40}\]")
 
 
@@ -152,10 +155,16 @@ def _reply_prompt(extraction: LetterExtraction, lang: str, asked: str | None) ->
     sender = extraction.sender
     request = (
         f"Ich habe einen Brief von {sender.name} bekommen ({sender.letter_type}) und "
-        "antworte per Brief, nicht per E-Mail. "
+        "antworte mit einem Brief. "
         f"Ich bin die Privatperson, {sender.name} ist der Empfänger. Verlangt wird von mir: {asks} "
         "Verlangte Unterlagen lege ich bei. Nenne keine Fristen."
     )
+    # The English summary blurs German names of documents, so pass on the letter's own words.
+    documents = [g.term for g in extraction.glossary if _DOCUMENT.search(g.term)]
+    if asked:
+        request += f" So steht es im Brief: {asked}"
+    elif documents:
+        request += f" So heißen Unterlagen im Brief: {', '.join(documents)}."
     if _STATEMENT.search(asks):
         request += (
             " Meine Stellungnahme schreibe ich selbst: Setze dafür nur [Ihre Begründung] als "
