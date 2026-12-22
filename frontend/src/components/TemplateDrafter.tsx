@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { draftFromTemplate, getTemplates, type ApiError, type DraftResult, type Mode, type Template } from "@/lib/api";
 import { DEMO_TEMPLATES } from "@/demo/samples";
+import { useI18n } from "@/lib/i18n";
 import { DEMO_MODE } from "@/lib/config";
 import { LanguagePicker } from "./LanguagePicker";
 import { ReplyEditor } from "./ReplyEditor";
@@ -12,14 +13,15 @@ export function TemplateDrafter() {
   const [templates, setTemplates] = useState<Template[]>(DEMO_MODE ? DEMO_TEMPLATES : []);
   const [selected, setSelected] = useState<Template | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
-  const [lang, setLang] = useState("en");
+  const { lang, t: text, tt, errorText } = useI18n();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<ApiError | null>(null);
   const [draft, setDraft] = useState<DraftResult | null>(null);
   const mode: Mode = "quality";
 
   useEffect(() => {
-    if (!DEMO_MODE) getTemplates().then(setTemplates).catch((e: ApiError) => setError(e.message));
+    if (!DEMO_MODE) getTemplates().then(setTemplates).catch(setLoadError);
   }, []);
 
   function choose(template: Template) {
@@ -37,7 +39,7 @@ export function TemplateDrafter() {
     try {
       setDraft(await draftFromTemplate(selected.id, values, lang, mode));
     } catch (err) {
-      setError((err as ApiError).message);
+      setError(errorText(err as ApiError));
     } finally {
       setBusy(false);
     }
@@ -49,18 +51,18 @@ export function TemplateDrafter() {
         {templates.map((t) => (
           <button key={t.id} type="button" onClick={() => choose(t)}
             className={`rounded-xl border p-4 text-left shadow-sm ${selected?.id === t.id ? "border-blue-600 bg-blue-50" : "border-slate-200 bg-white hover:border-slate-400"}`}>
-            <p className="font-semibold">{t.title}</p>
-            <p className="mt-1 text-sm text-slate-600">{t.description}</p>
+            <p className="font-semibold">{tt(t.title)}</p>
+            <p className="mt-1 text-sm text-slate-600">{tt(t.description)}</p>
           </button>
         ))}
       </div>
 
       {selected && (
-        <Section title={selected.title}>
+        <Section title={tt(selected.title)}>
           <form onSubmit={submit} className="space-y-3">
             {selected.fields.map((f) => (
               <label key={f.name} className="block text-sm font-medium">
-                {f.label}
+                {tt(f.label)}
                 {f.required && <span className="text-red-700"> *</span>}
                 {f.multiline ? (
                   <textarea className={`${inputClass} mt-1`} rows={4} required={f.required} maxLength={1000}
@@ -71,25 +73,24 @@ export function TemplateDrafter() {
                 )}
               </label>
             ))}
-            <LanguagePicker value={lang} onChange={setLang} />
+            <LanguagePicker label={text("explainIn")} />
             {DEMO_MODE && (
-              <p className="text-sm text-slate-600">Writing letters needs the local AI model, so it is off in this demo.</p>
+              <p className="text-sm text-slate-600">{text("demoWriteOff")}</p>
             )}
             <button type="submit" className={buttonClass} disabled={busy || DEMO_MODE}>
-              {busy ? "Writing the letter…" : "Write my letter"}
+              {busy ? text("writing") : text("writeButton")}
             </button>
           </form>
         </Section>
       )}
 
-      {error && <ErrorBox message={error} />}
+      {(error || loadError) && <ErrorBox message={error ?? errorText(loadError!)} />}
       {draft && (
-        <Section title="Your letter (German)">
+        <Section title={text("yourLetter")}>
           <ReplyEditor key={draft.reply.german_text} germanText={draft.reply.german_text}
             translation={draft.reply.translation} placeholders={draft.placeholders} />
           <p className="mt-3 text-xs text-slate-500">
-            This is a draft, not legal advice. Check it, and for important matters ask a counselling
-            service (e.g. your university, Verbraucherzentrale or a migration counselling office).
+            {text("draftNote")}
           </p>
         </Section>
       )}

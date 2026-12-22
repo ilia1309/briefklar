@@ -13,7 +13,7 @@ export default function Datenschutz() {
         <li>The AI model runs on the operator&apos;s own server (Ollama). No letter is sent to third-party AI services.</li>
         <li>Server logs contain only technical data (request ID, duration, model, error type), never letter content.</li>
         <li>Your IP address is held briefly in memory for rate limiting.</li>
-        <li>No cookies, no tracking, no analytics.</li>
+        <li>No cookies, no tracking, no analytics. Your language choice is saved in your own browser only.</li>
       </ul>
     </article>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import type { LetterAnalysis } from "@/lib/api";
+import { useI18n } from "@/lib/i18n";
 import { deadlineIcs, download } from "@/lib/ics";
 import { CopyButton } from "./CopyButton";
 import { ReplyEditor } from "./ReplyEditor";
@@ -12,13 +13,6 @@ const URGENCY_STYLE = {
   low: "bg-emerald-100 text-emerald-800",
 } as const;
 
-const KIND_LABELS: Record<string, string> = {
-  letter_date: "Letter date",
-  due_date: "Deadline",
-  appointment: "Appointment",
-  other: "Date",
-};
-
 const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString("de-DE", {
     day: "2-digit",
@@ -28,28 +22,28 @@ const formatDate = (iso: string) =>
 
 export function AnalysisView({ result }: { result: LetterAnalysis }) {
   const { sender, urgency, meta } = result;
+  const { t } = useI18n();
+  const droppedAmounts = meta.dropped_amounts ?? 0;
   return (
     <div className="space-y-4">
       {meta.injection_warning && (
         <p role="alert" className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900">
-          <strong>Warning:</strong> this letter contains text addressed to AI tools. Real
-          authorities never do this, so it may be a scam. That text was ignored. Check the sender
-          independently before you pay or reply.
+          <strong>{t("scamTitle")}</strong> {t("scam")}
         </p>
       )}
 
-      <Section title="What is this letter?">
+      <Section title={t("whatIsIt")}>
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <span className="text-lg font-semibold">{sender.name}</span>
           <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${URGENCY_STYLE[urgency.level]}`}>
-            {urgency.level} urgency
+            {t(`urgency_${urgency.level}`)}
           </span>
         </div>
         <p className="text-sm text-slate-600">
           {sender.letter_type}
           {sender.reference_number && (
             <>
-              {" · ref. "}
+              {` · ${t("ref")} `}
               <code>{sender.reference_number}</code>{" "}
               <CopyButton text={sender.reference_number} />
             </>
@@ -60,7 +54,7 @@ export function AnalysisView({ result }: { result: LetterAnalysis }) {
       </Section>
 
       {result.action_items.length > 0 && (
-        <Section title="Your to-do list">
+        <Section title={t("todo")}>
           <ul className="space-y-2">
             {result.action_items.map((item) => (
               <li key={item.text}>
@@ -75,16 +69,16 @@ export function AnalysisView({ result }: { result: LetterAnalysis }) {
       )}
 
       {result.dates.length > 0 && (
-        <Section title="Dates and deadlines">
+        <Section title={t("dates")}>
           <ul className="divide-y divide-slate-100">
             {result.dates.map((d) => (
               <li key={`${d.kind}-${d.source_quote}`} className="py-3 first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold">{d.date ? formatDate(d.date) : "No exact date"}</span>
-                  <span>{d.label === d.kind ? KIND_LABELS[d.kind] : d.label}</span>
+                  <span className="font-semibold">{d.date ? formatDate(d.date) : t("noDate")}</span>
+                  <span>{d.label === d.kind ? t(`kind_${d.kind}`) : d.label}</span>
                   {d.is_estimate && (
                     <span className="rounded bg-amber-100 px-1.5 text-xs font-semibold text-amber-900">
-                      estimate, verify
+                      {t("estimate")}
                     </span>
                   )}
                   {d.date && d.kind !== "letter_date" && (
@@ -93,7 +87,7 @@ export function AnalysisView({ result }: { result: LetterAnalysis }) {
                       className={`${secondaryButtonClass} ml-auto`}
                       onClick={() => download(deadlineIcs(d, sender.name), `deadline-${d.date}.ics`)}
                     >
-                      Add to calendar
+                      {t("addCalendar")}
                     </button>
                   )}
                 </div>
@@ -108,7 +102,7 @@ export function AnalysisView({ result }: { result: LetterAnalysis }) {
       )}
 
       {result.money.length > 0 && (
-        <Section title="Money">
+        <Section title={t("money")}>
           <ul className="space-y-3">
             {result.money.map((m) => (
               <li key={`${m.amount}-${m.purpose}`}>
@@ -125,20 +119,20 @@ export function AnalysisView({ result }: { result: LetterAnalysis }) {
                 )}
                 {m.payment_reference && (
                   <p className="text-sm">
-                    Reference <code>{m.payment_reference}</code> <CopyButton text={m.payment_reference} />
+                    {t("payRef")} <code>{m.payment_reference}</code> <CopyButton text={m.payment_reference} />
                   </p>
                 )}
               </li>
             ))}
           </ul>
           <p className="mt-3 text-xs text-slate-500">
-            Compare IBAN and amount with the original letter before you pay.
+            {t("payCheck")}
           </p>
         </Section>
       )}
 
       {result.reply && (
-        <Section title="Draft reply (German)">
+        <Section title={t("reply")}>
           <ReplyEditor
             germanText={result.reply.german_text}
             translation={result.reply.translation}
@@ -148,7 +142,7 @@ export function AnalysisView({ result }: { result: LetterAnalysis }) {
       )}
 
       {result.glossary.length > 0 && (
-        <Section title="Words from the letter">
+        <Section title={t("glossary")}>
           <dl className="grid gap-x-4 gap-y-2 sm:grid-cols-[max-content_1fr]">
             {result.glossary.map((g) => (
               <div key={g.term} className="contents">
@@ -162,9 +156,9 @@ export function AnalysisView({ result }: { result: LetterAnalysis }) {
 
       <p className="rounded-xl bg-slate-100 p-4 text-sm text-slate-700">{result.disclaimer}</p>
       <p className="text-xs text-slate-400">
-        {meta.model} · {meta.prompt_version} · {meta.latency_s}s · {meta.page_count} page(s)
-        {meta.dropped_dates + (meta.dropped_amounts ?? 0) > 0 &&
-          ` · ${meta.dropped_dates} date(s) and ${meta.dropped_amounts} amount(s) not shown because they could not be verified`}
+        {meta.model} · {meta.prompt_version} · {meta.latency_s}s · {t("pages", { n: meta.page_count })}
+        {meta.dropped_dates + droppedAmounts > 0 &&
+          ` · ${t("dropped", { d: meta.dropped_dates, a: droppedAmounts })}`}
       </p>
     </div>
   );

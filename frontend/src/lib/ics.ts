@@ -2,7 +2,7 @@ import type { CheckedDate } from "./api";
 import { APP_NAME } from "./config";
 
 const escape = (text: string) =>
-  text.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  text.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
 
 /** An all-day calendar event for one deadline (RFC 5545). */
 export function deadlineIcs(date: CheckedDate, sender: string): string {

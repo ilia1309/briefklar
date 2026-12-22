@@ -1,41 +1,46 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { getLanguages, type Language } from "@/lib/api";
-import { DEMO_MODE } from "@/lib/config";
+import type { Mode } from "@/lib/api";
+import { useI18n } from "@/lib/i18n";
+import { LANGUAGES, type Lang } from "@/lib/messages";
 import { inputClass } from "./ui";
 
-const FALLBACK: Language[] = [{ code: "en", name: "English" }];
-
-export function LanguagePicker({ value, onChange }: { value: string; onChange: (code: string) => void }) {
-  const [languages, setLanguages] = useState<Language[]>(FALLBACK);
-  useEffect(() => {
-    if (DEMO_MODE) return;
-    getLanguages().then(setLanguages).catch(() => setLanguages(FALLBACK));
-  }, []);
+/** One choice for the interface and the explanations. `label` is shown above the field. */
+export function LanguagePicker({ label }: { label?: string }) {
+  const { lang, setLang, t } = useI18n();
+  const select = (
+    <select
+      aria-label={label ? undefined : t("uiLanguage")}
+      className={label ? `${inputClass} mt-1` : "rounded border border-slate-300 bg-white px-2 py-1"}
+      value={lang}
+      onChange={(e) => setLang(e.target.value as Lang)}
+    >
+      {LANGUAGES.map((l) => (
+        <option key={l.code} value={l.code}>
+          {l.name}
+        </option>
+      ))}
+    </select>
+  );
+  if (!label) return select;
   return (
     <label className="block text-sm font-medium">
-      Explain in
-      <select className={`${inputClass} mt-1`} value={value} onChange={(e) => onChange(e.target.value)}>
-        {languages.map((l) => (
-          <option key={l.code} value={l.code}>
-            {l.name}
-          </option>
-        ))}
-      </select>
+      {label}
+      {select}
     </label>
   );
 }
 
-export function ModePicker({ value, onChange }: { value: "quality" | "fast"; onChange: (m: "quality" | "fast") => void }) {
+export function ModePicker({ value, onChange }: { value: Mode; onChange: (m: Mode) => void }) {
+  const { t } = useI18n();
   return (
     <fieldset className="text-sm">
-      <legend className="font-medium">Mode</legend>
-      <div className="mt-1 flex gap-4">
+      <legend className="font-medium">{t("mode")}</legend>
+      <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
         {(["quality", "fast"] as const).map((mode) => (
           <label key={mode} className="flex items-center gap-1.5">
             <input type="radio" name="mode" checked={value === mode} onChange={() => onChange(mode)} />
-            {mode === "quality" ? "Best quality" : "Fast (smaller model)"}
+            {mode === "quality" ? t("modeQuality") : t("modeFast")}
           </label>
         ))}
       </div>
