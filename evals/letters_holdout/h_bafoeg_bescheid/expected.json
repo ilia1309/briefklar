@@ -1,0 +1,17 @@
+{
+  "category": "university",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-10-04"
+    }
+  ],
+  "relative": true,
+  "amounts": [
+    "612.00"
+  ],
+  "reply_needed": false,
+  "actions": [],
+  "forbidden_dates": [],
+  "text": "Studierendenwerk Musterstadt · Amt für Ausbildungsförderung\n\nHerrn\nOleksandr Kovalenko\nLindenweg 7\n12345 Musterstadt\n                                                            Musterstadt, 04.10.2027\nFörderungsnummer: 7788990011\n\nBescheid über Ausbildungsförderung\n\nSehr geehrter Herr Kovalenko,\n\nfür den Bewilligungszeitraum 10/2027 bis 09/2028 erhalten Sie monatlich 612,00 Euro.\nDie Auszahlung erfolgt zum Monatsende.\n\nRechtsbehelfsbelehrung: Gegen diesen Bescheid können Sie innerhalb eines Monats nach\nseiner Bekanntgabe Widerspruch beim Amt für Ausbildungsförderung einlegen.\n\nMit freundlichen Grüßen\nIhr Amt für Ausbildungsförderung"
+}

@@ -1,0 +1,56 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 916 >>
+stream
+BT /F1 10 Tf 14 TL 60 790 Td
+(Finanzamt Musterstadt · Postfach 1100 · 12340 Musterstadt) Tj T*
+() Tj T*
+(Frau) Tj T*
+(Nino Beridze) Tj T*
+(Musterstraße 12) Tj T*
+(12345 Musterstadt) Tj T*
+(                                                            Datum: 02.11.2027) Tj T*
+(Steuernummer: 205/987/65432) Tj T*
+() Tj T*
+(Erinnerung an die Abgabe der Steuererklärung 2026) Tj T*
+() Tj T*
+(Sehr geehrte Frau Beridze,) Tj T*
+() Tj T*
+(Ihre Einkommensteuererklärung für das Jahr 2026 liegt uns bisher nicht vor. Bitte) Tj T*
+(holen Sie die Abgabe bis zum 30.11.2027 nach. Andernfalls kann ein) Tj T*
+(Verspätungszuschlag von mindestens 25,00 Euro je Monat festgesetzt werden.) Tj T*
+() Tj T*
+(Haben Sie die Erklärung inzwischen übermittelt, ist dieses Schreiben gegenstandslos.) Tj T*
+() Tj T*
+(Mit freundlichen Grüßen) Tj T*
+(Ihr Finanzamt Musterstadt) Tj T*
+() Tj T*
+(Synthetic test letter \(BriefKlar evals\)) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001208 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1305
+%%EOF

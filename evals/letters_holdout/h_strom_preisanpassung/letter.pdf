@@ -1,0 +1,57 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 897 >>
+stream
+BT /F1 10 Tf 14 TL 60 790 Td
+(Stadtwerke Musterstadt GmbH · Energieallee 1 · 12345 Musterstadt) Tj T*
+() Tj T*
+(Frau) Tj T*
+(Nino Beridze) Tj T*
+(Musterstraße 12) Tj T*
+(12345 Musterstadt) Tj T*
+(                                                            Musterstadt, 18.10.2027) Tj T*
+(Kundennummer: 300-8812) Tj T*
+() Tj T*
+(Änderung Ihres Strompreises) Tj T*
+() Tj T*
+(Sehr geehrte Frau Beridze,) Tj T*
+() Tj T*
+(ab dem 01.12.2027 beträgt Ihr monatlicher Abschlag 47,50 Euro. Bisher waren es) Tj T*
+(41,00 Euro.) Tj T*
+() Tj T*
+(Sie haben wegen der Preisänderung ein Sonderkündigungsrecht zum 30.11.2027. Sind Sie) Tj T*
+(mit dem neuen Preis einverstanden, müssen Sie nichts veranlassen. Wir antworten auf) Tj T*
+(Fragen in der Regel innerhalb von drei Tagen.) Tj T*
+() Tj T*
+(Mit freundlichen Grüßen) Tj T*
+(Ihre Stadtwerke) Tj T*
+() Tj T*
+(Synthetic test letter \(BriefKlar evals\)) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001189 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1286
+%%EOF

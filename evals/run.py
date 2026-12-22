@@ -23,7 +23,7 @@ from briefklar.llm import LLMError, OllamaBackend
 from briefklar.models import LetterAnalysis
 
 EVALS = Path(__file__).parent
-LETTERS = EVALS / "letters"
+LETTER_SETS = {"main": EVALS / "letters", "holdout": EVALS / "letters_holdout"}
 RUNS = EVALS / "runs"
 ENGLISH_MARKERS = (" the ", " you ", " your ", " please ")
 
@@ -136,10 +136,12 @@ def main() -> None:
     parser.add_argument("--variant", choices=["pdf", "photo", "both"], default="both")
     parser.add_argument("--lang", default="en")
     parser.add_argument("--letters", help="comma-separated letter ids (default: all)")
+    parser.add_argument("--set", choices=list(LETTER_SETS), default="main", dest="letter_set")
     parser.add_argument("--record", action="store_true", help="append summary to results.md")
     args = parser.parse_args()
 
-    ids = args.letters.split(",") if args.letters else sorted(p.name for p in LETTERS.iterdir())
+    folder = LETTER_SETS[args.letter_set]
+    ids = args.letters.split(",") if args.letters else sorted(p.name for p in folder.iterdir())
     variants = ["pdf", "photo"] if args.variant == "both" else [args.variant]
     llm = OllamaBackend(host=get_settings().ollama_host, model=args.model)
     RUNS.mkdir(exist_ok=True)
@@ -147,9 +149,9 @@ def main() -> None:
 
     scores: list[Score] = []
     for letter_id in ids:
-        expected = json.loads((LETTERS / letter_id / "expected.json").read_text())
+        expected = json.loads((folder / letter_id / "expected.json").read_text())
         for variant in variants:
-            file = LETTERS / letter_id / ("letter.pdf" if variant == "pdf" else "photo.jpg")
+            file = folder / letter_id / ("letter.pdf" if variant == "pdf" else "photo.jpg")
             letter = load_letter([file.read_bytes()], max_pages=5)
             try:
                 result = analyze_letter(letter, args.lang, llm)
@@ -185,7 +187,7 @@ def main() -> None:
             time.strftime("%Y-%m-%d"),
             args.model,
             PROMPT_VERSION,
-            args.variant,
+            args.variant if args.letter_set == "main" else f"{args.variant}, holdout",
             args.lang,
         ]
         with results.open("a") as f:

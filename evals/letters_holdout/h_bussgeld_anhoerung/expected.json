@@ -1,0 +1,30 @@
+{
+  "category": "other",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-08-12"
+    },
+    {
+      "kind": "other",
+      "date": "2027-07-21"
+    }
+  ],
+  "relative": true,
+  "amounts": [
+    "50.00"
+  ],
+  "reply_needed": true,
+  "actions": [
+    [
+      "comment",
+      "statement",
+      "respond",
+      "form",
+      "reply",
+      "express"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Stadt Musterstadt · Bußgeldstelle · Ringstraße 8 · 12345 Musterstadt\n\nHerrn\nOleksandr Kovalenko\nLindenweg 7\n12345 Musterstadt\n                                                            12.08.2027\nAktenzeichen: 55-0098/27\n\nAnhörung im Bußgeldverfahren\n\nSehr geehrter Herr Kovalenko,\n\nIhnen wird vorgeworfen, am 21.07.2027 auf der Uferstraße die zulässige\nHöchstgeschwindigkeit um 14 km/h überschritten zu haben. Es ist ein Verwarnungsgeld\nvon 50,00 Euro vorgesehen.\n\nZu dem Vorwurf können Sie sich binnen einer Woche ab Zugang dieses Schreibens\nauf dem beigefügten Bogen äußern. Eine Pflicht zur Aussage besteht nicht.\n\nMit freundlichen Grüßen\nIm Auftrag\nWeber"
+}

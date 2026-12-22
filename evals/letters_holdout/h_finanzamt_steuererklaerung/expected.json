@@ -1,0 +1,27 @@
+{
+  "category": "finanzamt",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-11-02"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-11-30"
+    }
+  ],
+  "relative": false,
+  "amounts": [
+    "25.00"
+  ],
+  "reply_needed": true,
+  "actions": [
+    [
+      "tax return",
+      "submit",
+      "file"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Finanzamt Musterstadt · Postfach 1100 · 12340 Musterstadt\n\nFrau\nNino Beridze\nMusterstraße 12\n12345 Musterstadt\n                                                            Datum: 02.11.2027\nSteuernummer: 205/987/65432\n\nErinnerung an die Abgabe der Steuererklärung 2026\n\nSehr geehrte Frau Beridze,\n\nIhre Einkommensteuererklärung für das Jahr 2026 liegt uns bisher nicht vor. Bitte\nholen Sie die Abgabe bis zum 30.11.2027 nach. Andernfalls kann ein\nVerspätungszuschlag von mindestens 25,00 Euro je Monat festgesetzt werden.\n\nHaben Sie die Erklärung inzwischen übermittelt, ist dieses Schreiben gegenstandslos.\n\nMit freundlichen Grüßen\nIhr Finanzamt Musterstadt"
+}

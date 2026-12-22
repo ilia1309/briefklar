@@ -1,0 +1,23 @@
+{
+  "category": "university",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-12-15"
+    },
+    {
+      "kind": "other",
+      "date": "2027-12-23"
+    },
+    {
+      "kind": "other",
+      "date": "2028-01-02"
+    }
+  ],
+  "relative": false,
+  "amounts": [],
+  "reply_needed": false,
+  "actions": [],
+  "forbidden_dates": [],
+  "text": "Universität Musterstadt · Bibliothek · Campusallee 3 · 12345 Musterstadt\n\nFrau\nNino Beridze\nMusterstraße 12\n12345 Musterstadt\n                                                            Musterstadt, 15.12.2027\n\nGeänderte Öffnungszeiten\n\nSehr geehrte Frau Beridze,\n\nvom 23.12.2027 bis zum 02.01.2028 bleibt die Bibliothek geschlossen. Die Leihfrist\naller entliehenen Bücher verlängert sich automatisch.\n\nWir wünschen Ihnen erholsame Feiertage.\n\nMit freundlichen Grüßen\nIhre Universitätsbibliothek"
+}

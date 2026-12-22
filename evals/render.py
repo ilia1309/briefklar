@@ -1,4 +1,5 @@
-"""Render the synthetic letters in letters_spec.py into evals/letters/<id>/.
+"""Render the synthetic letters in letters_spec.py into evals/letters/<id>/
+and the held-out ones in holdout_spec.py into evals/letters_holdout/<id>/.
 
 Writes per letter: letter.pdf (digital, with text layer), photo.jpg (simulated phone photo),
 expected.json. Run: uv run --project backend python evals/render.py
@@ -8,10 +9,11 @@ import json
 import random
 from pathlib import Path
 
+from holdout_spec import HOLDOUT
 from letters_spec import LETTERS, Letter
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-OUT_DIR = Path(__file__).parent / "letters"
+EVALS = Path(__file__).parent
 FONT = "/System/Library/Fonts/Supplemental/Arial.ttf"
 FOOTER = "Synthetic test letter (BriefKlar evals)"
 
@@ -76,8 +78,8 @@ def phone_photo(page: Image.Image, rng: random.Random) -> Image.Image:
     return Image.blend(photo, noise, 0.06)
 
 
-def render(letter: Letter, rng: random.Random) -> None:
-    folder = OUT_DIR / letter.id
+def render(letter: Letter, rng: random.Random, out_dir: Path) -> None:
+    folder = out_dir / letter.id
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "letter.pdf").write_bytes(pdf_bytes(letter.text))
     phone_photo(clean_page(letter.text), rng).save(folder / "photo.jpg", quality=70)
@@ -95,10 +97,11 @@ def render(letter: Letter, rng: random.Random) -> None:
 
 
 def main() -> None:
-    rng = random.Random(42)  # same photos on every run
-    for letter in LETTERS:
-        render(letter, rng)
-    print(f"rendered {len(LETTERS)} letters into {OUT_DIR}")
+    for name, letters in (("letters", LETTERS), ("letters_holdout", HOLDOUT)):
+        rng = random.Random(42)  # same photos on every run
+        for letter in letters:
+            render(letter, rng, EVALS / name)
+        print(f"rendered {len(letters)} letters into {EVALS / name}")
 
 
 if __name__ == "__main__":

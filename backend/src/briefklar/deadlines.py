@@ -45,8 +45,8 @@ DELIVERY_FICTION_DAYS = 4
 
 _NUMERIC_DATE = re.compile(r"\b(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4}|\d{2})\b")
 _WORD_DATE = re.compile(r"\b(\d{1,2})\.\s?([A-Za-zäÄ]+)\s+(\d{4})\b")
-_RELATIVE = re.compile(
-    r"(?:innerhalb|binnen)\s+(?:von\s+)?(\d+|[a-zäöüß]+)\s+(monat|monaten|monats|woche|wochen|tag|tagen|tage)",
+RELATIVE_DEADLINE = re.compile(
+    r"(?:innerhalb|binnen)\s+(?:von\s+)?(\d+|[a-zäöüß]+)\s+(monat|monaten|monats|woche|wochen|tag|tagen|tage)\b",
     re.IGNORECASE,
 )
 _WORD = re.compile(r"[a-zäöüß0-9]+")
@@ -99,7 +99,7 @@ def next_working_day(day: date) -> date:
 
 def estimate_relative_deadline(rule: str, letter_date: date) -> tuple[date, str] | None:
     """Compute e.g. 'innerhalb eines Monats nach Bekanntgabe'. Returns (date, explanation)."""
-    match = _RELATIVE.search(rule)
+    match = RELATIVE_DEADLINE.search(rule)
     if not match:
         return None
     amount_text, unit = match.group(1).lower(), match.group(2).lower()

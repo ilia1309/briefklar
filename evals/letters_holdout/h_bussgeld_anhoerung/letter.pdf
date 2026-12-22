@@ -1,0 +1,58 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 935 >>
+stream
+BT /F1 10 Tf 14 TL 60 790 Td
+(Stadt Musterstadt · Bußgeldstelle · Ringstraße 8 · 12345 Musterstadt) Tj T*
+() Tj T*
+(Herrn) Tj T*
+(Oleksandr Kovalenko) Tj T*
+(Lindenweg 7) Tj T*
+(12345 Musterstadt) Tj T*
+(                                                            12.08.2027) Tj T*
+(Aktenzeichen: 55-0098/27) Tj T*
+() Tj T*
+(Anhörung im Bußgeldverfahren) Tj T*
+() Tj T*
+(Sehr geehrter Herr Kovalenko,) Tj T*
+() Tj T*
+(Ihnen wird vorgeworfen, am 21.07.2027 auf der Uferstraße die zulässige) Tj T*
+(Höchstgeschwindigkeit um 14 km/h überschritten zu haben. Es ist ein Verwarnungsgeld) Tj T*
+(von 50,00 Euro vorgesehen.) Tj T*
+() Tj T*
+(Zu dem Vorwurf können Sie sich binnen einer Woche ab Zugang dieses Schreibens) Tj T*
+(auf dem beigefügten Bogen äußern. Eine Pflicht zur Aussage besteht nicht.) Tj T*
+() Tj T*
+(Mit freundlichen Grüßen) Tj T*
+(Im Auftrag) Tj T*
+(Weber) Tj T*
+() Tj T*
+(Synthetic test letter \(BriefKlar evals\)) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001227 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1324
+%%EOF

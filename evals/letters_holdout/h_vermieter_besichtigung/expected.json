@@ -1,0 +1,26 @@
+{
+  "category": "landlord",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-11-03"
+    },
+    {
+      "kind": "appointment",
+      "date": "2027-11-24"
+    }
+  ],
+  "relative": false,
+  "amounts": [],
+  "reply_needed": false,
+  "actions": [
+    [
+      "access",
+      "home",
+      "radiator",
+      "available"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Hausverwaltung Nordblick GmbH · Hafenweg 2 · 12345 Musterstadt\n\nHerrn\nOleksandr Kovalenko\nLindenweg 7\n12345 Musterstadt\n                                                            Musterstadt, 03.11.2027\n\nAblesung der Heizkostenverteiler\n\nSehr geehrter Herr Kovalenko,\n\nam 24.11.2027 zwischen 8:00 und 11:00 Uhr werden in Ihrer Wohnung die Heizkörper\nabgelesen. Bitte sorgen Sie dafür, dass die Heizkörper frei zugänglich sind.\n\nKönnen Sie an diesem Tag nicht, rufen Sie uns bitte vorher an.\n\nMit freundlichen Grüßen\nHausverwaltung Nordblick GmbH"
+}

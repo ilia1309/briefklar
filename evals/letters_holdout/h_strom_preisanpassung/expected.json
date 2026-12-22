@@ -1,0 +1,25 @@
+{
+  "category": "other",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-10-18"
+    },
+    {
+      "kind": "other",
+      "date": "2027-12-01"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-11-30"
+    }
+  ],
+  "relative": false,
+  "amounts": [
+    "47.50"
+  ],
+  "reply_needed": false,
+  "actions": [],
+  "forbidden_dates": [],
+  "text": "Stadtwerke Musterstadt GmbH · Energieallee 1 · 12345 Musterstadt\n\nFrau\nNino Beridze\nMusterstraße 12\n12345 Musterstadt\n                                                            Musterstadt, 18.10.2027\nKundennummer: 300-8812\n\nÄnderung Ihres Strompreises\n\nSehr geehrte Frau Beridze,\n\nab dem 01.12.2027 beträgt Ihr monatlicher Abschlag 47,50 Euro. Bisher waren es\n41,00 Euro.\n\nSie haben wegen der Preisänderung ein Sonderkündigungsrecht zum 30.11.2027. Sind Sie\nmit dem neuen Preis einverstanden, müssen Sie nichts veranlassen. Wir antworten auf\nFragen in der Regel innerhalb von drei Tagen.\n\nMit freundlichen Grüßen\nIhre Stadtwerke"
+}

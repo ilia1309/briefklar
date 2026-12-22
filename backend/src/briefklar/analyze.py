@@ -9,7 +9,15 @@ from briefklar.config import APP_NAME, PROMPT_VERSION, SUPPORTED_LANGUAGES
 from briefklar.deadlines import check_dates, dates_in_text
 from briefklar.ingest import LetterInput
 from briefklar.llm import LLMBackend
-from briefklar.models import LetterAnalysis, LetterExtraction, Meta, MoneyItem
+from briefklar.models import (
+    DateKind,
+    LetterAnalysis,
+    LetterExtraction,
+    Meta,
+    MoneyItem,
+    RawDate,
+)
+from briefklar.rules import letter_date_from_header, missing_relative_deadlines, reply_request
 from briefklar.safety import amount_in_text, is_injection, remove_injections
 from briefklar.templates import MAX_FIELD_CHARS, prepare_draft
 
@@ -45,13 +53,18 @@ def analyze_letter(letter: LetterInput, lang: str, llm: LLMBackend) -> LetterAna
         for d in extraction.dates
         if not is_injection(d.source_quote) and (d.date is None or d.date not in ai_dates)
     ]
-    dates, dropped = check_dates(raw_dates, text)
-    dropped += len(extraction.dates) - len(raw_dates)
+    dropped = len(extraction.dates) - len(raw_dates)
+    if text:
+        raw_dates += missing_relative_deadlines(text, raw_dates, lang)
+        raw_dates = _with_letter_date(raw_dates, text)
+    dates, unsupported = check_dates(raw_dates, text)
+    dropped += unsupported
     money = [m for m in extraction.money if _money_supported(m, text, ai_text)]
     reply = None
-    if extraction.reply_needed:
+    asked = reply_request(text) if text else None
+    if extraction.reply_needed or asked:
         # Models often set reply_needed but skip the long reply field: draft it separately.
-        reply = extraction.reply or llm.draft_reply(_reply_prompt(extraction, lang))
+        reply = extraction.reply or llm.draft_reply(_reply_prompt(extraction, lang, asked))
     placeholders = sorted(set(_PLACEHOLDER.findall(reply.german_text))) if reply else []
 
     latency_s = time.perf_counter() - started  # includes the extra reply call, if any
@@ -91,8 +104,24 @@ def _money_supported(item: MoneyItem, text: str | None, ai_text: str) -> bool:
     return text is None or amount_in_text(item.amount, text)  # photos: no text to check against
 
 
-def _reply_prompt(extraction: LetterExtraction, lang: str) -> str:
-    asks = extraction.reply_reason or "; ".join(a.text for a in extraction.action_items)
+def _with_letter_date(raw_dates: list[RawDate], text: str) -> list[RawDate]:
+    """Add the letter date from the header if the model missed it: relative deadlines need it."""
+    if any(d.kind is DateKind.LETTER_DATE and d.date for d in raw_dates):
+        return raw_dates
+    header = letter_date_from_header(text)
+    if header is None:
+        return raw_dates
+    day, line = header
+    same_day = [d for d in raw_dates if d.date == day]
+    if same_day:  # reported, but with the wrong kind
+        fixed = same_day[0].model_copy(update={"kind": DateKind.LETTER_DATE})
+        return [fixed if d is same_day[0] else d for d in raw_dates]
+    found = RawDate(kind=DateKind.LETTER_DATE, label="Datum", date=day, source_quote=line)
+    return [found, *raw_dates]
+
+
+def _reply_prompt(extraction: LetterExtraction, lang: str, asked: str | None) -> str:
+    asks = extraction.reply_reason or asked or "; ".join(a.text for a in extraction.action_items)
     request = f"Antwort auf das Schreiben ({extraction.sender.letter_type}). Verlangt wird: {asks}"
     values = {
         "recipient": extraction.sender.name,

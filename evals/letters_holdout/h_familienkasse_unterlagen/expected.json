@@ -1,0 +1,26 @@
+{
+  "category": "other",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-09-09"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-09-30"
+    }
+  ],
+  "relative": false,
+  "amounts": [],
+  "reply_needed": true,
+  "actions": [
+    [
+      "certificate",
+      "enrol",
+      "enroll",
+      "proof"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Familienkasse Musterstadt · Amtsweg 4 · 12345 Musterstadt\n\nFrau\nNino Beridze\nMusterstraße 12\n12345 Musterstadt\n                                                            Musterstadt, den 9. September 2027\nKindergeldnummer: 115FK223344\n\nIhr Antrag auf Kindergeld\n\nSehr geehrte Frau Beridze,\n\nIhr Antrag ist bei uns eingegangen. Für die Entscheidung fehlt noch eine aktuelle\nStudienbescheinigung. Wir bitten um Übersendung bis spätestens 30. September 2027.\n\nOhne diesen Nachweis können wir über Ihren Antrag nicht entscheiden.\n\nMit freundlichen Grüßen\nIhre Familienkasse"
+}

@@ -1,0 +1,54 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 789 >>
+stream
+BT /F1 10 Tf 14 TL 60 790 Td
+(Hausverwaltung Nordblick GmbH · Hafenweg 2 · 12345 Musterstadt) Tj T*
+() Tj T*
+(Herrn) Tj T*
+(Oleksandr Kovalenko) Tj T*
+(Lindenweg 7) Tj T*
+(12345 Musterstadt) Tj T*
+(                                                            Musterstadt, 03.11.2027) Tj T*
+() Tj T*
+(Ablesung der Heizkostenverteiler) Tj T*
+() Tj T*
+(Sehr geehrter Herr Kovalenko,) Tj T*
+() Tj T*
+(am 24.11.2027 zwischen 8:00 und 11:00 Uhr werden in Ihrer Wohnung die Heizkörper) Tj T*
+(abgelesen. Bitte sorgen Sie dafür, dass die Heizkörper frei zugänglich sind.) Tj T*
+() Tj T*
+(Können Sie an diesem Tag nicht, rufen Sie uns bitte vorher an.) Tj T*
+() Tj T*
+(Mit freundlichen Grüßen) Tj T*
+(Hausverwaltung Nordblick GmbH) Tj T*
+() Tj T*
+(Synthetic test letter \(BriefKlar evals\)) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001081 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1178
+%%EOF

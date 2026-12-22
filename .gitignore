@@ -31,6 +31,7 @@ next-env.d.ts
 *.heic
 *.HEIC
 !evals/letters/**
+!evals/letters_holdout/**
 !frontend/public/**
 
 # OS / editors
