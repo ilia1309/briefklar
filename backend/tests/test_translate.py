@@ -39,6 +39,11 @@ def test_month_names_and_thousands_separators_may_change():
     assert not is_faithful(source, "Вы должны 1 842,00 евро. Оплатите до 14.05.2027.", RUSSIAN)
 
 
+def test_a_period_may_be_spelled_out():
+    assert is_faithful("The deadline is in 1 month.", "ვადა ერთ თვეში იწურება.", GEORGIAN)
+    assert not is_faithful("The fee is 8 Euro.", "საფასური რვა ევროა და ფული.", GEORGIAN)
+
+
 def test_repeated_word_is_rejected():
     assert not is_faithful("Send the proof.", "გაგზავნეთ დამადასტურებელი დამადასტურებელი", GEORGIAN)
 

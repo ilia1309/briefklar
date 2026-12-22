@@ -40,17 +40,21 @@ SUPPORTED_LANGUAGES: dict[str, Language] = {
         prompt_name="Georgian",
         disclaimer="ეს არის ავტომატური განმარტება და შაბლონი და არა იურიდიული კონსულტაცია. "
         "იურიდიულ საკითხებზე მიმართეთ ადვოკატს, Studierendenwerk-ის საკონსულტაციო სამსახურს "
-        "ან Verbraucherzentrale-ს.",
+        "ან Verbraucherzentrale-ს. ტექსტი ავტომატურად არის ნათარგმნი და შეიძლება შეცდომებს "
+        "შეიცავდეს: გადამწყვეტია გერმანული წერილი.",
         script="[ა-ჰ]",
         translation_hint="Use these words: late = დაგვიანებული, late payment fee = საურავი, "
-        "deadline = ვადა, winter semester = ზამთრის სემესტრი, objection = გასაჩივრება.",
+        "deadline = ვადა, winter semester = ზამთრის სემესტრი, objection = გასაჩივრება, "
+        "immigration office = საიმიგრაციო სამსახური, tax office = საგადასახადო სამსახური, "
+        "contribution number = გადამხდელის ნომერი, you receive BAföG = იღებთ BAföG-ს.",
     ),
     "ru": Language(
         display_name="Русский",
         prompt_name="Russian",
         disclaimer="Это автоматическое объяснение и шаблон, а не юридическая консультация. "
         "По юридическим вопросам обратитесь к адвокату, в консультацию Studierendenwerk или "
-        "в Verbraucherzentrale.",
+        "в Verbraucherzentrale. Текст переведён автоматически и может содержать ошибки: решающим "
+        "является немецкое письмо.",
         script="[а-яё]",
     ),
     "uk": Language(
@@ -58,7 +62,8 @@ SUPPORTED_LANGUAGES: dict[str, Language] = {
         prompt_name="Ukrainian",
         disclaimer="Це автоматичне пояснення та шаблон, а не юридична консультація. З юридичних "
         "питань зверніться до адвоката, до консультаційної служби Studierendenwerk або до "
-        "Verbraucherzentrale.",
+        "Verbraucherzentrale. Текст перекладено автоматично, він може містити помилки: вирішальним "
+        "є німецький лист.",
         script="[а-яіїєґ]",
     ),
 }

@@ -12,6 +12,8 @@ from briefklar.models import LetterAnalysis, ReplyDraft
 
 _NUMBER = re.compile(r"\d+")
 _THOUSANDS = re.compile(r"(?<=\d)[.,\s](?=\d{3}(?!\d))")
+# "1 month" may be written out in the translation.
+_PERIOD = re.compile(r"\b(\d{1,2}) (?:day|week|month|year)s?\b", re.IGNORECASE)
 _REPEATED_WORD = re.compile(r"\b(\w{4,}) \1\b", re.IGNORECASE)
 _LETTERS = re.compile(r"[^\W\d_]+")
 ATTEMPTS = 3
@@ -43,7 +45,7 @@ def is_faithful(source: str, translation: str, script: str) -> bool:
         return False
     wanted, got = _numbers(source), _numbers(translation)
     spelled_out = {_NUMBER_WORDS.get(word) for word in re.findall(r"[a-z]+", source.lower())}
-    return wanted <= got and got <= wanted | spelled_out
+    return wanted - set(_PERIOD.findall(source)) <= got <= wanted | spelled_out
 
 
 def _numbers(text: str) -> set[str]:
