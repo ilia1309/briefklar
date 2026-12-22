@@ -80,6 +80,15 @@ The 18 letters were also used to improve the prompt and the rules, so these numb
 
 A letter takes about 45 to 50 s on a MacBook with M5 and 16 GB (median).
 
+**Letters from other countries** (US, Canada, UK, Ireland, India, Spain, Mexico, France, Italy, Brazil, Netherlands), also synthetic, PDF and photo of each:
+
+| set | runs that finished | dates found | invented dates | calculated deadlines | amounts | sender | reply needed | actions |
+|---|---|---|---|---|---|---|---|---|
+| 8 letters used for tuning | 16 of 16 | 82% | 0 | 100% | 100% | 94% | 88% | 94% |
+| **5 letters scored once at the end** | **9 of 10** | **88%** | **0** | **100%** | **100%** | **100%** | **100%** | **91%** |
+
+The percentages count finished runs only. The tenth run failed: the model repeated itself until the length limit, twice in a row. BriefKlar then shows an error and no result. Both sets are small and were written at the same time by the same author, so real letters will be harder.
+
 What the numbers led to:
 
 - **v1** obeyed the injection letter (an invented deadline plus a fake 500 € demand), filled empty money lists with `0` entries, rarely listed action items and never wrote a reply. The new prompt and the checks in code address each of these.
