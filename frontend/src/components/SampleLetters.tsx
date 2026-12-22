@@ -9,7 +9,7 @@ export function SampleLetters({ onPick }: { onPick: (sample: Sample) => void }) 
   return (
     <div>
       <p className="mb-2 text-sm font-medium">{t("samples")}</p>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         {SAMPLES.map((s) => (
           <button key={s.id} type="button" onClick={() => onPick(s)}
             className="overflow-hidden rounded-lg border border-slate-200 bg-white text-left text-xs hover:border-blue-600">

@@ -26,6 +26,7 @@ export function Analyzer() {
   const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<LetterAnalysis | null>(null);
+  const [demoSample, setDemoSample] = useState<Sample | null>(null);
   const [dragging, setDragging] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
 
@@ -46,14 +47,16 @@ export function Analyzer() {
     else setFiles((old) => [...old.filter((f) => f.type !== "application/pdf"), ...added].slice(0, MAX_FILES));
   }
 
-  function showResult(analysis: LetterAnalysis) {
-    setResult(analysis);
+  function scrollToResult() {
     setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
   }
 
   async function pickSample(sample: Sample) {
     setError(null);
-    if (DEMO_MODE) return showResult(sample.analysis);
+    if (DEMO_MODE) {
+      setDemoSample(sample);
+      return scrollToResult();
+    }
     const blob = await (await fetch(sample.image)).blob();
     setResult(null);
     setFiles([new File([blob], `${sample.id}.jpg`, { type: "image/jpeg" })]);
@@ -65,7 +68,8 @@ export function Analyzer() {
     setError(null);
     setResult(null);
     try {
-      showResult(await analyzeLetter(files, lang, mode));
+      setResult(await analyzeLetter(files, lang, mode));
+      scrollToResult();
     } catch (e) {
       setError(errorText(e as ApiError));
     } finally {
@@ -84,7 +88,9 @@ export function Analyzer() {
           </p>
           <SampleLetters onPick={pickSample} />
         </div>
-        <div ref={resultRef}>{result && <AnalysisView result={result} />}</div>
+        <div ref={resultRef}>
+          {demoSample && <AnalysisView key={`${demoSample.id}-${lang}`} result={demoSample.analyses[lang]} />}
+        </div>
       </div>
     );
   }
