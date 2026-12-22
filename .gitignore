@@ -33,6 +33,7 @@ next-env.d.ts
 !evals/letters/**
 !evals/letters_holdout/**
 !frontend/public/**
+!docs/screenshots/**
 
 # OS / editors
 .DS_Store

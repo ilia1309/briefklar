@@ -5,7 +5,7 @@ import time
 from dataclasses import replace
 from importlib.resources import files
 
-from briefklar.config import APP_NAME, PROMPT_VERSION, SUPPORTED_LANGUAGES
+from briefklar.config import APP_NAME, PROMPT_VERSION, SUPPORTED_LANGUAGES, DeadlineWords
 from briefklar.deadlines import check_dates, dates_in_text
 from briefklar.ingest import LetterInput
 from briefklar.llm import LLMBackend
@@ -31,11 +31,14 @@ def load_prompt(target_language: str) -> str:
     return template.replace("{target_language}", target_language)
 
 
-def analyze_letter(letter: LetterInput, lang: str, llm: LLMBackend) -> LetterAnalysis:
+def analyze_letter(
+    letter: LetterInput, lang: str, llm: LLMBackend, deadline_words: DeadlineWords | None = None
+) -> LetterAnalysis:
     """Explain a letter in `lang`. Some languages are translated from the English analysis."""
     if lang in SUPPORTED_LANGUAGES and (source := analysis_language(lang)) != lang:
         started = time.perf_counter()
-        result = translate_analysis(analyze_letter(letter, source, llm), lang, llm)
+        words = SUPPORTED_LANGUAGES[lang].deadline_words
+        result = translate_analysis(analyze_letter(letter, source, llm, words), lang, llm)
         result.disclaimer = SUPPORTED_LANGUAGES[lang].disclaimer
         result.meta.target_language = lang
         result.meta.latency_s = round(time.perf_counter() - started, 1)
@@ -70,7 +73,7 @@ def analyze_letter(letter: LetterInput, lang: str, llm: LLMBackend) -> LetterAna
     if text:
         raw_dates += missing_relative_deadlines(text, raw_dates, lang)
         raw_dates = _with_letter_date(raw_dates, text)
-    dates, unsupported = check_dates(raw_dates, text)
+    dates, unsupported = check_dates(raw_dates, text, deadline_words or language.deadline_words)
     dropped += unsupported
     money = [m for m in extraction.money if _money_supported(m, text, ai_text)]
     reply = None

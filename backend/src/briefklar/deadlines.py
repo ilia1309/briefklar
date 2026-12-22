@@ -4,8 +4,10 @@ import calendar
 import re
 from datetime import date, timedelta
 
+from briefklar.config import DeadlineWords
 from briefklar.models import CheckedDate, DateKind, RawDate
 
+ENGLISH = DeadlineWords()
 GERMAN_MONTHS = {
     "januar": 1,
     "jänner": 1,
@@ -104,7 +106,9 @@ def next_working_day(day: date) -> date:
     return day
 
 
-def estimate_relative_deadline(rule: str, letter_date: date) -> tuple[date, str] | None:
+def estimate_relative_deadline(
+    rule: str, letter_date: date, words: DeadlineWords = ENGLISH
+) -> tuple[date, str] | None:
     """Compute e.g. 'innerhalb eines Monats nach Bekanntgabe'. Returns (date, explanation)."""
     match = RELATIVE_DEADLINE.search(rule)
     if not match:
@@ -116,20 +120,20 @@ def estimate_relative_deadline(rule: str, letter_date: date) -> tuple[date, str]
 
     received = letter_date + timedelta(days=DELIVERY_FICTION_DAYS)
     if unit.startswith("monat"):
-        end = add_months(received, amount)
+        end, unit = add_months(received, amount), words.month
     elif unit.startswith("woche"):
-        end = received + timedelta(weeks=amount)
+        end, unit = received + timedelta(weeks=amount), words.week
     else:
-        end = received + timedelta(days=amount)
+        end, unit = received + timedelta(days=amount), words.day
     deadline = next_working_day(end)
 
     steps = [
-        f"letter date {letter_date:%d.%m.%Y}",
-        f"+ {DELIVERY_FICTION_DAYS} days assumed delivery = {received:%d.%m.%Y}",
+        f"{words.letter_date} {letter_date:%d.%m.%Y}",
+        f"+ {DELIVERY_FICTION_DAYS} {words.day} ({words.delivery}) = {received:%d.%m.%Y}",
         f"+ {amount} {unit} = {end:%d.%m.%Y}",
     ]
     if deadline != end:
-        steps.append(f"weekend, moved to {deadline:%d.%m.%Y}")
+        steps.append(f"{words.weekend} {deadline:%d.%m.%Y}")
     return deadline, ", ".join(steps)
 
 
@@ -140,7 +144,9 @@ def _rule_in_quote(quote: str) -> str | None:
     return match.group(0) if match and STARTS_ON_ARRIVAL.match(quote, match.end()) else None
 
 
-def check_dates(raw_dates: list[RawDate], letter_text: str | None) -> tuple[list[CheckedDate], int]:
+def check_dates(
+    raw_dates: list[RawDate], letter_text: str | None, words: DeadlineWords = ENGLISH
+) -> tuple[list[CheckedDate], int]:
     """Keep only dates backed by the letter. Returns (checked dates, number dropped)."""
     checked: list[CheckedDate] = []
     dropped = 0
@@ -164,7 +170,9 @@ def check_dates(raw_dates: list[RawDate], letter_text: str | None) -> tuple[list
         if letter_date:
             # The model may leave the rule out or translate it, so the German quote is the fallback.
             for rule in (raw.relative_rule, _rule_in_quote(raw.source_quote)):
-                estimate = estimate or (rule and estimate_relative_deadline(rule, letter_date))
+                estimate = estimate or (
+                    rule and estimate_relative_deadline(rule, letter_date, words)
+                )
         if estimate:
             deadline, calculation = estimate
             checked.append(_checked(raw, deadline, is_estimate=True, calculation=calculation))

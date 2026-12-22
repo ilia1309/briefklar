@@ -2,6 +2,7 @@ from datetime import date
 
 import pytest
 
+from briefklar.config import SUPPORTED_LANGUAGES
 from briefklar.deadlines import (
     add_months,
     check_dates,
@@ -54,7 +55,7 @@ def test_relative_deadline_one_month_after_delivery():
         "innerhalb eines Monats nach Bekanntgabe", date(2027, 3, 1)
     )
     assert deadline == date(2027, 4, 5)
-    assert "+ 4 days" in calculation
+    assert "+ 4 day(s)" in calculation
 
 
 def test_relative_deadline_in_days_moves_off_weekend():
@@ -130,3 +131,11 @@ def test_relative_deadline_is_calculated_from_the_quote_when_the_rule_is_unusabl
     assert dates[1].date == date(2027, 3, 12)
     assert dates[1].is_estimate
     assert dates[2].date is None  # the sender's own promise is not the reader's deadline
+
+
+@pytest.mark.parametrize("lang", SUPPORTED_LANGUAGES)
+def test_calculation_is_written_in_the_readers_language(lang):
+    words = SUPPORTED_LANGUAGES[lang].deadline_words
+    _, text = estimate_relative_deadline("innerhalb eines Monats", date(2027, 3, 10), words)
+    assert text.startswith(words.letter_date) and f"+ 1 {words.month} = 14.04.2027" in text
+    assert lang == "en" or "letter date" not in text
