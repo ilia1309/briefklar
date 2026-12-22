@@ -1,0 +1,31 @@
+{
+  "category": "other",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-10-20"
+    },
+    {
+      "kind": "appointment",
+      "date": "2027-11-09"
+    }
+  ],
+  "relative": false,
+  "amounts": [],
+  "reply_needed": false,
+  "actions": [
+    [
+      "fast",
+      "empty stomach"
+    ],
+    [
+      "card",
+      "x-ray",
+      "insurance"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Centre hospitalier de Villexemple\nService de radiologie\n\nMme Awa Diallo                                       Villexemple, le 20 octobre 2027\n15 avenue de l'Exemple                               Dossier : R-77120\n\nMadame,\n\nVotre examen est prévu le mardi 9 novembre 2027 à 8 h 15.\n\nMerci de venir à jeun et d'apporter votre carte d'assurance et vos anciennes radiographies.\n\nEn cas d'empêchement, appelez-nous au moins 48 heures avant.\n\nCordialement,\nLe secrétariat",
+  "language": "French",
+  "ambiguous": []
+}

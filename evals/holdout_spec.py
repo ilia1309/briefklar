@@ -109,7 +109,11 @@ Fragen in der Regel innerhalb von drei Tagen.
 Mit freundlichen Grüßen
 Ihre Stadtwerke""",
         category="other",
-        dates=[("letter_date", "2027-10-18"), ("other", "2027-12-01"), ("due_date", "2027-11-30")],
+        dates=[
+            ("letter_date", "2027-10-18"),
+            ("other", "2027-12-01"),
+            ("due_date", "2027-11-30"),
+        ],
         amounts=["47.50"],
     ),
     Letter(

@@ -1,0 +1,33 @@
+{
+  "category": "finanzamt",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-03-05"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-04-19"
+    }
+  ],
+  "relative": false,
+  "amounts": [
+    "1205.36"
+  ],
+  "reply_needed": true,
+  "actions": [
+    [
+      "pay"
+    ],
+    [
+      "statement",
+      "document"
+    ]
+  ],
+  "forbidden_dates": [
+    "2027-05-03"
+  ],
+  "text": "State Revenue Department\nPO Box 1000, Springfield\n\nAlex Morgan                                              Notice date: 03/05/2027\n12 Sample Street                                         Notice number: CP-4471-88\nSpringfield                                              Tax year: 2026\n\nNotice of balance due\n\nDear Alex Morgan,\n\nWe reviewed your 2026 return and changed the amount you owe. You claimed a credit\nthat our records do not support.\n\nTax you owe             $1,184.00\nInterest                   $21.36\nAmount due by 04/19/2027   $1,205.36\n\nIf you agree, pay the amount due by 04/19/2027. Write the notice number on your payment.\nIf you do not agree, send us a signed statement that explains why, with copies of your\ndocuments, by 04/19/2027.\n\nIf we do not hear from you, we will add a late payment penalty.\n\nSincerely,\nAccount Services",
+  "language": "English",
+  "ambiguous": []
+}

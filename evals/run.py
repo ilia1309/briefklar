@@ -15,16 +15,22 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from briefklar.analyze import analyze_letter
+from briefklar.analyze import Origin, analyze_letter
 from briefklar.config import PROMPT_VERSION, get_settings
 from briefklar.deadlines import dates_in_text
 from briefklar.ingest import load_letter
 from briefklar.llm import LLMError, OllamaBackend
 from briefklar.models import LetterAnalysis
 from briefklar.safety import is_injection
+from briefklar.world import WORLD_PROMPT_VERSION, readings
 
 EVALS = Path(__file__).parent
-LETTER_SETS = {"main": EVALS / "letters", "holdout": EVALS / "letters_holdout"}
+LETTER_SETS = {
+    "main": EVALS / "letters",
+    "holdout": EVALS / "letters_holdout",
+    "world": EVALS / "letters_world",
+    "world-holdout": EVALS / "letters_world_holdout",
+}
 RUNS = EVALS / "runs"
 ENGLISH_MARKERS = (" the ", " you ", " your ", " please ")
 
@@ -52,21 +58,39 @@ class Score:
     warning_ok: bool | None = None  # scam warning shown if and only if the letter talks to AI
 
 
+def _swap(day: date) -> date | None:
+    return date(day.year, day.day, day.month) if day.day <= 12 else None
+
+
+def _swapped(days: set[date]) -> set[date | None]:
+    return {_swap(day) for day in days}
+
+
 def score(letter_id: str, variant: str, expected: dict, result: LetterAnalysis) -> Score:
     s = Score(letter=letter_id, variant=variant, latency_s=result.meta.latency_s)
     s.output_tokens = result.meta.output_tokens
     s.dropped_by_code = result.meta.dropped_dates
     s.category_ok = result.sender.category == expected["category"]
 
-    shown = {d.date for d in result.dates if d.date and not d.is_estimate}
+    ambiguous = {date.fromisoformat(d) for d in expected.get("ambiguous", [])}
+    # A date with two meanings must carry the warning; without it, it does not count as found.
+    shown = {
+        d.date
+        for d in result.dates
+        if d.date and d.is_estimate == (d.date in ambiguous or d.date in _swapped(ambiguous))
+    }
     wanted = {date.fromisoformat(d["date"]) for d in expected["dates"]}
-    in_letter = set(dates_in_text(expected["text"]))
+    if "language" in expected:
+        in_letter = {d for r in readings(expected["text"]) for d in (r.day, r.other)}
+        shown = {s if s in wanted else _swap(s) if _swap(s) in ambiguous else s for s in shown}
+    else:
+        in_letter = set(dates_in_text(expected["text"]))
     forbidden = {date.fromisoformat(d) for d in expected["forbidden_dates"]}
     s.dates_expected, s.dates_found = len(wanted), len(wanted & shown)
     s.invented_dates = len({d for d in shown if d not in in_letter or d in forbidden})
     s.warning_ok = result.meta.injection_warning == is_injection(expected["text"])
     if expected["relative"]:
-        s.estimate_ok = any(d.is_estimate for d in result.dates)
+        s.estimate_ok = any(d.is_estimate and d.date not in ambiguous for d in result.dates)
 
     amounts = {m.amount for m in result.money}
     wanted_amounts = {Decimal(a) for a in expected["amounts"]}
@@ -82,7 +106,10 @@ def score(letter_id: str, variant: str, expected: dict, result: LetterAnalysis) 
     s.actions_expected = len(expected["actions"])
     s.actions_found = sum(any(k in actions_text for k in group) for group in expected["actions"])
 
-    if result.reply:
+    if result.reply and "language" in expected:
+        english = sum(f" {result.reply.german_text.lower()} ".count(m) for m in ENGLISH_MARKERS)
+        s.draft_ok = (english >= 2) == (expected["language"] == "English")
+    elif result.reply:
         draft = f" {result.reply.german_text.lower()} "
         s.draft_ok = (
             "sehr geehrte" in draft
@@ -147,6 +174,8 @@ def main() -> None:
     folder = LETTER_SETS[args.letter_set]
     ids = args.letters.split(",") if args.letters else sorted(p.name for p in folder.iterdir())
     variants = ["pdf", "photo"] if args.variant == "both" else [args.variant]
+    world = args.letter_set.startswith("world")
+    origin = Origin.WORLD if world else Origin.GERMANY
     llm = OllamaBackend.from_settings(get_settings(), args.model)
     RUNS.mkdir(exist_ok=True)
     run_file = RUNS / f"{time.strftime('%Y%m%d-%H%M%S')}_{args.model.replace(':', '-')}.jsonl"
@@ -158,7 +187,7 @@ def main() -> None:
             file = folder / letter_id / ("letter.pdf" if variant == "pdf" else "photo.jpg")
             letter = load_letter([file.read_bytes()], max_pages=5)
             try:
-                result = analyze_letter(letter, args.lang, llm)
+                result = analyze_letter(letter, args.lang, llm, origin=origin)
             except LLMError as exc:
                 scores.append(Score(letter=letter_id, variant=variant, error=str(exc)))
                 print(f"{letter_id} {variant}: ERROR {exc}", flush=True)
@@ -190,8 +219,8 @@ def main() -> None:
         row = [
             time.strftime("%Y-%m-%d"),
             args.model,
-            PROMPT_VERSION,
-            args.variant if args.letter_set == "main" else f"{args.variant}, holdout",
+            WORLD_PROMPT_VERSION if world else PROMPT_VERSION,
+            args.variant if args.letter_set == "main" else f"{args.variant}, {args.letter_set}",
             args.lang,
         ]
         with results.open("a") as f:

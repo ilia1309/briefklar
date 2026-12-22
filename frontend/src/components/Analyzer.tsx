@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Sample } from "@/demo/samples";
-import { analyzeLetter, type ApiError, type LetterAnalysis, type Mode } from "@/lib/api";
+import { analyzeLetter, type ApiError, type LetterAnalysis, type Mode, type Origin } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { DEMO_MODE, REPO_URL } from "@/lib/config";
 import { AnalysisView } from "./AnalysisView";
-import { LanguagePicker, ModePicker } from "./LanguagePicker";
+import { LanguagePicker, ModePicker, OriginPicker } from "./LanguagePicker";
 import { SampleLetters } from "./SampleLetters";
 import { buttonClass, ErrorBox, secondaryButtonClass } from "./ui";
 
@@ -22,6 +22,7 @@ export function Analyzer() {
   const [files, setFiles] = useState<File[]>([]);
   const { lang, t, errorText } = useI18n();
   const [mode, setMode] = useState<Mode>("quality");
+  const [origin, setOrigin] = useState<Origin>("de");
   const [busy, setBusy] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -59,6 +60,7 @@ export function Analyzer() {
     }
     const blob = await (await fetch(sample.image)).blob();
     setResult(null);
+    setOrigin(sample.id.startsWith("w_") ? "world" : "de");
     setFiles([new File([blob], `${sample.id}.jpg`, { type: "image/jpeg" })]);
   }
 
@@ -68,7 +70,7 @@ export function Analyzer() {
     setError(null);
     setResult(null);
     try {
-      setResult(await analyzeLetter(files, lang, mode));
+      setResult(await analyzeLetter(files, lang, mode, origin));
       scrollToResult();
     } catch (e) {
       setError(errorText(e as ApiError));
@@ -142,6 +144,8 @@ export function Analyzer() {
         )}
 
         <SampleLetters onPick={pickSample} />
+
+        <OriginPicker value={origin} onChange={setOrigin} />
 
         <div className="grid gap-4 sm:grid-cols-2">
           <LanguagePicker label={t("explainIn")} />

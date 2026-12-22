@@ -7,9 +7,9 @@ import { download } from "@/lib/ics";
 import { CopyButton } from "./CopyButton";
 import { ErrorBox, inputClass, secondaryButtonClass } from "./ui";
 
-type Props = { germanText: string; translation: string; placeholders: string[] };
+type Props = { germanText: string; translation: string; placeholders: string[]; german?: boolean };
 
-export function ReplyEditor({ germanText, translation, placeholders }: Props) {
+export function ReplyEditor({ germanText, translation, placeholders, german = true }: Props) {
   const { t, errorText } = useI18n();
   const [text, setText] = useState(germanText);
   const [sender, setSender] = useState("");
@@ -45,7 +45,8 @@ export function ReplyEditor({ germanText, translation, placeholders }: Props) {
         </p>
       )}
       <textarea
-        aria-label={t("replyLabel")}
+        aria-label={t(german ? "replyLabel" : "replyWorld")}
+        dir="auto"
         className={`${inputClass} min-h-72 font-mono`}
         value={text}
         onChange={(e) => setText(e.target.value)}
@@ -54,7 +55,8 @@ export function ReplyEditor({ germanText, translation, placeholders }: Props) {
         <summary className="cursor-pointer font-medium">{t("translation")}</summary>
         <p className="mt-2 whitespace-pre-wrap">{translation}</p>
       </details>
-      <details className="rounded-lg bg-slate-50 p-3 text-sm">
+      {/* The file has the layout of German letters (DIN 5008), so it is only offered for those. */}
+      {german && <details className="rounded-lg bg-slate-50 p-3 text-sm">
         <summary className="cursor-pointer font-medium">{t("header")}</summary>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           <textarea className={inputClass} rows={3} placeholder={t("yourAddress")}
@@ -65,11 +67,14 @@ export function ReplyEditor({ germanText, translation, placeholders }: Props) {
             onChange={(e) => setPlace(e.target.value)} aria-label={t("city")} />
         </div>
         <p className="mt-2 text-xs text-slate-500">{t("headerNote")}</p>
-      </details>
+      </details>}
       <div className="flex flex-wrap gap-2">
         <CopyButton text={text} label={t("copyText")} />
-        <button type="button" className={secondaryButtonClass} onClick={() => save("docx")}>Download .docx</button>
-        <button type="button" className={secondaryButtonClass} onClick={() => save("pdf")}>Download PDF</button>
+        {german && (["docx", "pdf"] as const).map((format) => (
+          <button key={format} type="button" className={secondaryButtonClass} onClick={() => save(format)}>
+            Download {format === "pdf" ? "PDF" : ".docx"}
+          </button>
+        ))}
       </div>
       {error && <ErrorBox message={error} />}
     </div>

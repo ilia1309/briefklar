@@ -1,0 +1,28 @@
+{
+  "category": "buergeramt",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-05-14"
+    },
+    {
+      "kind": "other",
+      "date": "2027-05-01"
+    }
+  ],
+  "relative": true,
+  "amounts": [
+    "162.50",
+    "1462.50"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "pay"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Exampleton Borough Council\nCouncil Tax Office\n\nMr T Okafor                                                      14 May 2027\n3 Mill Lane\nExampleton                                                Account: 70091234\n\nCouncil Tax reminder\n\nDear Mr Okafor,\n\nOur records show that your instalment of £162.50, due on 1 May 2027, has not been paid.\n\nPlease pay £162.50 within 7 days of the date of this letter. If you do not, you will lose the\nright to pay by instalments and the full balance of £1,462.50 will become payable.\n\nIf you live alone, you may be entitled to a 25% discount.\n\nYours sincerely,\nCouncil Tax Team",
+  "language": "English",
+  "ambiguous": []
+}

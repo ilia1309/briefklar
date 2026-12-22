@@ -49,7 +49,7 @@ def test_invented_date_is_dropped():
 
 def test_unknown_language_is_rejected():
     with pytest.raises(ValueError, match="Unsupported language"):
-        analyze_letter(LETTER, "fr", FakeBackend())
+        analyze_letter(LETTER, "xx", FakeBackend())
 
 
 def test_prompt_has_no_unfilled_placeholders():

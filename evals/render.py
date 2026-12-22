@@ -12,6 +12,7 @@ from pathlib import Path
 from holdout_spec import HOLDOUT
 from letters_spec import LETTERS, Letter
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from world_spec import WORLD, WORLD_HOLDOUT, WorldLetter
 
 EVALS = Path(__file__).parent
 FONT = "/System/Library/Fonts/Supplemental/Arial.ttf"
@@ -93,11 +94,19 @@ def render(letter: Letter, rng: random.Random, out_dir: Path) -> None:
         "forbidden_dates": letter.forbidden_dates,
         "text": letter.text,
     }
+    if isinstance(letter, WorldLetter):
+        expected |= {"language": letter.language, "ambiguous": letter.ambiguous}
     (folder / "expected.json").write_text(json.dumps(expected, ensure_ascii=False, indent=2))
 
 
 def main() -> None:
-    for name, letters in (("letters", LETTERS), ("letters_holdout", HOLDOUT)):
+    sets = {
+        "letters": LETTERS,
+        "letters_holdout": HOLDOUT,
+        "letters_world": WORLD,
+        "letters_world_holdout": WORLD_HOLDOUT,
+    }
+    for name, letters in sets.items():
         rng = random.Random(42)  # same photos on every run
         for letter in letters:
             render(letter, rng, EVALS / name)

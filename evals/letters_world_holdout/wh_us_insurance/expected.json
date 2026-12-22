@@ -1,0 +1,28 @@
+{
+  "category": "krankenkasse",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-06-09"
+    },
+    {
+      "kind": "other",
+      "date": "2027-05-28"
+    }
+  ],
+  "relative": true,
+  "amounts": [
+    "2340.00"
+  ],
+  "reply_needed": true,
+  "actions": [
+    [
+      "bill",
+      "form"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Example Health Plan\nMember Services\n\nJordan Lee                                                     June 9, 2027\n77 Test Road, Apt 3                                            Member ID: XH-203-771\n\nYour claim needs more information\n\nDear Jordan Lee,\n\nWe received a claim for your visit on 05/28/2027. The clinic billed $2,340.00. We cannot\nprocess it yet.\n\nPlease send us the itemized bill and the completed accident form within 45 days of the date of\nthis letter. If we do not receive them, the claim will be denied and you may owe the full\namount.\n\nSincerely,\nClaims Department",
+  "language": "English",
+  "ambiguous": []
+}

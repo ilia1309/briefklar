@@ -1,7 +1,7 @@
 "use client";
 
 import type { LetterAnalysis } from "@/lib/api";
-import { useI18n } from "@/lib/i18n";
+import { htmlLang, useI18n } from "@/lib/i18n";
 import { deadlineIcs, download } from "@/lib/ics";
 import { CopyButton } from "./CopyButton";
 import { ReplyEditor } from "./ReplyEditor";
@@ -13,16 +13,15 @@ const URGENCY_STYLE = {
   low: "bg-emerald-100 text-emerald-800",
 } as const;
 
-const formatDate = (iso: string) =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString("de-DE", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
+// The month as a word: 04/03/2027 means different days in different countries.
+const formatDate = (iso: string, locale: string) =>
+  new Date(`${iso}T00:00:00`).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
 
 export function AnalysisView({ result }: { result: LetterAnalysis }) {
   const { sender, urgency, meta } = result;
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const locale = lang === "en" ? "en-GB" : htmlLang(lang);
+  const german = (meta.letter_language ?? "German") === "German";
   const droppedAmounts = meta.dropped_amounts ?? 0;
   return (
     <div className="space-y-4">
@@ -74,7 +73,7 @@ export function AnalysisView({ result }: { result: LetterAnalysis }) {
             {result.dates.map((d) => (
               <li key={`${d.kind}-${d.source_quote}`} className="py-3 first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold">{d.date ? formatDate(d.date) : t("noDate")}</span>
+                  <span className="font-semibold">{d.date ? formatDate(d.date, locale) : t("noDate")}</span>
                   <span>{d.label === d.kind ? t(`kind_${d.kind}`) : d.label}</span>
                   {d.is_estimate && (
                     <span className="rounded bg-amber-100 px-1.5 text-xs font-semibold text-amber-900">
@@ -84,7 +83,7 @@ export function AnalysisView({ result }: { result: LetterAnalysis }) {
                   {d.date && d.kind !== "letter_date" && (
                     <button
                       type="button"
-                      className={`${secondaryButtonClass} ml-auto`}
+                      className={`${secondaryButtonClass} ms-auto`}
                       onClick={() => download(deadlineIcs(d, sender.name), `deadline-${d.date}.ics`)}
                     >
                       {t("addCalendar")}
@@ -92,13 +91,19 @@ export function AnalysisView({ result }: { result: LetterAnalysis }) {
                   )}
                 </div>
                 {d.calculation && <p className="mt-1 text-xs text-slate-500">{d.calculation}</p>}
-                <blockquote className="mt-1 border-l-2 border-slate-300 pl-2 text-sm italic text-slate-600">
+                <blockquote className="mt-1 border-s-2 border-slate-300 ps-2 text-sm italic text-slate-600">
                   {d.source_quote}
                 </blockquote>
               </li>
             ))}
           </ul>
         </Section>
+      )}
+
+      {meta.dropped_dates + droppedAmounts > 0 && (
+        <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          {t("dropped", { d: meta.dropped_dates, a: droppedAmounts })}
+        </p>
       )}
 
       {result.money.length > 0 && (
@@ -108,7 +113,7 @@ export function AnalysisView({ result }: { result: LetterAnalysis }) {
               <li key={`${m.amount}-${m.purpose}`}>
                 <p>
                   <span className="font-semibold">
-                    {Number(m.amount).toLocaleString("de-DE", { minimumFractionDigits: 2 })} {m.currency}
+                    {Number(m.amount).toLocaleString(german ? "de-DE" : locale, { minimumFractionDigits: 2 })} {m.currency}
                   </span>{" "}
                   {m.purpose}
                 </p>
@@ -132,11 +137,12 @@ export function AnalysisView({ result }: { result: LetterAnalysis }) {
       )}
 
       {result.reply && (
-        <Section title={t("reply")}>
+        <Section title={t(german ? "reply" : "replyWorld")}>
           <ReplyEditor
             germanText={result.reply.german_text}
             translation={result.reply.translation}
             placeholders={result.placeholders}
+            german={german}
           />
         </Section>
       )}
@@ -157,8 +163,6 @@ export function AnalysisView({ result }: { result: LetterAnalysis }) {
       <p className="rounded-xl bg-slate-100 p-4 text-sm text-slate-700">{result.disclaimer}</p>
       <p className="text-xs text-slate-400">
         {meta.model} · {meta.prompt_version} · {meta.latency_s}s · {t("pages", { n: meta.page_count })}
-        {meta.dropped_dates + droppedAmounts > 0 &&
-          ` · ${t("dropped", { d: meta.dropped_dates, a: droppedAmounts })}`}
       </p>
     </div>
   );

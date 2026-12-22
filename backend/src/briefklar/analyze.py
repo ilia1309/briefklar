@@ -3,6 +3,7 @@
 import re
 import time
 from dataclasses import replace
+from enum import StrEnum
 from importlib.resources import files
 
 from briefklar.config import APP_NAME, PROMPT_VERSION, SUPPORTED_LANGUAGES, DeadlineWords
@@ -21,6 +22,7 @@ from briefklar.rules import letter_date_from_header, missing_relative_deadlines,
 from briefklar.safety import amount_in_text, is_injection, remove_injections
 from briefklar.templates import MAX_FIELD_CHARS, prepare_draft
 from briefklar.translate import analysis_language, translate_analysis
+from briefklar.world import analyze_world
 
 _STATEMENT = re.compile(r"statement|comment|explain|explanation|äußer|Stellung", re.IGNORECASE)
 _PAYMENT = re.compile(r"\b(re)?pay|transfer|überweis|(be|ein|ge)?zahl", re.IGNORECASE)
@@ -40,15 +42,29 @@ def load_prompt(target_language: str) -> str:
     return template.replace("{target_language}", target_language)
 
 
+class Origin(StrEnum):
+    """Where the letter comes from. German letters get German rules (posting time, objections)."""
+
+    GERMANY = "de"
+    WORLD = "world"
+
+
 def analyze_letter(
-    letter: LetterInput, lang: str, llm: LLMBackend, deadline_words: DeadlineWords | None = None
+    letter: LetterInput,
+    lang: str,
+    llm: LLMBackend,
+    deadline_words: DeadlineWords | None = None,
+    origin: Origin = Origin.GERMANY,
 ) -> LetterAnalysis:
     """Explain a letter in `lang`. Some languages are translated from the English analysis."""
     if lang in SUPPORTED_LANGUAGES and (source := analysis_language(lang)) != lang:
         started = time.perf_counter()
         words = SUPPORTED_LANGUAGES[lang].deadline_words
-        result = translate_analysis(analyze_letter(letter, source, llm, words), lang, llm)
-        result.disclaimer = SUPPORTED_LANGUAGES[lang].disclaimer
+        result = translate_analysis(analyze_letter(letter, source, llm, words, origin), lang, llm)
+        target = SUPPORTED_LANGUAGES[lang]
+        result.disclaimer = (
+            target.disclaimer if origin is Origin.GERMANY else target.world_disclaimer
+        )
         result.meta.target_language = lang
         result.meta.latency_s = round(time.perf_counter() - started, 1)
         return result
@@ -58,6 +74,9 @@ def analyze_letter(
         raise ValueError(
             f"Unsupported language '{lang}'. Choose from: {', '.join(SUPPORTED_LANGUAGES)}"
         )
+
+    if origin is Origin.WORLD:
+        return analyze_world(letter, lang, llm, deadline_words)
 
     # Text addressed to AI systems is removed before the model sees the text layer and before
     # any check, so it can never back a date or an amount.

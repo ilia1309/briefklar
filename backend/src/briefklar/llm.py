@@ -16,11 +16,15 @@ from briefklar.models import LetterExtraction, ReplyDraft, Translations
 # One extra attempt with the validation errors fed back to the model.
 MAX_ATTEMPTS = 2
 # A full analysis is ~600-2000 tokens; the cap stops a looping model.
-MAX_OUTPUT_TOKENS = 4000
+MAX_OUTPUT_TOKENS = 3000
 
 
 class LLMError(RuntimeError):
     """The model could not produce a usable answer. The message is safe to show."""
+
+
+class AnswerTooLong(LLMError):
+    """The model did not stop by itself."""
 
 
 @dataclass(frozen=True)
@@ -34,7 +38,12 @@ class LLMResult:
 class LLMBackend(Protocol):
     """What the app needs from a language model."""
 
-    def extract(self, prompt: str, letter: LetterInput) -> LLMResult:
+    def extract(
+        self,
+        prompt: str,
+        letter: LetterInput,
+        schema: type[LetterExtraction] = LetterExtraction,
+    ) -> LLMResult:
         """Analyse a letter (images + optional text) into a LetterExtraction."""
         ...
 
@@ -61,12 +70,17 @@ class OllamaBackend:
     def from_settings(cls, settings: Settings, model: str | None = None) -> "OllamaBackend":
         return cls(settings.ollama_host, model or settings.model_name, settings.text_model_name)
 
-    def extract(self, prompt: str, letter: LetterInput) -> LLMResult:
+    def extract(
+        self,
+        prompt: str,
+        letter: LetterInput,
+        schema: type[LetterExtraction] = LetterExtraction,
+    ) -> LLMResult:
         content = prompt
         if letter.text:
             content += f"\n\n<letter_text>\n{letter.text}\n</letter_text>"
         message = {"role": "user", "content": content, "images": letter.images}
-        extraction, input_tokens, output_tokens = self._structured([message], LetterExtraction)
+        extraction, input_tokens, output_tokens = self._structured([message], schema)
         return LLMResult(extraction, self._model, input_tokens, output_tokens)
 
     def draft_reply(self, prompt: str) -> ReplyDraft:
@@ -143,6 +157,23 @@ class OllamaBackend:
         model: str,
         temperature: float,
     ) -> tuple[str, int, int]:
+        """One call, and a second one with a penalty for repeating if the model talks in circles.
+
+        On a photo that never finished, 1.1 helped and a higher temperature did not.
+        """
+        try:
+            return self._stream(messages, schema, model, temperature)
+        except AnswerTooLong:
+            return self._stream(messages, schema, model, temperature, repeat_penalty=1.1)
+
+    def _stream(
+        self,
+        messages: list[dict[str, object]],
+        schema: type[BaseModel],
+        model: str,
+        temperature: float,
+        **options: float,
+    ) -> tuple[str, int, int]:
         """One streamed call. Streaming means the timeout applies between chunks, not in total.
 
         Returns (content, prompt tokens, output tokens).
@@ -159,13 +190,14 @@ class OllamaBackend:
                     "temperature": temperature,
                     "num_ctx": 16384,
                     "num_predict": MAX_OUTPUT_TOKENS,
+                    **options,
                 },
             )
             for chunk in stream:
                 parts.append(chunk.message.content or "")
                 if chunk.done:
                     if chunk.done_reason == "length":
-                        raise LLMError("The model's answer was too long. Please try again.")
+                        raise AnswerTooLong("The model's answer was too long. Please try again.")
                     return "".join(parts), chunk.prompt_eval_count or 0, chunk.eval_count or 0
         except ollama.ResponseError as exc:
             raise LLMError(f"The model failed: {exc.error}") from exc

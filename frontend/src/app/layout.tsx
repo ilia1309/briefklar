@@ -10,7 +10,7 @@ const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin", "cyrilli
 
 export const metadata: Metadata = {
   title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
-  description: "Understand German official letters in your language and reply in formal German.",
+  description: "Understand official letters from any country in your language and reply to them.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -21,7 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="border-b border-slate-200 bg-white">
           <nav className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-sm">
             <Link href="/" className="text-lg font-bold text-blue-800">{APP_NAME}</Link>
-            <Link href="/" className="ml-auto hover:underline"><T k="navExplain" /></Link>
+            <Link href="/" className="ms-auto hover:underline"><T k="navExplain" /></Link>
             <Link href="/templates" className="hover:underline"><T k="navWrite" /></Link>
             <LanguagePicker />
           </nav>
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t border-slate-200 bg-white">
           <div className="mx-auto flex max-w-3xl flex-wrap gap-4 px-4 py-4 text-xs text-slate-500">
             <span><T k="footer" /></span>
-            <Link href="/impressum" className="ml-auto hover:underline">Impressum</Link>
+            <Link href="/impressum" className="ms-auto hover:underline">Impressum</Link>
             <Link href="/datenschutz" className="hover:underline">Datenschutz</Link>
           </div>
         </footer>

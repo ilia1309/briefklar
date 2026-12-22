@@ -327,6 +327,10 @@
      "mode": {
       "$ref": "#/components/schemas/Mode",
       "default": "quality"
+     },
+     "origin": {
+      "$ref": "#/components/schemas/Origin",
+      "default": "de"
      }
     },
     "type": "object",
@@ -664,6 +668,17 @@
       "description": "Amounts not found in the letter text",
       "default": 0
      },
+     "letter_language": {
+      "type": "string",
+      "title": "Letter Language",
+      "description": "In English. Not German: read without German rules",
+      "default": "German"
+     },
+     "country": {
+      "type": "string",
+      "title": "Country",
+      "default": "Germany"
+     },
      "injection_warning": {
       "type": "boolean",
       "title": "Injection Warning",
@@ -745,6 +760,15 @@
      "purpose"
     ],
     "title": "MoneyItem"
+   },
+   "Origin": {
+    "type": "string",
+    "enum": [
+     "de",
+     "world"
+    ],
+    "title": "Origin",
+    "description": "Where the letter comes from. German letters get German rules (posting time, objections)."
    },
    "ReplyDraft": {
     "properties": {

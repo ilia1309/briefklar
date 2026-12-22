@@ -88,3 +88,28 @@ def test_backend_splits_the_list_when_the_count_is_wrong():
     backend._client = client  # type: ignore[assignment]
     assert backend.translate(["a", "b"], SUPPORTED_LANGUAGES["ka"]) == ["ა", "ბ"]
     assert {call["model"] for call in client.calls} == {"translator"}
+
+
+def test_a_german_office_must_not_appear_from_nowhere():
+    source = "The tax office wants a copy of your rental contract."
+    spanish = "{} quiere una copia de su contrato de alquiler."
+    assert is_faithful(source, spanish.format("La oficina de impuestos"), None)
+    assert not is_faithful(source, spanish.format("El Finanzamt"), None)
+    assert is_faithful(
+        source.replace("tax office", "Finanzamt"), spanish.format("El Finanzamt"), None
+    )
+
+
+def test_a_deduction_must_not_become_a_debt():
+    source = "You asked for a tax deduction of 1,240.00 euros for rent."
+    georgian = "თქვენ მოითხოვეთ საგადასახადო {} 1,240.00 ევროს ოდენობით."
+    assert is_faithful(source, georgian.format("გამოქვითვა"), GEORGIAN)
+    assert not is_faithful(source, georgian.format("დავალიანება"), GEORGIAN)
+    owed = "You owe a tax of 1,240.00 euros."
+    assert is_faithful(owed, "თქვენი დავალიანება არის 1,240.00 ევრო.", GEORGIAN)
+
+
+def test_a_tax_office_must_not_become_the_immigration_office():
+    georgian = "პატივცემულო საიმიგრაციო სამსახურის წარმომადგენლებო"
+    assert not is_faithful("Dear Sir or Madam of the Tax Agency", georgian, GEORGIAN)
+    assert is_faithful("Dear Sir or Madam of the Immigration Office", georgian, GEORGIAN)

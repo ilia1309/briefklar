@@ -1,0 +1,29 @@
+{
+  "category": "university",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-08-02"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-08-27"
+    }
+  ],
+  "relative": false,
+  "amounts": [
+    "18750.00"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "pay"
+    ]
+  ],
+  "forbidden_dates": [
+    "2027-02-08"
+  ],
+  "text": "Universidad de Ejemplo\nServicios Escolares\n\nDiego Ramos                                                   Fecha: 02/08/2027\nMatrícula: A0098123\n\nAsunto: pago de colegiatura\n\nEstimado Diego:\n\nLe recordamos que la colegiatura del semestre de otoño, por $18,750.00 MXN, debe pagarse a\nmás tardar el 27/08/2027. Después de esa fecha se cobrará un recargo del 5%.\n\nEl pago se hace en línea con su número de matrícula como referencia.\n\nAtentamente,\nServicios Escolares",
+  "language": "Spanish",
+  "ambiguous": []
+}

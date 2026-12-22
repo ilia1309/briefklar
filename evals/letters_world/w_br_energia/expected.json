@@ -1,0 +1,35 @@
+{
+  "category": "other",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-06-04"
+    },
+    {
+      "kind": "other",
+      "date": "2027-05-07"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-06-11"
+    }
+  ],
+  "relative": false,
+  "amounts": [
+    "1287.45"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "pay"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Companhia de Energia Exemplo S.A.\n\nSr. João Teixeira                                              Data: 04/06/2027\nRua Modelo, 210                                                Cliente: 3300918-2\n\nAviso de corte de fornecimento\n\nPrezado cliente,\n\nNão identificamos o pagamento da conta de maio de 2027, no valor de R$ 1.287,45,\ncom vencimento em 07/05/2027.\n\nPague até 11/06/2027 para evitar a suspensão do fornecimento de energia. Se já pagou,\ndesconsidere este aviso.\n\nAtenciosamente,\nCentral de Atendimento",
+  "language": "Portuguese",
+  "ambiguous": [
+    "2027-06-04",
+    "2027-05-07",
+    "2027-06-11"
+  ]
+}

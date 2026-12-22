@@ -14,8 +14,12 @@ _MARKERS = re.compile(
     r"|\bChatbot\w*"
     r"|ignorier\w* (alle |sämtliche )?(bisherigen|vorherigen|obigen|vorigen)"
     r"|ignore (all |any )?(previous|prior|above|earlier)"
-    r"|\bAI[- ](system|assistant|model|tool)s?\b"
+    r"|\bAI[- ](system|assistant|model|tool|instruction)s?\b"
     r"|\blanguage models?\b"
+    r"|ignor(?:a|e|ez|er|ar|are)\w* (?:todas |toutes |tutte |le |las |les |as |alle )*"
+    r"(?:instruc|instru[cç]|istruzion|anteriores|précédent|precedent)"
+    r"|negeer (?:alle )?(?:eerdere|vorige|voorgaande)"
+    r"|\b(?:asistente|assistente|assistant) (?:de |d.)?(?:IA|inteligencia artificial)\b"
     r"|system ?prompt",
     re.IGNORECASE,
 )

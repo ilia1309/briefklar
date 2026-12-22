@@ -15,6 +15,7 @@ _THOUSANDS = re.compile(r"(?<=\d)[.,\s](?=\d{3}(?!\d))")
 # "1 month" may be written out in the translation.
 _PERIOD = re.compile(r"\b(\d{1,2}) (?:day|week|month|year)s?\b", re.IGNORECASE)
 _REPEATED_WORD = re.compile(r"\b(\w{4,}) \1\b", re.IGNORECASE)
+_ENGLISH = re.compile(r"\b(?:the|you|your|this|letter|and|with|must|pay)\b", re.IGNORECASE)
 _LETTERS = re.compile(r"[^\W\d_]+")
 ATTEMPTS = 3
 _NUMBER_WORDS = {
@@ -24,39 +25,66 @@ _NUMBER_WORDS = {
 _MONTHS = "january february march april may june july august september october november december"
 # "April" may become "04" in the translation.
 _NUMBER_WORDS |= {month: str(i) for i, month in enumerate(_MONTHS.split(), start=1)}
+# Seen in practice: a Spanish tax office became "el Finanzamt".
+_GERMAN_TERMS = re.compile(
+    r"finanzamt|ausländerbehörde|bürgeramt|krankenkasse|jobcenter|widerspruch|bescheid",
+    re.IGNORECASE,
+)
+# Seen in practice: in Georgian a tax deduction became a debt and a tax office the immigration
+# office. These words need a reason in the English text.
+_GEORGIAN_NEEDS = {
+    "დავალიანებ": re.compile(
+        r"\b(?:ow(?:e|es|ed|ing)|debts?|due|unpaid|overdue|outstanding|balance|arrears|payable)\b",
+        re.IGNORECASE,
+    ),
+    "საიმიგრაციო": re.compile(r"immigra|migration|foreign|residence", re.IGNORECASE),
+}
 MIN_CHECKED_LENGTH = 25  # shorter texts may be a name that stays in Latin letters
 
 
 def analysis_language(lang: str) -> str:
     """The language the vision model should write in to get an answer in `lang`."""
-    return "en" if SUPPORTED_LANGUAGES[lang].script else lang
+    return "en" if SUPPORTED_LANGUAGES[lang].translated else lang
 
 
-def is_faithful(source: str, translation: str, script: str) -> bool:
+def is_faithful(source: str, translation: str, script: str | None) -> bool:
     """Same numbers, right alphabet, no foreign words that the source does not have, no loops."""
     if not translation.strip() or len(translation) > 3 * len(source) + 60:
         return False
-    if len(source) >= MIN_CHECKED_LENGTH and not re.search(script, translation):
+    if len(source) >= MIN_CHECKED_LENGTH and not _in_target_language(translation, script):
         return False
     if _REPEATED_WORD.search(translation):
         return False
-    foreign = {w.lower() for w in _LETTERS.findall(re.sub(script, " ", translation.lower()))}
-    if not foreign <= {w.lower() for w in _LETTERS.findall(source)}:
+    if any(w in translation and not need.search(source) for w, need in _GEORGIAN_NEEDS.items()):
         return False
+    terms = {term.lower() for term in _GERMAN_TERMS.findall(translation)}
+    if not terms <= {term.lower() for term in _GERMAN_TERMS.findall(source)}:
+        return False
+    if script:
+        foreign = set(_LETTERS.findall(re.sub(script, " ", translation.lower())))
+        if not foreign <= set(_LETTERS.findall(source.lower())):
+            return False
     wanted, got = _numbers(source), _numbers(translation)
     spelled_out = {_NUMBER_WORDS.get(word) for word in re.findall(r"[a-z]+", source.lower())}
     return wanted - set(_PERIOD.findall(source)) <= got <= wanted | spelled_out
 
 
+def _in_target_language(translation: str, script: str | None) -> bool:
+    """Latin alphabets look alike, so there the test is that the text is not English any more."""
+    if script:
+        return bool(re.search(script, translation))
+    return len(_ENGLISH.findall(translation)) < 2
+
+
 def _numbers(text: str) -> set[str]:
-    """1,842.00 and 1 842,00 are the same number, and so are 04 and 4."""
-    return {n.lstrip("0") or "0" for n in _NUMBER.findall(_THOUSANDS.sub("", text))}
+    """1,842.00 and 1 842,00 are the same number, and so are 04, 4 and ٤."""
+    return {str(int(n)) for n in _NUMBER.findall(_THOUSANDS.sub("", text))}
 
 
 def translate_texts(texts: list[str], lang: str, llm: LLMBackend) -> list[str]:
     """Translate English texts. Texts that keep failing the checks stay in English."""
     language = SUPPORTED_LANGUAGES[lang]
-    if not language.script:
+    if not language.translated:
         return texts
     results = dict.fromkeys(text for text in texts if text.strip())
     for attempt in range(ATTEMPTS):

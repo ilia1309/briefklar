@@ -1,0 +1,52 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 689 >>
+stream
+BT /F1 10 Tf 14 TL 60 790 Td
+(Universidad de Ejemplo) Tj T*
+(Servicios Escolares) Tj T*
+() Tj T*
+(Diego Ramos                                                   Fecha: 02/08/2027) Tj T*
+(Matrícula: A0098123) Tj T*
+() Tj T*
+(Asunto: pago de colegiatura) Tj T*
+() Tj T*
+(Estimado Diego:) Tj T*
+() Tj T*
+(Le recordamos que la colegiatura del semestre de otoño, por $18,750.00 MXN, debe pagarse a) Tj T*
+(más tardar el 27/08/2027. Después de esa fecha se cobrará un recargo del 5%.) Tj T*
+() Tj T*
+(El pago se hace en línea con su número de matrícula como referencia.) Tj T*
+() Tj T*
+(Atentamente,) Tj T*
+(Servicios Escolares) Tj T*
+() Tj T*
+(Synthetic test letter \(BriefKlar evals\)) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000981 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1078
+%%EOF

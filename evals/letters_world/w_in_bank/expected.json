@@ -1,0 +1,35 @@
+{
+  "category": "bank",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-07-21"
+    },
+    {
+      "kind": "other",
+      "date": "2027-07-05"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-08-09"
+    }
+  ],
+  "relative": false,
+  "amounts": [
+    "42318.00",
+    "1845900.00"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "pay"
+    ]
+  ],
+  "forbidden_dates": [
+    "2027-05-07",
+    "2027-09-08"
+  ],
+  "text": "Sample Bank of India, Example Nagar Branch\n\nMs. Priya Nair                                                    Date: 21/07/2027\nFlat 4B, Example Residency                                        Loan A/c: 00912233445\n\nSubject: Overdue home loan instalment\n\nDear Ms. Nair,\n\nThe instalment of Rs. 42,318.00 due on 05/07/2027 has not been received. The outstanding\nbalance of your loan is Rs. 18,45,900.00.\n\nKindly pay the overdue amount on or before 09/08/2027. A penal charge of Rs. 850.00 applies\nafter that date.\n\nYours faithfully,\nBranch Manager",
+  "language": "English",
+  "ambiguous": []
+}

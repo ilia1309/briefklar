@@ -8,7 +8,7 @@ export default function Datenschutz() {
     <article className="space-y-3">
       <h1 className="text-2xl font-bold">Datenschutz / Privacy</h1>
       <p>Placeholder: have this reviewed before any public deployment.</p>
-      <ul className="list-disc space-y-1 pl-5">
+      <ul className="list-disc space-y-1 ps-5">
         <li>{APP_NAME} processes uploaded letters in memory only. Letters and results are not stored.</li>
         <li>The AI model runs on the operator&apos;s own server (Ollama). No letter is sent to third-party AI services.</li>
         <li>Server logs contain only technical data (request ID, duration, model, error type), never letter content.</li>

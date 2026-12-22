@@ -1,0 +1,33 @@
+{
+  "category": "auslaenderbehoerde",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-04-12"
+    },
+    {
+      "kind": "appointment",
+      "date": "2027-05-06"
+    }
+  ],
+  "relative": false,
+  "amounts": [
+    "80.46"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "passport"
+    ],
+    [
+      "appointment",
+      "attend",
+      "come",
+      "go to"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Ufficio Immigrazione di Cittaesempio\n\nSig. Daniel Kowalski                                 Cittaesempio, 12 aprile 2027\nVia Campione 9                                       Pratica n. 88/2027\n\nOggetto: convocazione per il permesso di soggiorno\n\nGentile signor Kowalski,\n\nLa invitiamo a presentarsi il 6 maggio 2027 alle ore 10:30 presso lo sportello 4 per il\nrilievo delle impronte digitali.\n\nPorti con sé il passaporto, quattro fotografie e la ricevuta del versamento di 80,46 euro.\n\nSe non può venire, ci avvisi per iscritto entro 5 giorni dalla data di questa lettera.\n\nCordiali saluti,\nL'ufficio",
+  "language": "Italian",
+  "ambiguous": []
+}
