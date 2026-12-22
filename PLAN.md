@@ -105,13 +105,13 @@ Each phase ends with: tests green, `ruff` clean, summary + Python notes, exact r
 | `qwen3-vl:8b-instruct`, Georgian | timeout | 4,000 (cap) | **fails**: ungrammatical Georgian, then a repetition loop; `repeat_penalty` 1.1 didn't help |
 
 Lessons: pick instruct (non-thinking) variants; ask for compact JSON (indentation tripled token count); normalize German number formats in code ("55,08") instead of hoping the model complies (it caused a retry on every call).
-Open for Phase 2: Georgian (e.g. analyse in English, then translate with a model better at Georgian), Russian run returned no action items, model misses "Beitragsnummer" as reference number, and wording like "you must pay" vs the RDG wording rule.
+Georgian was solved on 2026-12-22 by analysing in English and translating with Gemma 4 (`translate.py`). Also seen then: Russian run returned no action items, model misses "Beitragsnummer" as reference number, and wording like "you must pay" vs the RDG wording rule.
 
 ### Phase 2: Evals (the core of the CV story)
-- [ ] 18 synthetic letters (Finanzamt, Beitragsservice incl. Mahnung, Ausländerbehörde appointment, Krankenkasse, Nebenkostenabrechnung, Rückmeldung, Inkasso, Jobcenter, a "no deadline" trap, a prompt-injection trap). Fake names/addresses/IBANs only. Generated HTML → PDF (+ photo variants)
-- [ ] `expected.yaml` per letter (sender category, dates by kind, amounts, required actions, reply_needed)
-- [ ] `evals/run.py` scores: deadline accuracy, **invented deadlines (target 0)**, amount accuracy, action-item recall (local LLM judge + keyword fallback), German draft checks (formal "Sie", salutation/closing, no English), latency p50/p90, tokens
-- [ ] Model comparison table (2–3 local models × 1–2 prompt variants) → `evals/results.md`
+- [x] 18 synthetic letters (Finanzamt, Beitragsservice incl. Mahnung, Ausländerbehörde appointment, Krankenkasse, Nebenkostenabrechnung, Rückmeldung, Inkasso, Jobcenter, a "no deadline" trap, a prompt-injection trap). Fake names/addresses/IBANs only. Generated HTML → PDF (+ photo variants)
+- [x] `expected.yaml` per letter (sender category, dates by kind, amounts, required actions, reply_needed)
+- [x] `evals/run.py` scores: deadline accuracy, **invented deadlines (target 0)**, amount accuracy, action-item recall (local LLM judge + keyword fallback), German draft checks (formal "Sie", salutation/closing, no English), latency p50/p90, tokens
+- [x] Model comparison table (2–3 local models × 1–2 prompt variants) → `evals/results.md`
 - **Done when:** baseline + model comparison recorded; best model set as default.
 
 ### Phase 3: API
@@ -155,7 +155,7 @@ Open for Phase 2: Georgian (e.g. analyse in English, then translate with a model
 **Phase 5 summary**
 - `docker compose up --build` runs backend + frontend against Ollama on the host (`host.docker.internal`, keeps GPU speed on a Mac); `--profile ollama` runs Ollama in a container too (and pulls the models once), `--profile bot` runs the Telegram bot. Backend image: python:3.12-slim + uv, locked deps, non-root user. Frontend image: Next.js `output: "standalone"` (only the traced files), non-root.
 - Docker isn't installed on the dev Mac, so CI builds both images on every push (`docker` job). CI also fails if `frontend/openapi.json` is out of date with the API.
-- Demo mode: `NEXT_PUBLIC_DEMO_MODE=true` gives a static site with three synthetic sample letters and precomputed results (`evals/make_demo.py`), templates listed but drafting disabled. Works on Vercel Hobby for €0 with no backend. The normal app also offers the samples as one-click test files.
+- Demo mode: `NEXT_PUBLIC_DEMO_MODE=true` gives a static site with four synthetic sample letters and precomputed results in all five languages (`evals/make_demo.py`), templates listed but drafting disabled. Works on Vercel Hobby for €0 with no backend. The normal app also offers the samples as one-click test files.
 - Guardrails: per-IP rate limit (API), per-user limit (bot), one model call at a time, 10 MB / 5 page limits, output token cap, `busy` after 120 s in the queue.
 - New deps: none at runtime (Docker images are free). Base images: `python:3.12-slim`, `node:24-alpine`, `ghcr.io/astral-sh/uv`, `ollama/ollama`.
 - Run: `docker compose up --build`, open http://localhost:3000. Demo locally: `NEXT_PUBLIC_DEMO_MODE=true pnpm --dir frontend dev`.

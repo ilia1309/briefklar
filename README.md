@@ -13,6 +13,8 @@ International students and expats in Germany get letters from the Finanzamt, Aus
 - a glossary of hard German terms
 - a warning if the letter tries to manipulate AI tools (a scam signal)
 
+The whole interface comes in the same five languages.
+
 It also writes letters from scratch: objection (Widerspruch), deadline extension, payment plan, licence-fee exemption, cancellation and more.
 
 Everything runs **locally with open-source vision models** via [Ollama](https://ollama.com). No paid APIs, and the letter never leaves the machine.
@@ -34,9 +36,10 @@ flowchart LR
 
 The model only *proposes*; Python code decides what reaches the user:
 
-- **Dates.** Every date must come with a verbatim quote from the letter. Code checks that the quote is really in the letter (when a text layer exists) and that the date is in the quote. Otherwise it is dropped. Relative deadlines ("innerhalb eines Monats nach Bekanntgabe") are computed in code (letter date + 4 days delivery fiction + period, moved off weekends) and labelled **"estimate, verify"** with the calculation shown.
+- **Dates.** Every date must come with a verbatim quote from the letter. Code checks that the quote is really in the letter (when a text layer exists) and that the date is in the quote. Otherwise it is dropped. If the model overlooks a relative deadline or the letter date in a PDF, plain rules read them from the text. Relative deadlines ("innerhalb eines Monats nach Bekanntgabe") are computed in code (letter date + 4 days delivery fiction + period, moved off weekends) and labelled **"estimate, verify"** with the calculation shown.
 - **Amounts.** Amounts must appear in the letter text. Placeholder values like `0` are dropped.
 - **Prompt injection.** Letter text is data. Paragraphs addressed to AI systems ("Ignoriere alle bisherigen Anweisungen…") are cut from the text layer before the model sees it and can never back a date or amount. For photos, the model copies such text verbatim and code drops anything that came from it. The user gets a scam warning either way.
+- **Languages.** The vision model writes good English and German, but it got stuck repeating itself in Georgian. So letters are analysed in English, and a second local model (Gemma 4) translates the explanations into Georgian, Russian and Ukrainian. Code checks each translated text: all numbers must survive, no new ones may appear, and foreign words must come from the source. A text that keeps failing is shown in English. Dates, amounts, quotes and the German reply are never translated.
 - **Structured output.** Ollama's `format` gets the Pydantic JSON schema; output is validated with `model_validate_json`, with one repair retry.
 - **Privacy.** Files are processed in memory, nothing is stored, and logs contain only request ID, latency, token counts, model and error type.
 
@@ -45,12 +48,25 @@ The model only *proposes*; Python code decides what reaches the user:
 18 synthetic letters (fake names, addresses, IBANs) in two variants each: a digital PDF and a simulated phone photo (rotation, shading, blur, noise). They include traps: a letter with no deadline, relative deadlines, and a prompt-injection letter. `evals/run.py` scores every run. See [evals/README.md](evals/README.md) and the full history in [evals/results.md](evals/results.md).
 
 <!-- eval-table -->
-| model | prompt | deadlines found | invented dates | amounts | sender | reply needed | actions | p50 |
-|---|---|---|---|---|---|---|---|---|
-| qwen3-vl:8b-instruct | v1 | 94% | 2 | 100% | 100% | 78% | 17% | 31 s |
+Model `qwen3-vl:8b-instruct`, analysis in English, PDF and photo of every letter:
+
+| version | dates found | invented dates | calculated deadlines | amounts | sender | reply needed | actions |
+|---|---|---|---|---|---|---|---|
+| prompt v1 (first try) | 94% | **2** | 50% | 100% | 100% | 78% | 17% |
+| prompt v3 | 100% | 0 | 40% | 94% | 100% | 80% | 93% |
+| **prompt v3 + rules in code (current)** | **100%** | **0** | **83%** | 94% | 100% | 86% | 91% |
 <!-- /eval-table -->
 
-What the numbers led to: the v1 baseline showed the model obeyed the injection letter (an invented deadline plus a fake 500 € demand), filled empty money lists with `0` entries, rarely listed action items and never wrote a reply. Prompt v2 plus the code-side checks above address each of these.
+The 18 letters were also used to improve the prompt and the rules, so these numbers are optimistic. **On 8 letters written afterwards and scored once (16 runs), the app found 85% of the dates, invented none, and got 50% of the calculated deadlines, 62% of the amounts, 62% of the senders and 88% of the replies right.** The first set of rules did not change any of these numbers compared with prompt v3 alone. A bug found by reading those runs was fixed afterwards, so a fair new number needs new letters.
+
+A run takes about 45 s on a MacBook with M5 and 16 GB (median).
+
+What the numbers led to:
+
+- **v1** obeyed the injection letter (an invented deadline plus a fake 500 € demand), filled empty money lists with `0` entries, rarely listed action items and never wrote a reply. The new prompt and the checks in code address each of these.
+- **Relative deadlines** were often quoted correctly but not calculated, because the model left the rule out or translated it. Code now reads the rule from the German quote.
+- **One photo failed every time**: the model listed the IBAN as an amount of money. Payment details are now filtered out before validation.
+- **Georgian failed every time** in the demo letters, which the English-only scores had hidden. See "Languages" above.
 
 ## Run it
 
@@ -59,7 +75,7 @@ What the numbers led to: the v1 baseline showed the model obeyed the injection l
 Install [Ollama](https://ollama.com) and pull the models once:
 
 ```bash
-ollama pull qwen3-vl:8b-instruct && ollama pull qwen3-vl:4b-instruct
+ollama pull qwen3-vl:8b-instruct && ollama pull qwen3-vl:4b-instruct && ollama pull gemma4:e4b
 ```
 
 Then start the backend and frontend, and open http://localhost:3000:
@@ -118,22 +134,23 @@ Send it a photo or PDF of a letter; `/lang` switches the language. Replies come 
 
 ### Demo without a backend
 
-`NEXT_PUBLIC_DEMO_MODE=true` builds a static frontend with precomputed analyses of the sample letters (generated by `evals/make_demo.py`). This is what the free Vercel deployment uses; see [docs/deploy.md](docs/deploy.md).
+`NEXT_PUBLIC_DEMO_MODE=true` builds a static frontend with precomputed analyses of four sample letters in all five languages (generated by `evals/make_demo.py`). This is what the free Vercel deployment uses; see [docs/deploy.md](docs/deploy.md).
 
 ## Tech stack
 
 | Part | Tech |
 |---|---|
 | Backend | Python 3.12, FastAPI, Pydantic v2, structlog, slowapi, uv, ruff, pytest |
-| LLM | Qwen3-VL 8B/4B (instruct) via Ollama, behind an `LLMBackend` protocol |
+| LLM | Qwen3-VL 8B/4B (instruct) for reading and Gemma 4 E4B for translating, via Ollama, behind an `LLMBackend` protocol |
 | Documents | pypdf, pypdfium2, Pillow (+HEIC), python-docx, reportlab |
 | Frontend | Next.js 16 (App Router), TypeScript, Tailwind CSS 4, types generated from OpenAPI |
 | Ops | Docker Compose, GitHub Actions (lint, tests, build, image build, schema drift check) |
 
 ## Limitations
 
-- Local 8B models are slow on a laptop (about 30 s per letter on an M-series Mac) and weaker than large hosted models, especially for Georgian output.
+- Local 8B models are slow on a laptop (about 45 s per letter on an M-series Mac) and weaker than large hosted models. Georgian, Russian and Ukrainian take 10 to 30 seconds longer. The translation checks catch wrong numbers and foreign words, not every unnatural phrase.
 - For photos there is no text layer, so quotes and amounts cannot be verified against the letter; the prompt and the injection copy are the only guard there.
+- The scores measure the English analysis. The translations were only checked by the code and by reading samples, not scored.
 - Only synthetic letters were used for testing. Real letters vary more.
 - Not legal advice. The tool says "you may", "usually", "check with…", never "you will win".
 
