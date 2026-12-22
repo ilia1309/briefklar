@@ -12,7 +12,9 @@ fake names, addresses, Aktenzeichen and IBANs. No real letters.
   and `expected.json`.
 - `run.py`: runs the pipeline on each letter and variant and scores it. Raw outputs go to
   `runs/` (git-ignored); `--record` appends a summary row to `results.md`.
-- `make_demo.py`: builds the frontend demo data from three sample letters.
+- `letters_holdout/`: 8 more letters (`holdout_spec.py`), written after the rules and prompts were fixed. They are only
+  for a final check and must not be used for tuning.
+- `make_demo.py`: builds the frontend demo data: every sample letter in all five languages.
 
 ## Metrics
 

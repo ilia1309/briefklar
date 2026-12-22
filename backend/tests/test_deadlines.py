@@ -115,3 +115,17 @@ def test_check_dates_keeps_undated_items_without_inventing_a_date():
     dates, _ = check_dates([raw(DateKind.DUE_DATE, "so bald wie möglich")], letter_text=None)
     assert dates[0].date is None
     assert not dates[0].is_estimate
+
+
+def test_relative_deadline_is_calculated_from_the_quote_when_the_rule_is_missing():
+    dates, _ = check_dates(
+        [
+            raw(DateKind.LETTER_DATE, "Musterstadt, 01.03.2027", date(2027, 3, 1)),
+            raw(DateKind.DUE_DATE, "binnen einer\nWoche ab Zugang dieses Schreibens"),
+            raw(DateKind.OTHER, "Wir antworten Ihnen innerhalb von 3 Tagen."),
+        ],
+        None,
+    )
+    assert dates[1].date == date(2027, 3, 12)
+    assert dates[1].is_estimate
+    assert dates[2].date is None  # the sender's own promise is not the reader's deadline

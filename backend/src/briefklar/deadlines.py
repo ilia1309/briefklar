@@ -49,6 +49,13 @@ RELATIVE_DEADLINE = re.compile(
     r"(?:innerhalb|binnen)\s+(?:von\s+)?(\d+|[a-zäöüß]+)\s+(monat|monaten|monats|woche|wochen|tag|tagen|tage)\b",
     re.IGNORECASE,
 )
+# "innerhalb eines Monats nach Bekanntgabe": the reader's period starts when the letter arrives.
+# Without such a start it may be the sender's own promise ("wir antworten innerhalb von 3 Tagen").
+STARTS_ON_ARRIVAL = re.compile(
+    r"\s+(?:nach|ab|seit)\s+(?:\w+\s+){0,2}?"
+    r"(?:Bekanntgabe|Zugang|Zustellung|Erhalt|Empfang|Eingang)\b",
+    re.IGNORECASE,
+)
 _WORD = re.compile(r"[a-zäöüß0-9]+")
 MIN_QUOTE_COVERAGE = 0.8
 
@@ -126,6 +133,13 @@ def estimate_relative_deadline(rule: str, letter_date: date) -> tuple[date, str]
     return deadline, ", ".join(steps)
 
 
+def _rule_in_quote(quote: str) -> str | None:
+    """The model sometimes quotes a relative deadline but forgets to name the rule."""
+    quote = re.sub(r"\s+", " ", quote)
+    match = RELATIVE_DEADLINE.search(quote)
+    return match.group(0) if match and STARTS_ON_ARRIVAL.match(quote, match.end()) else None
+
+
 def check_dates(raw_dates: list[RawDate], letter_text: str | None) -> tuple[list[CheckedDate], int]:
     """Keep only dates backed by the letter. Returns (checked dates, number dropped)."""
     checked: list[CheckedDate] = []
@@ -147,8 +161,9 @@ def check_dates(raw_dates: list[RawDate], letter_text: str | None) -> tuple[list
             continue
 
         estimate = None
-        if raw.relative_rule and letter_date:
-            estimate = estimate_relative_deadline(raw.relative_rule, letter_date)
+        rule = raw.relative_rule or _rule_in_quote(raw.source_quote)
+        if rule and letter_date:
+            estimate = estimate_relative_deadline(rule, letter_date)
         if estimate:
             deadline, calculation = estimate
             checked.append(_checked(raw, deadline, is_estimate=True, calculation=calculation))

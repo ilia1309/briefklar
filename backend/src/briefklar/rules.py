@@ -8,16 +8,14 @@ patterns find them reliably. Only letters with a text layer (PDF) can be checked
 import re
 from datetime import date
 
-from briefklar.deadlines import GERMAN_MONTHS, RELATIVE_DEADLINE, dates_in_text
+from briefklar.deadlines import (
+    GERMAN_MONTHS,
+    RELATIVE_DEADLINE,
+    STARTS_ON_ARRIVAL,
+    dates_in_text,
+)
 from briefklar.models import DateKind, RawDate
 
-# "innerhalb eines Monats nach Bekanntgabe": the reader's period starts when the letter arrives.
-# Without such a start it may be the sender's own promise ("wir antworten innerhalb von 3 Tagen").
-_STARTS_ON_ARRIVAL = re.compile(
-    r"\s+(?:nach|ab|seit)\s+(?:\w+\s+){0,2}?"
-    r"(?:Bekanntgabe|Zugang|Zustellung|Erhalt|Empfang|Eingang)\b",
-    re.IGNORECASE,
-)
 _APPEAL = re.compile(r"widerspr|einspruch|einwendung|\bklage\b|anfecht|angefochten", re.IGNORECASE)
 _SALUTATION = re.compile(r"Sehr geehrte|Guten Tag|Hallo ", re.IGNORECASE)
 
@@ -65,7 +63,7 @@ def missing_relative_deadlines(text: str, known: list[RawDate], lang: str) -> li
     for sentence in _sentences(text):
         for match in RELATIVE_DEADLINE.finditer(sentence):
             rule = match.group(0)
-            start = _STARTS_ON_ARRIVAL.match(sentence, match.end())
+            start = STARTS_ON_ARRIVAL.match(sentence, match.end())
             if not start or rule.lower() in seen:
                 continue
             seen.add(rule.lower())
