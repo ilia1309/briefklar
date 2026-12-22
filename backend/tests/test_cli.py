@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from typer.testing import CliRunner
@@ -18,8 +19,12 @@ def photo(tmp_path: Path) -> Path:
     return path
 
 
+def fake_backend(*_: object) -> FakeBackend:
+    return FakeBackend()
+
+
 def test_analyze_prints_json(monkeypatch, photo):
-    monkeypatch.setattr(cli, "OllamaBackend", lambda **_: FakeBackend())
+    monkeypatch.setattr(cli, "OllamaBackend", SimpleNamespace(from_settings=fake_backend))
 
     result = runner.invoke(cli.app, ["analyze", str(photo), "--lang", "en", "--json"])
 
@@ -28,7 +33,7 @@ def test_analyze_prints_json(monkeypatch, photo):
 
 
 def test_analyze_pretty_output(monkeypatch, photo):
-    monkeypatch.setattr(cli, "OllamaBackend", lambda **_: FakeBackend())
+    monkeypatch.setattr(cli, "OllamaBackend", SimpleNamespace(from_settings=fake_backend))
 
     result = runner.invoke(cli.app, ["analyze", str(photo)])
 

@@ -53,7 +53,7 @@ def test_analyze_photo(client, fake):
     body = response.json()
     assert body["sender"]["category"] == "beitragsservice"
     assert body["meta"]["target_language"] == "uk"
-    assert "Ukrainian" in fake.prompts[0]
+    assert "English" in fake.prompts[0]
     assert response.headers["X-Request-ID"]
 
 
@@ -124,7 +124,8 @@ def test_draft_from_template(client, fake):
 
     assert response.status_code == 200
     assert response.json()["placeholders"] == ["[Ihr Name]"]
-    assert "Georgian" in fake.prompts[0]
+    assert "English" in fake.prompts[0]
+    assert response.json()["reply"]["translation"].startswith("ქართულად")
 
 
 @pytest.mark.parametrize(

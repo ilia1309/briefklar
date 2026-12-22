@@ -20,6 +20,7 @@ from briefklar.models import (
 from briefklar.rules import letter_date_from_header, missing_relative_deadlines, reply_request
 from briefklar.safety import amount_in_text, is_injection, remove_injections
 from briefklar.templates import MAX_FIELD_CHARS, prepare_draft
+from briefklar.translate import analysis_language, translate_analysis
 
 _PLACEHOLDER = re.compile(r"\[[^\[\]\n]{1,40}\]")
 
@@ -30,6 +31,15 @@ def load_prompt(target_language: str) -> str:
 
 
 def analyze_letter(letter: LetterInput, lang: str, llm: LLMBackend) -> LetterAnalysis:
+    """Explain a letter in `lang`. Some languages are translated from the English analysis."""
+    if lang in SUPPORTED_LANGUAGES and (source := analysis_language(lang)) != lang:
+        started = time.perf_counter()
+        result = translate_analysis(analyze_letter(letter, source, llm), lang, llm)
+        result.disclaimer = SUPPORTED_LANGUAGES[lang].disclaimer
+        result.meta.target_language = lang
+        result.meta.latency_s = round(time.perf_counter() - started, 1)
+        return result
+
     language = SUPPORTED_LANGUAGES.get(lang)
     if language is None:
         raise ValueError(

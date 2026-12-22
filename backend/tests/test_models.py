@@ -12,6 +12,7 @@ from tests.helpers import make_extraction
         ("55,08", "55.08"),
         ("1.234,56 €", "1234.56"),
         ("8,00 EUR", "8.00"),
+        ("49,99 Euro", "49.99"),
         ("55.08", "55.08"),
         (12.5, "12.5"),
     ],
@@ -43,3 +44,10 @@ def test_amount_next_to_a_reference_number_is_kept():
     quote = "Bitte zahlen Sie 63,08 Euro, Verwendungszweck: 456789123"
     data["money"] = [{"amount": "63,08", "purpose": "total", "source_quote": quote}]
     assert len(LetterExtraction.model_validate(data).money) == 1
+
+
+def test_unreadable_amount_is_an_error_so_the_model_is_asked_again():
+    data = make_extraction().model_dump(mode="json")
+    data["money"] = [{"amount": "siehe oben", "purpose": "fee", "source_quote": "4,90 Euro"}]
+    with pytest.raises(ValueError):
+        LetterExtraction.model_validate(data)

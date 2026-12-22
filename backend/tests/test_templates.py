@@ -19,7 +19,7 @@ def test_prompt_contains_instruction_answers_and_language():
     assert "Widerspruch" in prompt
     assert '<field name="recipient"' in prompt and "Finanzamt Musterstadt" in prompt
     assert '<field name="reason" label="Why do you object? (any language)">(leer)</field>' in prompt
-    assert "Russian" in prompt
+    assert "English" in prompt
     assert "{" not in prompt  # every placeholder filled
 
 
@@ -40,7 +40,7 @@ def test_invalid_input(template_id, values, lang, message):
 
 def test_write_draft_lists_placeholders():
     fake = FakeBackend()
-    result = write_draft("prompt", fake)
+    result = write_draft("prompt", "en", fake)
 
     assert result.reply.german_text.startswith("Betreff:")
     assert result.placeholders == ["[Ihr Name]"]

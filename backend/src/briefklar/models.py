@@ -7,7 +7,7 @@ and the fixed disclaimer.
 
 import datetime as dt
 import re
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from enum import StrEnum
 
 from pydantic import BaseModel, Field, field_validator
@@ -98,21 +98,18 @@ class MoneyItem(BaseModel):
 
 def _plain_number(value: str) -> str:
     """Models often copy amounts as printed: '1.234,56 €' -> '1234.56'."""
-    cleaned = value.replace("€", "").replace("EUR", "").replace(" ", "")
+    cleaned = re.sub(r"€|euro?|\s", "", value, flags=re.IGNORECASE)
     if "," in cleaned:
         cleaned = cleaned.replace(".", "").replace(",", ".")
     return cleaned
 
 
-def _is_amount(item: dict[str, object]) -> bool:
-    """False for payment details listed as money, e.g. 'Verwendungszweck: 456789123'."""
-    try:
-        if not Decimal(_plain_number(str(item.get("amount")))).is_finite():
-            return False
-    except InvalidOperation:
-        return False
+def _is_payment_detail(item: dict[str, object]) -> bool:
+    """An IBAN or reference listed as money, e.g. 'Verwendungszweck: 456789123'."""
+    if _IBAN.search(str(item.get("amount"))):
+        return True
     quote = str(item.get("source_quote") or "")
-    return not _REFERENCE.search(quote) or bool(_PRICE.search(quote))
+    return bool(_REFERENCE.search(quote)) and not _PRICE.search(quote)
 
 
 class ReplyDraft(BaseModel):
@@ -120,6 +117,12 @@ class ReplyDraft(BaseModel):
         description="Complete formal German letter body. Use placeholders like [Ihr Name]"
     )
     translation: str = Field(description="Translation of the draft into the target language")
+
+
+class Translations(BaseModel):
+    """What the translation model must return."""
+
+    translations: list[str]
 
 
 class GlossaryTerm(BaseModel):
@@ -154,7 +157,7 @@ class LetterExtraction(BaseModel):
         """Small models list the IBAN or the reference as an extra amount. Keep the IBAN only."""
         if not isinstance(value, list) or not all(isinstance(item, dict) for item in value):
             return value
-        amounts = [item for item in value if _is_amount(item)]
+        amounts = [item for item in value if not _is_payment_detail(item)]
         ibans = [
             match.group(0)
             for item in value

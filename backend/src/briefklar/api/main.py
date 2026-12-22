@@ -144,7 +144,7 @@ def get_llm_factory(
 
     def build(mode: Mode) -> LLMBackend:
         model = settings.fast_model_name if mode is Mode.FAST else settings.model_name
-        return OllamaBackend(host=settings.ollama_host, model=model)
+        return OllamaBackend.from_settings(settings, model)
 
     return build
 
@@ -251,7 +251,7 @@ async def draft(
         prompt = prepare_draft(template_id, body.values, body.lang)
     except TemplateInputError as exc:
         raise ApiError(422, "invalid_request", str(exc)) from exc
-    result = await _run_model(settings, write_draft, prompt, llm_for(body.mode))
+    result = await _run_model(settings, write_draft, prompt, body.lang, llm_for(body.mode))
     log.info("drafted", template=template_id, lang=body.lang)
     return result
 

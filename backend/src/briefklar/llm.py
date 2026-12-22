@@ -1,14 +1,17 @@
 """LLM access behind a small interface, so models/providers can be swapped and faked in tests."""
 
+import json
 from dataclasses import dataclass
+from importlib.resources import files
 from typing import Protocol
 
 import httpx
 import ollama
 from pydantic import BaseModel, ValidationError
 
+from briefklar.config import Settings
 from briefklar.ingest import LetterInput
-from briefklar.models import LetterExtraction, ReplyDraft
+from briefklar.models import LetterExtraction, ReplyDraft, Translations
 
 # One extra attempt with the validation errors fed back to the model.
 MAX_ATTEMPTS = 2
@@ -39,13 +42,26 @@ class LLMBackend(Protocol):
         """Write a reply letter from a text-only prompt."""
         ...
 
+    def translate(self, texts: list[str], language: str, temperature: float = 0) -> list[str]:
+        """Translate English texts. Returns one text per input, in the same order."""
+        ...
+
 
 class OllamaBackend:
     """Local models served by Ollama (https://ollama.com)."""
 
-    def __init__(self, host: str, model: str, timeout_s: float = 120.0) -> None:
+    def __init__(
+        self, host: str, model: str, translation_model: str = "", timeout_s: float = 120.0
+    ) -> None:
         self._client = ollama.Client(host=host, timeout=timeout_s)
         self._model = model
+        self._translation_model = translation_model or model
+
+    @classmethod
+    def from_settings(cls, settings: Settings, model: str | None = None) -> "OllamaBackend":
+        return cls(
+            settings.ollama_host, model or settings.model_name, settings.translation_model_name
+        )
 
     def extract(self, prompt: str, letter: LetterInput) -> LLMResult:
         content = prompt
@@ -59,13 +75,46 @@ class OllamaBackend:
         draft, _, _ = self._structured([{"role": "user", "content": prompt}], ReplyDraft)
         return draft
 
+    def translate(self, texts: list[str], language: str, temperature: float = 0) -> list[str]:
+        template = files("briefklar.prompts").joinpath("translate.v1.md").read_text("utf-8")
+        numbered = "\n".join(f"{i}. {json.dumps(t)}" for i, t in enumerate(texts, start=1))
+        prompt = template.format(target_language=language, count=len(texts), texts=numbered)
+        try:
+            answer, _, _ = self._structured(
+                [{"role": "user", "content": prompt}],
+                Translations,
+                self._translation_model,
+                temperature,
+            )
+        except LLMError:
+            if len(texts) == 1:
+                raise
+            answer = Translations(translations=[])
+        if len(answer.translations) == len(texts):
+            return answer.translations
+        if len(texts) == 1:
+            return [""]
+        # A long list confuses small models: halve it.
+        middle = len(texts) // 2
+        return [
+            text
+            for part in (texts[:middle], texts[middle:])
+            for text in self.translate(part, language, temperature)
+        ]
+
     def _structured[T: BaseModel](
-        self, messages: list[dict[str, object]], schema: type[T]
+        self,
+        messages: list[dict[str, object]],
+        schema: type[T],
+        model: str | None = None,
+        temperature: float = 0,
     ) -> tuple[T, int, int]:
         """Ask for JSON matching `schema`; retry once with the validation errors."""
         input_tokens = output_tokens = 0
         for _ in range(MAX_ATTEMPTS):
-            content, prompt_count, eval_count = self._chat(messages, schema)
+            content, prompt_count, eval_count = self._chat(
+                messages, schema, model or self._model, temperature
+            )
             input_tokens += prompt_count
             output_tokens += eval_count
             try:
@@ -83,7 +132,11 @@ class OllamaBackend:
         raise LLMError("The model returned invalid data. Please try again.")
 
     def _chat(
-        self, messages: list[dict[str, object]], schema: type[BaseModel]
+        self,
+        messages: list[dict[str, object]],
+        schema: type[BaseModel],
+        model: str,
+        temperature: float,
     ) -> tuple[str, int, int]:
         """One streamed call. Streaming means the timeout applies between chunks, not in total.
 
@@ -92,12 +145,16 @@ class OllamaBackend:
         parts: list[str] = []
         try:
             stream = self._client.chat(
-                model=self._model,
+                model=model,
                 messages=messages,
                 format=schema.model_json_schema(),
                 think=False,  # reasoning models: 5-10x slower, no gain for extraction
                 stream=True,
-                options={"temperature": 0, "num_ctx": 16384, "num_predict": MAX_OUTPUT_TOKENS},
+                options={
+                    "temperature": temperature,
+                    "num_ctx": 16384,
+                    "num_predict": MAX_OUTPUT_TOKENS,
+                },
             )
             for chunk in stream:
                 parts.append(chunk.message.content or "")

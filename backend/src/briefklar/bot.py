@@ -131,7 +131,7 @@ def language_keyboard() -> InlineKeyboardMarkup:
 class LetterBot:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
-        self.llm = OllamaBackend(host=settings.ollama_host, model=settings.model_name)
+        self.llm = OllamaBackend.from_settings(settings)
         self.limiter = RateLimiter(settings.bot_analyses_per_hour)
         self.model_slot = asyncio.Lock()  # one analysis at a time, like the API
 

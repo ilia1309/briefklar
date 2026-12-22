@@ -13,7 +13,7 @@ def test_analysis_combines_llm_output_checks_and_fixed_disclaimer():
 
     result = analyze_letter(LETTER, "ru", llm)
 
-    assert "Russian" in llm.prompts[0]
+    assert "English" in llm.prompts[0]
     assert result.disclaimer == SUPPORTED_LANGUAGES["ru"].disclaimer
     assert result.meta.prompt_version == PROMPT_VERSION
     assert result.meta.model == "fake"
@@ -124,7 +124,7 @@ def test_missing_reply_is_drafted_with_a_second_call():
     assert len(llm.prompts) == 2
     assert "Nachweis der Immatrikulation" in llm.prompts[1]
     assert "ARD ZDF Deutschlandradio Beitragsservice" in llm.prompts[1]
-    assert "Ukrainian" in llm.prompts[1]
+    assert "English" in llm.prompts[1]
 
 
 def test_no_second_call_when_no_reply_needed():

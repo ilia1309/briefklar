@@ -39,7 +39,7 @@ def analyze(
 
     try:
         letter = load_letter([p.read_bytes() for p in paths], max_pages=settings.max_pages)
-        llm = OllamaBackend(host=settings.ollama_host, model=model or settings.model_name)
+        llm = OllamaBackend.from_settings(settings, model)
         with console.status("Reading the letter (local models can take a minute)..."):
             result = analyze_letter(letter, lang, llm)
     except (IngestError, LLMError, OSError) as exc:

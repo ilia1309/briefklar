@@ -8,6 +8,7 @@ services:
     environment:
       OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
       MODEL_NAME: ${MODEL_NAME:-qwen3-vl:8b-instruct}
+      TRANSLATION_MODEL_NAME: ${TRANSLATION_MODEL_NAME:-gemma4:e4b}
       FAST_MODEL_NAME: ${FAST_MODEL_NAME:-qwen3-vl:4b-instruct}
       CORS_ORIGINS: '["http://localhost:3000"]'
     extra_hosts: ["host.docker.internal:host-gateway"]
@@ -33,6 +34,7 @@ services:
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
       OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
       MODEL_NAME: ${MODEL_NAME:-qwen3-vl:8b-instruct}
+      TRANSLATION_MODEL_NAME: ${TRANSLATION_MODEL_NAME:-gemma4:e4b}
     extra_hosts: ["host.docker.internal:host-gateway"]
 
   ollama:
@@ -45,7 +47,7 @@ services:
     profiles: [ollama]
     image: ollama/ollama
     environment: { OLLAMA_HOST: "http://ollama:11434" }
-    entrypoint: ["sh", "-c", "ollama pull ${MODEL_NAME:-qwen3-vl:8b-instruct} && ollama pull ${FAST_MODEL_NAME:-qwen3-vl:4b-instruct}"]
+    entrypoint: ["sh", "-c", "ollama pull ${MODEL_NAME:-qwen3-vl:8b-instruct} && ollama pull ${FAST_MODEL_NAME:-qwen3-vl:4b-instruct} && ollama pull ${TRANSLATION_MODEL_NAME:-gemma4:e4b}"]
     depends_on: [ollama]
 
 volumes:

@@ -1,6 +1,7 @@
 """Test helpers: a fake LLM and tiny generated files (no real letters)."""
 
 import io
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from PIL import Image
@@ -59,11 +60,17 @@ class FakeBackend:
     extraction: LetterExtraction = field(default_factory=make_extraction)
     prompts: list[str] = field(default_factory=list)
     letters: list[LetterInput] = field(default_factory=list)
+    translated: list[list[str]] = field(default_factory=list)
+    translation: Callable[[str], str] = lambda text: f"ქართულად: {text}"
 
     def extract(self, prompt: str, letter: LetterInput) -> LLMResult:
         self.prompts.append(prompt)
         self.letters.append(letter)
         return LLMResult(self.extraction, model="fake", input_tokens=100, output_tokens=50)
+
+    def translate(self, texts: list[str], language: str, temperature: float = 0) -> list[str]:
+        self.translated.append(texts)
+        return [self.translation(text) for text in texts]
 
     def draft_reply(self, prompt: str) -> ReplyDraft:
         self.prompts.append(prompt)

@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from briefklar.config import SUPPORTED_LANGUAGES
 from briefklar.llm import LLMBackend
 from briefklar.models import ReplyDraft
+from briefklar.translate import analysis_language, translate_reply
 
 DRAFT_PROMPT_VERSION = "draft_reply.v1"
 MAX_FIELD_CHARS = 1000
@@ -218,11 +219,13 @@ def prepare_draft(template_id: str, values: dict[str, str], lang: str) -> str:
     template = TEMPLATES.get(template_id)
     if template is None:
         raise TemplateInputError(f"Unknown template '{template_id}'.")
-    return build_prompt(template, values, lang)
+    if lang not in SUPPORTED_LANGUAGES:
+        raise TemplateInputError(f"Unsupported language '{lang}'.")
+    return build_prompt(template, values, analysis_language(lang))
 
 
-def write_draft(prompt: str, llm: LLMBackend) -> DraftResult:
-    reply = llm.draft_reply(prompt)
+def write_draft(prompt: str, lang: str, llm: LLMBackend) -> DraftResult:
+    reply = translate_reply(llm.draft_reply(prompt), lang, llm)
     return DraftResult(
         reply=reply, placeholders=sorted(set(_PLACEHOLDER.findall(reply.german_text)))
     )
