@@ -75,12 +75,12 @@ def test_gives_up_after_two_invalid_answers():
         backend_with(client).extract("PROMPT", LETTER)
 
 
-def test_an_endless_answer_is_asked_again_with_some_randomness():
+def test_an_endless_answer_is_asked_again_with_a_penalty_for_repeating():
     client = FakeClient(chunks(VALID_JSON[:50], done_reason="length"), chunks(VALID_JSON))
 
     backend_with(client).extract("PROMPT", LETTER)
 
-    assert [call["options"]["temperature"] > 0 for call in client.calls] == [False, True]
+    assert ["repeat_penalty" in call["options"] for call in client.calls] == [False, True]
 
 
 def test_answer_cut_off_at_token_limit_twice_is_an_error():

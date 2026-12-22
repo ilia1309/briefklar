@@ -88,3 +88,13 @@ def test_backend_splits_the_list_when_the_count_is_wrong():
     backend._client = client  # type: ignore[assignment]
     assert backend.translate(["a", "b"], SUPPORTED_LANGUAGES["ka"]) == ["ა", "ბ"]
     assert {call["model"] for call in client.calls} == {"translator"}
+
+
+def test_a_german_office_must_not_appear_from_nowhere():
+    source = "The tax office wants a copy of your rental contract."
+    spanish = "{} quiere una copia de su contrato de alquiler."
+    assert is_faithful(source, spanish.format("La oficina de impuestos"), None)
+    assert not is_faithful(source, spanish.format("El Finanzamt"), None)
+    assert is_faithful(
+        source.replace("tax office", "Finanzamt"), spanish.format("El Finanzamt"), None
+    )

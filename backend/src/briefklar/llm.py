@@ -157,14 +157,14 @@ class OllamaBackend:
         model: str,
         temperature: float,
     ) -> tuple[str, int, int]:
-        """One call, and a second one with some randomness if the model talks in circles.
+        """One call, and a second one with a penalty for repeating if the model talks in circles.
 
-        At temperature 0 the same letter would fail again every time.
+        On a photo that never finished, 1.1 helped and a higher temperature did not.
         """
         try:
             return self._stream(messages, schema, model, temperature)
         except AnswerTooLong:
-            return self._stream(messages, schema, model, max(temperature, 0.4))
+            return self._stream(messages, schema, model, temperature, repeat_penalty=1.1)
 
     def _stream(
         self,
@@ -172,6 +172,7 @@ class OllamaBackend:
         schema: type[BaseModel],
         model: str,
         temperature: float,
+        **options: float,
     ) -> tuple[str, int, int]:
         """One streamed call. Streaming means the timeout applies between chunks, not in total.
 
@@ -189,6 +190,7 @@ class OllamaBackend:
                     "temperature": temperature,
                     "num_ctx": 16384,
                     "num_predict": MAX_OUTPUT_TOKENS,
+                    **options,
                 },
             )
             for chunk in stream:

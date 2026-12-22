@@ -15,6 +15,8 @@
      "output_tokens": 708,
      "dropped_dates": 0,
      "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": false
     },
     "sender": {
@@ -107,6 +109,8 @@
      "output_tokens": 675,
      "dropped_dates": 0,
      "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": false
     },
     "sender": {
@@ -199,6 +203,8 @@
      "output_tokens": 708,
      "dropped_dates": 0,
      "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": false
     },
     "sender": {
@@ -291,6 +297,8 @@
      "output_tokens": 708,
      "dropped_dates": 0,
      "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": false
     },
     "sender": {
@@ -383,6 +391,8 @@
      "output_tokens": 708,
      "dropped_dates": 0,
      "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": false
     },
     "sender": {
@@ -462,6 +472,664 @@
      }
     ],
     "disclaimer": "Це автоматичне пояснення та шаблон, а не юридична консультація. З юридичних питань зверніться до адвоката, до консультаційної служби Studierendenwerk або до Verbraucherzentrale. Текст перекладено автоматично, він може містити помилки: вирішальним є німецький лист."
+   },
+   "es": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "es",
+     "page_count": 1,
+     "latency_s": 53.9,
+     "input_tokens": 2823,
+     "output_tokens": 722,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "ARD ZDF Deutschlandradio Beitragsservice",
+     "category": "beitragsservice",
+     "letter_type": "recordatorio de pago",
+     "reference_number": null
+    },
+    "summary": "Usted recibió un recordatorio de pago por su tarifa de radio. El importe de 55.08 Euro para el período del 01.10.2026 al 31.12.2026 sigue pendiente. Debe pagarlo antes del 15.03.2027 para evitar penalizaciones. Si usted recibe BAföG, puede solicitar una exención.",
+    "action_items": [
+     {
+      "text": "Pague el importe pendiente de 55.08 Euro antes del 15.03.2027 para evitar penalizaciones y consecuencias legales. Incluya su número de contribución como referencia de pago: 987654321."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Fecha en que se envió la carta",
+      "date": "2027-03-01",
+      "source_quote": "Köln, 01.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Fecha límite para pagar el importe pendiente",
+      "date": "2027-03-15",
+      "source_quote": "Bitte überweisen Sie den offenen Betrag bis zum 15.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "El incumplimiento del pago en la fecha límite resultará en una tarifa de penalización de 8.00 Euro y un aviso formal."
+    },
+    "money": [
+     {
+      "amount": "55.08",
+      "currency": "EUR",
+      "purpose": "Rundfunkbeitrag para el período del 01.10.2026 al 31.12.2026",
+      "iban": "DE89 3704 0044 0532 0130 00",
+      "payment_reference": "987654321",
+      "source_quote": ""
+     },
+     {
+      "amount": "8.00",
+      "currency": "EUR",
+      "purpose": "Cargo por pago tardío (Säumniszuschlag)",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": ""
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Zahlungserinnerung",
+      "explanation": "Un recordatorio para pagar una deuda o una tarifa."
+     },
+     {
+      "term": "Säumniszuschlag",
+      "explanation": "Un cargo por pago tardío por no pagar a tiempo."
+     },
+     {
+      "term": "Festsetzungsbescheid",
+      "explanation": "Un aviso formal que establece el importe de una deuda, a menudo emitido antes de una acción legal."
+     },
+     {
+      "term": "BAföG",
+      "explanation": "Una subvención del gobierno alemán para estudiantes para cubrir gastos de manutención."
+     },
+     {
+      "term": "Verwendungszweck",
+      "explanation": "El propósito o número de referencia para una transferencia bancaria."
+     }
+    ],
+    "disclaimer": "Esta es una explicación automática, no asesoramiento jurídico. Para cuestiones legales, consulte a un abogado o al servicio de asesoría del Studierendenwerk o a una Verbraucherzentrale. El texto se ha traducido automáticamente: lo que vale es la carta en alemán."
+   },
+   "fr": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "fr",
+     "page_count": 1,
+     "latency_s": 48.3,
+     "input_tokens": 2823,
+     "output_tokens": 722,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "ARD ZDF Deutschlandradio Beitragsservice",
+     "category": "beitragsservice",
+     "letter_type": "rappel de paiement",
+     "reference_number": null
+    },
+    "summary": "Vous avez reçu un rappel de paiement pour votre redevance de radio. Le montant de 55.08 Euro pour la période du 01.10.2026 au 31.12.2026 est toujours dû. Vous devez le payer avant le 15.03.2027 pour éviter des pénalités. Si vous recevez BAföG, vous pouvez demander une exemption.",
+    "action_items": [
+     {
+      "text": "Payez le montant dû de 55.08 Euro avant le 15.03.2027 pour éviter des pénalités et des conséquences légales. Indiquez votre numéro de contribution comme référence de paiement : 987654321."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Date d'envoi de la lettre",
+      "date": "2027-03-01",
+      "source_quote": "Köln, 01.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Date limite pour payer le montant dû",
+      "date": "2027-03-15",
+      "source_quote": "Bitte überweisen Sie den offenen Betrag bis zum 15.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "Ne pas payer à la date limite entraînera des frais de pénalité de 8.00 Euro et une mise en demeure formelle."
+    },
+    "money": [
+     {
+      "amount": "55.08",
+      "currency": "EUR",
+      "purpose": "Rundfunkbeitrag pour la période du 01.10.2026 au 31.12.2026",
+      "iban": "DE89 3704 0044 0532 0130 00",
+      "payment_reference": "987654321",
+      "source_quote": ""
+     },
+     {
+      "amount": "8.00",
+      "currency": "EUR",
+      "purpose": "Frais de retard (Säumniszuschlag)",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": ""
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Zahlungserinnerung",
+      "explanation": "Un rappel pour payer une dette ou une redevance."
+     },
+     {
+      "term": "Säumniszuschlag",
+      "explanation": "Des frais de retard facturés pour un paiement non effectué à temps."
+     },
+     {
+      "term": "Festsetzungsbescheid",
+      "explanation": "Une mise en demeure formelle fixant le montant d'une dette, souvent émise avant une action en justice."
+     },
+     {
+      "term": "BAföG",
+      "explanation": "Une bourse gouvernementale allemande pour les étudiants afin de couvrir les frais de subsistance."
+     },
+     {
+      "term": "Verwendungszweck",
+      "explanation": "Le but ou le numéro de référence pour un virement bancaire."
+     }
+    ],
+    "disclaimer": "Ceci est une explication automatique, pas un conseil juridique. Pour toute question juridique, adressez-vous à un avocat ou au service de conseil du Studierendenwerk ou à une Verbraucherzentrale. Le texte a été traduit automatiquement : seule la lettre en allemand fait foi."
+   },
+   "pt": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "pt",
+     "page_count": 1,
+     "latency_s": 48.1,
+     "input_tokens": 2823,
+     "output_tokens": 722,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "ARD ZDF Deutschlandradio Beitragsservice",
+     "category": "beitragsservice",
+     "letter_type": "lembrete de pagamento",
+     "reference_number": null
+    },
+    "summary": "O senhor(a) recebeu um lembrete de pagamento referente à sua taxa de rádio. O valor de 55.08 Euro para o período de 01.10.2026 a 31.12.2026 ainda está pendente. O senhor(a) deve pagar até 15.03.2027 para evitar penalidades. Se o senhor(a) receber BAföG, pode solicitar uma isenção.",
+    "action_items": [
+     {
+      "text": "Pague o valor pendente de 55.08 Euro até 15.03.2027 para evitar penalidades e consequências legais. Inclua o número de sua contribuição como referência de pagamento: 987654321."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Data em que a carta foi enviada",
+      "date": "2027-03-01",
+      "source_quote": "Köln, 01.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Prazo para pagar o valor pendente",
+      "date": "2027-03-15",
+      "source_quote": "Bitte überweisen Sie den offenen Betrag bis zum 15.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "O não pagamento até o prazo resultará em uma taxa de penalidade de 8.00 Euro e uma notificação formal."
+    },
+    "money": [
+     {
+      "amount": "55.08",
+      "currency": "EUR",
+      "purpose": "Rundfunkbeitrag para o período de 01.10.2026 a 31.12.2026",
+      "iban": "DE89 3704 0044 0532 0130 00",
+      "payment_reference": "987654321",
+      "source_quote": ""
+     },
+     {
+      "amount": "8.00",
+      "currency": "EUR",
+      "purpose": "Taxa de atraso (Säumniszuschlag)",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": ""
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Zahlungserinnerung",
+      "explanation": "Um lembrete para pagar uma dívida ou taxa."
+     },
+     {
+      "term": "Säumniszuschlag",
+      "explanation": "Uma taxa de atraso cobrada por não pagar a tempo."
+     },
+     {
+      "term": "Festsetzungsbescheid",
+      "explanation": "Uma notificação formal que estabelece o valor de uma dívida, muitas vezes emitida antes de uma ação legal."
+     },
+     {
+      "term": "BAföG",
+      "explanation": "Um auxílio governamental alemão para estudantes cobrir despesas de vida."
+     },
+     {
+      "term": "Verwendungszweck",
+      "explanation": "O propósito ou número de referência para uma transferência bancária."
+     }
+    ],
+    "disclaimer": "Esta é uma explicação automática, não é aconselhamento jurídico. Para questões legais, consulte um advogado ou o serviço de apoio do Studierendenwerk ou uma Verbraucherzentrale. O texto foi traduzido automaticamente: o que vale é a carta em alemão."
+   },
+   "tr": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "tr",
+     "page_count": 1,
+     "latency_s": 49.7,
+     "input_tokens": 2823,
+     "output_tokens": 722,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "ARD ZDF Deutschlandradio Beitragsservice",
+     "category": "beitragsservice",
+     "letter_type": "ödeme hatırlatması",
+     "reference_number": null
+    },
+    "summary": "Radyo ücretiniz için bir ödeme hatırlatması aldınız. 01.10.2026 ile 31.12.2026 arasındaki 55.08 Euro tutarı hala ödenmemiştir. Cezadan kaçınmak için 15.03.2027'ye kadar ödemeniz gerekmektedir. BAföG alıyorsanız, muafiyet başvurusunda bulunabilirsiniz.",
+    "action_items": [
+     {
+      "text": "Cezalardan ve yasal sonuçlardan kaçınmak için 55.08 Euro tutarındaki ödemeyi 15.03.2027'ye kadar yapınız. Ödeme referansı olarak katkı numaranızı ekleyiniz: 987654321."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Mektubun gönderildiği tarih",
+      "date": "2027-03-01",
+      "source_quote": "Köln, 01.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Ödenmemiş tutarı ödeme son tarihi",
+      "date": "2027-03-15",
+      "source_quote": "Bitte überweisen Sie den offenen Betrag bis zum 15.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "Son tarihe kadar ödeme yapılmaması durumunda 8.00 Euro ceza ve resmi bildirim yapılacaktır."
+    },
+    "money": [
+     {
+      "amount": "55.08",
+      "currency": "EUR",
+      "purpose": "01.10.2026 ile 31.12.2026 arasındaki Rundfunkbeitrag",
+      "iban": "DE89 3704 0044 0532 0130 00",
+      "payment_reference": "987654321",
+      "source_quote": ""
+     },
+     {
+      "amount": "8.00",
+      "currency": "EUR",
+      "purpose": "Gecikme zammı (Säumniszuschlag)",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": ""
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Zahlungserinnerung",
+      "explanation": "Bir borç veya ücret ödeme hatırlatması."
+     },
+     {
+      "term": "Säumniszuschlag",
+      "explanation": "Zamanında ödenmemesi nedeniyle uygulanan gecikme zammı."
+     },
+     {
+      "term": "Festsetzungsbescheid",
+      "explanation": "Yasal işlemden önce genellikle borcun miktarını belirten resmi bildirim."
+     },
+     {
+      "term": "BAföG",
+      "explanation": "Öğrencilerin yaşam masraflarını karşılamak için Alman hükümeti hibesi."
+     },
+     {
+      "term": "Verwendungszweck",
+      "explanation": "Banka transferi için amaç veya referans numarası."
+     }
+    ],
+    "disclaimer": "Bu otomatik bir açıklamadır, hukuki danışmanlık değildir. Hukuki sorular için bir avukata veya Studierendenwerk danışma servisine ya da Verbraucherzentrale'ye başvurun. Metin otomatik olarak çevrilmiştir: geçerli olan Almanca mektuptur."
+   },
+   "ar": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "ar",
+     "page_count": 1,
+     "latency_s": 49.1,
+     "input_tokens": 2823,
+     "output_tokens": 722,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "ARD ZDF Deutschlandradio Beitragsservice",
+     "category": "beitragsservice",
+     "letter_type": "تذكير بالدفع",
+     "reference_number": null
+    },
+    "summary": "لقد وصلكم تذكير بدفع رسوم الراديو. المبلغ البالغ 55.08 يورو للفترة من 01.10.2026 إلى 31.12.2026 لا يزال مستحقاً. يجب عليكم دفعه بحلول 15.03.2027 لتجنب العقوبات. إذا كنتم تتلقون BAföG، يمكنكم التقدم بطلب للإعفاء.",
+    "action_items": [
+     {
+      "text": "يُرجى دفع المبلغ المستحق وقدره 55.08 يورو بحلول 15.03.2027 لتجنب العقوبات والعواقب القانونية. يرجى إدراج رقم مساهمتكم كمرجع للدفع: 987654321."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "تاريخ إرسال الرسالة",
+      "date": "2027-03-01",
+      "source_quote": "Köln, 01.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "الموعد النهائي لدفع المبلغ المستحق",
+      "date": "2027-03-15",
+      "source_quote": "Bitte überweisen Sie den offenen Betrag bis zum 15.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "سيؤدي عدم الدفع بحلول الموعد النهائي إلى فرض غرامة قدرها 8.00 يورو وإشعار رسمي."
+    },
+    "money": [
+     {
+      "amount": "55.08",
+      "currency": "EUR",
+      "purpose": "Rundfunkbeitrag للفترة من 01.10.2026 إلى 31.12.2026",
+      "iban": "DE89 3704 0044 0532 0130 00",
+      "payment_reference": "987654321",
+      "source_quote": ""
+     },
+     {
+      "amount": "8.00",
+      "currency": "EUR",
+      "purpose": "رسوم التأخير (Säumniszuschlag)",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": ""
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Zahlungserinnerung",
+      "explanation": "تذكير بدفع دين أو رسوم."
+     },
+     {
+      "term": "Säumniszuschlag",
+      "explanation": "رسوم تأخير تُفرض لعدم الدفع في الوقت المحدد."
+     },
+     {
+      "term": "Festsetzungsbescheid",
+      "explanation": "إشعار رسمي يحدد مبلغ الدين، وغالباً ما يصدر قبل اتخاذ إجراء قانوني."
+     },
+     {
+      "term": "BAföG",
+      "explanation": "منحة حكومية ألمانية للطلاب لتغطية نفقات المعيشة."
+     },
+     {
+      "term": "Verwendungszweck",
+      "explanation": "الغرض أو رقم المرجع لتحويل بنكي."
+     }
+    ],
+    "disclaimer": "هذا شرح آلي وليس استشارة قانونية. للأسئلة القانونية راجع محاميًا أو خدمة الاستشارات في Studierendenwerk أو Verbraucherzentrale. تُرجم النص آليًا: المرجع هو الرسالة الألمانية."
+   },
+   "hi": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "hi",
+     "page_count": 1,
+     "latency_s": 48.4,
+     "input_tokens": 2823,
+     "output_tokens": 722,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "ARD ZDF Deutschlandradio Beitragsservice",
+     "category": "beitragsservice",
+     "letter_type": "भुगतान अनुस्मारक",
+     "reference_number": null
+    },
+    "summary": "आपको अपनी रेडियो फीस का भुगतान अनुस्मारक प्राप्त हुआ है। 01.10.2026 से 31.12.2026 की अवधि के लिए 55.08 Euro की राशि अभी भी बकाया है। दंड से बचने के लिए आपको 15.03.2027 तक इसका भुगतान करना होगा। यदि आपको BAföG प्राप्त होता है, तो आप छूट के लिए आवेदन कर सकते हैं।",
+    "action_items": [
+     {
+      "text": "दंड और कानूनी परिणामों से बचने के लिए 55.08 Euro की बकाया राशि का भुगतान 15.03.2027 तक करें। भुगतान संदर्भ के रूप में अपना योगदान संख्या शामिल करें: 987654321।"
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "पत्र भेजने की तारीख",
+      "date": "2027-03-01",
+      "source_quote": "Köln, 01.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "बकाया राशि का भुगतान करने की अंतिम तिथि",
+      "date": "2027-03-15",
+      "source_quote": "Bitte überweisen Sie den offenen Betrag bis zum 15.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "समय सीमा तक भुगतान न करने पर 8.00 Euro का जुर्माना और एक औपचारिक नोटिस जारी किया जाएगा।"
+    },
+    "money": [
+     {
+      "amount": "55.08",
+      "currency": "EUR",
+      "purpose": "01.10.2026 से 31.12.2026 की अवधि के लिए Rundfunkbeitrag",
+      "iban": "DE89 3704 0044 0532 0130 00",
+      "payment_reference": "987654321",
+      "source_quote": ""
+     },
+     {
+      "amount": "8.00",
+      "currency": "EUR",
+      "purpose": "देर से भुगतान शुल्क (Säumniszuschlag)",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": ""
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Zahlungserinnerung",
+      "explanation": "कर्ज या शुल्क का भुगतान करने की याद दिलाना।"
+     },
+     {
+      "term": "Säumniszuschlag",
+      "explanation": "समय पर भुगतान न करने पर लगाया गया विलंब शुल्क।"
+     },
+     {
+      "term": "Festsetzungsbescheid",
+      "explanation": "एक औपचारिक नोटिस जो ऋण की राशि निर्धारित करता है, जो अक्सर कानूनी कार्रवाई से पहले जारी किया जाता है।"
+     },
+     {
+      "term": "BAföG",
+      "explanation": "छात्रों के रहने के खर्च को कवर करने के लिए एक जर्मन सरकारी अनुदान।"
+     },
+     {
+      "term": "Verwendungszweck",
+      "explanation": "बैंक हस्तांतरण के लिए उद्देश्य या संदर्भ संख्या।"
+     }
+    ],
+    "disclaimer": "यह एक स्वचालित व्याख्या है, कानूनी सलाह नहीं। कानूनी सवालों के लिए किसी वकील या Studierendenwerk की सलाह सेवा या Verbraucherzentrale से संपर्क करें। पाठ का अनुवाद अपने आप हुआ है: जर्मन पत्र ही मान्य है।"
+   },
+   "zh": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "zh",
+     "page_count": 1,
+     "latency_s": 48.0,
+     "input_tokens": 2823,
+     "output_tokens": 722,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "ARD ZDF Deutschlandradio Beitragsservice",
+     "category": "beitragsservice",
+     "letter_type": "付款提醒",
+     "reference_number": null
+    },
+    "summary": "您收到了一份关于您的广播费的付款提醒。2026年10月1日至2026年12月31日期间的55.08 Euro仍未支付。您必须在15.03.2027前支付，以避免罚款。如果您领取了 BAföG，您可以申请豁免。",
+    "action_items": [
+     {
+      "text": "请在15.03.2027前支付拖欠的55.08 Euro，以避免罚款和法律后果。请将您的缴费编号作为付款参考：987654321。"
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "信件发送日期",
+      "date": "2027-03-01",
+      "source_quote": "Köln, 01.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "支付拖欠款项的截止日期",
+      "date": "2027-03-15",
+      "source_quote": "Bitte überweisen Sie den offenen Betrag bis zum 15.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "未在截止日期前付款将导致8.00 Euro的罚款和正式通知。"
+    },
+    "money": [
+     {
+      "amount": "55.08",
+      "currency": "EUR",
+      "purpose": "2026年10月1日至2026年12月31日的Rundfunkbeitrag",
+      "iban": "DE89 3704 0044 0532 0130 00",
+      "payment_reference": "987654321",
+      "source_quote": ""
+     },
+     {
+      "amount": "8.00",
+      "currency": "EUR",
+      "purpose": "滞纳金 (Säumniszuschlag)",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": ""
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Zahlungserinnerung",
+      "explanation": "催缴债务或费用的提醒。"
+     },
+     {
+      "term": "Säumniszuschlag",
+      "explanation": "因未按时付款而收取的滞纳金。"
+     },
+     {
+      "term": "Festsetzungsbescheid",
+      "explanation": "一份正式通知，确定债务金额，通常在采取法律行动之前发出。"
+     },
+     {
+      "term": "BAföG",
+      "explanation": "德国政府为学生提供生活费的补助金。"
+     },
+     {
+      "term": "Verwendungszweck",
+      "explanation": "银行转账的目的或参考编号"
+     }
+    ],
+    "disclaimer": "这是自动生成的说明，不是法律意见。如有法律问题，请咨询律师、Studierendenwerk 咨询处或 Verbraucherzentrale。文本为自动翻译，以德文信件为准。"
    }
   }
  },
@@ -481,6 +1149,8 @@
      "output_tokens": 600,
      "dropped_dates": 0,
      "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": false
     },
     "sender": {
@@ -561,6 +1231,8 @@
      "output_tokens": 505,
      "dropped_dates": 0,
      "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": false
     },
     "sender": {
@@ -642,6 +1314,8 @@
      "output_tokens": 600,
      "dropped_dates": 0,
      "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": false
     },
     "sender": {
@@ -722,6 +1396,8 @@
      "output_tokens": 600,
      "dropped_dates": 0,
      "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": false
     },
     "sender": {
@@ -802,6 +1478,8 @@
      "output_tokens": 600,
      "dropped_dates": 0,
      "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": false
     },
     "sender": {
@@ -869,6 +1547,580 @@
      }
     ],
     "disclaimer": "Це автоматичне пояснення та шаблон, а не юридична консультація. З юридичних питань зверніться до адвоката, до консультаційної служби Studierendenwerk або до Verbraucherzentrale. Текст перекладено автоматично, він може містити помилки: вирішальним є німецький лист."
+   },
+   "es": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "es",
+     "page_count": 1,
+     "latency_s": 55.6,
+     "input_tokens": 2823,
+     "output_tokens": 600,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Stadt Musterstadt · Ausländerbehörde",
+     "category": "auslaenderbehoerde",
+     "letter_type": "solicitud de extensión de visa",
+     "reference_number": null
+    },
+    "summary": "La oficina de inmigración en Musterstadt ha notado que usted no presentó ninguna prueba de rendimiento académico de la Universidad de Musterstadt para el semestre de invierno 2026/27. Ahora están revisando si su permiso de residencia puede ser extendido para fines de estudio. Usted debe responder antes del 20.05.2027 con un certificado de la universidad que confirme su progreso académico. Si usted no responde a tiempo, ellos decidirán basándose en el expediente existente.",
+    "action_items": [
+     {
+      "text": "Envíe un certificado de la Universidad de Musterstadt que confirme su progreso académico antes del 20.05.2027."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Fecha en que se envió la carta",
+      "date": "2027-04-22",
+      "source_quote": "Musterstadt, 22.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Fecha límite para responder",
+      "date": "2027-05-20",
+      "source_quote": "Sie haben Gelegenheit, sich bis zum 20.05.2027 schriftlich zu äußern",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "El no responder antes de la fecha límite puede resultar en que la decisión se tome basándose en los documentos existentes, lo que podría afectar negativamente su extensión de visa."
+    },
+    "money": [],
+    "reply": {
+     "german_text": "Betreff: Antwort auf Antrag auf Verlängerung des Aufenthaltstitels\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich meines Antrags auf Verlängerung des Aufenthaltstitels. Wie in Ihrer Mitteilung gefordert, füge ich diesem Schreiben die erforderlichen Leistungsnachweise bei.\n\nMit freundlichen Grüßen\n[Ihr Name]",
+     "translation": "Asunto: Respuesta a la solicitud de extensión del permiso de residencia\n\nEstimado señor o señora:\n\nPor medio de la presente, hago referencia a su carta sobre mi solicitud de extensión del permiso de residencia. Según lo solicitado en su comunicación, adjunto la prueba de rendimiento académico requerida con esta carta.\n\nAtentamente,\n[Su Nombre]"
+    },
+    "placeholders": [
+     "[Ihr Name]"
+    ],
+    "glossary": [
+     {
+      "term": "Anhörung",
+      "explanation": "Una audiencia o consulta formal en la que la autoridad pide a la persona que dé su opinión o declaración."
+     },
+     {
+      "term": "Leistungsnachweise",
+      "explanation": "Prueba de rendimiento académico o progreso de estudios, como resultados de exámenes o registros de asistencia."
+     },
+     {
+      "term": "Aufenthaltserlaubnis",
+      "explanation": "Permiso de residencia, que permite a una persona vivir y estudiar legalmente en Alemania."
+     },
+     {
+      "term": "Verwaltungsverfahrensgesetz",
+      "explanation": "Ley de Procedimiento Administrativo, la ley alemana que rige cómo las autoridades públicas manejan los asuntos administrativos."
+     },
+     {
+      "term": "Aktenzeichen",
+      "explanation": "Número de expediente, un identificador único asignado por la autoridad para rastrear el caso."
+     }
+    ],
+    "disclaimer": "Esta es una explicación automática, no asesoramiento jurídico. Para cuestiones legales, consulte a un abogado o al servicio de asesoría del Studierendenwerk o a una Verbraucherzentrale. El texto se ha traducido automáticamente: lo que vale es la carta en alemán."
+   },
+   "fr": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "fr",
+     "page_count": 1,
+     "latency_s": 56.7,
+     "input_tokens": 2823,
+     "output_tokens": 600,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Stadt Musterstadt · Ausländerbehörde",
+     "category": "auslaenderbehoerde",
+     "letter_type": "demande de prolongation de visa",
+     "reference_number": null
+    },
+    "summary": "Le bureau d'immigration de Musterstadt a remarqué que vous n'avez soumis aucune preuve de performance académique de l'Université de Musterstadt pour le semestre d'hiver 2026/27. Ils vérifient maintenant si votre permis de séjour peut être prolongé à des fins d'études. Vous devez répondre avant le 20.05.2027 avec un certificat de l'université confirmant votre progression d'études. Si vous ne répondez pas à temps, ils décideront en se basant sur le dossier existant.",
+    "action_items": [
+     {
+      "text": "Envoyez un certificat de l'Université de Musterstadt confirmant votre progression d'études avant le 20.05.2027."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Date d'envoi de la lettre",
+      "date": "2027-04-22",
+      "source_quote": "Musterstadt, 22.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Date limite de réponse",
+      "date": "2027-05-20",
+      "source_quote": "Sie haben Gelegenheit, sich bis zum 20.05.2027 schriftlich zu äußern",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "Ne pas répondre avant la date limite peut entraîner une décision basée sur les documents existants, ce qui pourrait affecter négativement votre prolongation de visa."
+    },
+    "money": [],
+    "reply": {
+     "german_text": "Betreff: Antwort auf Antrag auf Verlängerung des Aufenthaltstitels\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich meines Antrags auf Verlängerung des Aufenthaltstitels. Wie in Ihrer Mitteilung gefordert, füge ich diesem Schreiben die erforderlichen Leistungsnachweise bei.\n\nMit freundlichen Grüßen\n[Ihr Name]",
+     "translation": "Objet : Réponse à la demande de prolongation du permis de séjour\n\nMadame, Monsieur,\n\nJe fais référence par la présente à votre lettre concernant ma demande de prolongation de permis de séjour. Comme demandé dans votre communication, je joins la preuve de performance académique requise avec cette lettre.\n\nCordialement,\n[Votre Nom]"
+    },
+    "placeholders": [
+     "[Ihr Name]"
+    ],
+    "glossary": [
+     {
+      "term": "Anhörung",
+      "explanation": "Une audience formelle ou une consultation où l'autorité demande à la personne de donner son avis ou sa déclaration."
+     },
+     {
+      "term": "Leistungsnachweise",
+      "explanation": "Preuve de performance académique ou de progression d'études, telle que les résultats d'examens ou les relevés de présence."
+     },
+     {
+      "term": "Aufenthaltserlaubnis",
+      "explanation": "Permis de séjour, qui permet à une personne de vivre et d'étudier légalement en Allemagne."
+     },
+     {
+      "term": "Verwaltungsverfahrensgesetz",
+      "explanation": "Administraturverfahrensgesetz, la loi allemande qui régit la manière dont les autorités publiques traitent les affaires administratives."
+     },
+     {
+      "term": "Aktenzeichen",
+      "explanation": "Numéro de dossier, un identifiant unique attribué par l'autorité pour suivre le dossier."
+     }
+    ],
+    "disclaimer": "Ceci est une explication automatique, pas un conseil juridique. Pour toute question juridique, adressez-vous à un avocat ou au service de conseil du Studierendenwerk ou à une Verbraucherzentrale. Le texte a été traduit automatiquement : seule la lettre en allemand fait foi."
+   },
+   "pt": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "pt",
+     "page_count": 1,
+     "latency_s": 56.4,
+     "input_tokens": 2823,
+     "output_tokens": 600,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Stadt Musterstadt · Ausländerbehörde",
+     "category": "auslaenderbehoerde",
+     "letter_type": "pedido de prorrogação de visto",
+     "reference_number": null
+    },
+    "summary": "O escritório de imigração em Musterstadt notou que Vós não apresentaste nenhuma prova de desempenho acadêmico da Universidade de Musterstadt para o semestre de inverno 2026/27. Eles estão verificando agora se o Vostro título de residência pode ser prorrogado para fins de estudo. Vós deve responder até 20.05.2027 com um certificado da universidade confirmando o Vosso progresso de estudos. Se Vós não responder no prazo, eles decidirão com base no arquivo existente.",
+    "action_items": [
+     {
+      "text": "Enviar um certificado da Universidade de Musterstadt confirmando o Vosso progresso de estudos até 20.05.2027."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Data em que a carta foi enviada",
+      "date": "2027-04-22",
+      "source_quote": "Musterstadt, 22.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Prazo para responder",
+      "date": "2027-05-20",
+      "source_quote": "Sie haben Gelegenheit, sich bis zum 20.05.2027 schriftlich zu äußern",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "A falta de resposta até o prazo pode resultar na decisão sendo tomada com base nos documentos existentes, o que pode afetar negativamente a Vossa prorrogação de visto."
+    },
+    "money": [],
+    "reply": {
+     "german_text": "Betreff: Antwort auf Antrag auf Verlängerung des Aufenthaltstitels\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich meines Antrags auf Verlängerung des Aufenthaltstitels. Wie in Ihrer Mitteilung gefordert, füge ich diesem Schreiben die erforderlichen Leistungsnachweise bei.\n\nMit freundlichen Grüßen\n[Ihr Name]",
+     "translation": "Assunto: Resposta ao pedido de prorrogação do título de residência\n\nPrezado(a) Senhor(a),\n\nPor meio desta, refiro-me à Vossa carta sobre o meu pedido de prorrogação do título de residência. Conforme solicitado na Vossa comunicação, estou anexando a prova de desempenho acadêmico necessária com esta carta.\n\nAtenciosamente,\n[Seu Nome]"
+    },
+    "placeholders": [
+     "[Ihr Name]"
+    ],
+    "glossary": [
+     {
+      "term": "Anhörung",
+      "explanation": "Uma audiência ou consulta formal onde a autoridade pede à pessoa que dê sua opinião ou declaração."
+     },
+     {
+      "term": "Leistungsnachweise",
+      "explanation": "Prova de desempenho acadêmico ou progresso de estudos, como resultados de exames ou registros de frequência."
+     },
+     {
+      "term": "Aufenthaltserlaubnis",
+      "explanation": "Título de residência, que permite a uma pessoa viver e estudar legalmente na Alemanha."
+     },
+     {
+      "term": "Verwaltungsverfahrensgesetz",
+      "explanation": "Administrative Procedure Act, a lei alemã que rege como as autoridades públicas tratam assuntos administrativos."
+     },
+     {
+      "term": "Aktenzeichen",
+      "explanation": "Número do processo, um identificador único atribuído pela autoridade para rastrear o caso."
+     }
+    ],
+    "disclaimer": "Esta é uma explicação automática, não é aconselhamento jurídico. Para questões legais, consulte um advogado ou o serviço de apoio do Studierendenwerk ou uma Verbraucherzentrale. O texto foi traduzido automaticamente: o que vale é a carta em alemão."
+   },
+   "tr": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "tr",
+     "page_count": 1,
+     "latency_s": 59.0,
+     "input_tokens": 2823,
+     "output_tokens": 600,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Stadt Musterstadt · Ausländerbehörde",
+     "category": "auslaenderbehoerde",
+     "letter_type": "vize uzatma talebi",
+     "reference_number": null
+    },
+    "summary": "Musterstadt'taki göçmenlik dairesi, 2026/27 kış dönemi için Musterstadt Üniversitesi'nden herhangi bir akademik başarı belgesi göndermediğinizi fark etti. Şu anda ikamet izninizin öğrenim amaçlı uzatılıp uzatılamayacağını kontrol ediyorlar. Üniversiteden öğrenim durumunuzu onaylayan bir belge ile 20.05.2027 tarihine kadar yanıt vermelisiniz. Zamanında yanıt vermezseniz, mevcut dosyaya göre karar vereceklerdir.",
+    "action_items": [
+     {
+      "text": "Öğrenim durumunuzu onaylayan Musterstadt Üniversitesi'nden bir belgeyi 20.05.2027 tarihine kadar gönderin."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Mektubun gönderildiği tarih",
+      "date": "2027-04-22",
+      "source_quote": "Musterstadt, 22.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Yanıt verme son tarihi",
+      "date": "2027-05-20",
+      "source_quote": "Sie haben Gelegenheit, sich bis zum 20.05.2027 schriftlich zu äußern",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "Son tarihe kadar yanıt verilmemesi, mevcut belgelere dayalı bir karara yol açabilir ve bu da vize uzatmanızı olumsuz etkileyebilir."
+    },
+    "money": [],
+    "reply": {
+     "german_text": "Betreff: Antwort auf Antrag auf Verlängerung des Aufenthaltstitels\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich meines Antrags auf Verlängerung des Aufenthaltstitels. Wie in Ihrer Mitteilung gefordert, füge ich diesem Schreiben die erforderlichen Leistungsnachweise bei.\n\nMit freundlichen Grüßen\n[Ihr Name]",
+     "translation": "Konu: İkamet izni uzatma başvurusuna yanıt\n\nSayın Yetkili,\n\nİkamet izninin uzatılması başvurumla ilgili mektubunuza atıfta bulunuyorum. Yazınızda talep edildiği gibi, gerekli akademik başarı belgesini bu mektuba ekliyorum.\n\nSaygılarımla,\n[Adınız]"
+    },
+    "placeholders": [
+     "[Ihr Name]"
+    ],
+    "glossary": [
+     {
+      "term": "Anhörung",
+      "explanation": "Yetkilinin kişiden görüş veya beyan vermesini istediği resmi bir duruşma veya danışma."
+     },
+     {
+      "term": "Leistungsnachweise",
+      "explanation": "Sınav sonuçları veya devam kayıtları gibi akademik başarı veya öğrenim ilerlemesi kanıtı."
+     },
+     {
+      "term": "Aufenthaltserlaubnis",
+      "explanation": "Bir kişinin Almanya'da yasal olarak yaşamasına ve öğrenimine izin veren ikamet izni."
+     },
+     {
+      "term": "Verwaltungsverfahrensgesetz",
+      "explanation": "Kamu otoritelerinin idari meseleleri nasıl ele aldığını düzenleyen Alman yasası olan Verwaltungsgerichtsordnung."
+     },
+     {
+      "term": "Aktenzeichen",
+      "explanation": "Dosya numarası, davanın takibi için yetkili tarafından verilen benzersiz bir tanımlayıcı."
+     }
+    ],
+    "disclaimer": "Bu otomatik bir açıklamadır, hukuki danışmanlık değildir. Hukuki sorular için bir avukata veya Studierendenwerk danışma servisine ya da Verbraucherzentrale'ye başvurun. Metin otomatik olarak çevrilmiştir: geçerli olan Almanca mektuptur."
+   },
+   "ar": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "ar",
+     "page_count": 1,
+     "latency_s": 57.5,
+     "input_tokens": 2823,
+     "output_tokens": 600,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Stadt Musterstadt · Ausländerbehörde",
+     "category": "auslaenderbehoerde",
+     "letter_type": "طلب تمديد التأشيرة",
+     "reference_number": null
+    },
+    "summary": "لاحظ مكتب الهجرة في Musterstadt أنكم لم تقدموا أي دليل على الأداء الأكاديمي من جامعة Musterstadt للفصل الشتوي 2026/27. وهم الآن يتحققون مما إذا كان يمكن تمديد تصريح إقامتكم لأغراض الدراسة. يجب عليكم الرد بحلول 20.05.2027 بشهادة من الجامعة تؤكد تقدمكم الدراسي. إذا لم تردوا في الوقت المحدد، فسوف يتخذون القرار بناءً على الملف الحالي.",
+    "action_items": [
+     {
+      "text": "أرسلوا شهادة من جامعة Musterstadt تؤكد تقدمكم الدراسي بحلول 20.05.2027."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "تاريخ إرسال الرسالة",
+      "date": "2027-04-22",
+      "source_quote": "Musterstadt, 22.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "الموعد النهائي للرد",
+      "date": "2027-05-20",
+      "source_quote": "Sie haben Gelegenheit, sich bis zum 20.05.2027 schriftlich zu äußern",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "قد يؤدي عدم الرد بحلول الموعد النهائي إلى اتخاذ القرار بناءً على المستندات الموجودة، مما قد يؤثر سلبًا على تمديد تأشيرتكم."
+    },
+    "money": [],
+    "reply": {
+     "german_text": "Betreff: Antwort auf Antrag auf Verlängerung des Aufenthaltstitels\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich meines Antrags auf Verlängerung des Aufenthaltstitels. Wie in Ihrer Mitteilung gefordert, füge ich diesem Schreiben die erforderlichen Leistungsnachweise bei.\n\nMit freundlichen Grüßen\n[Ihr Name]",
+     "translation": "الموضوع: الرد على طلب تمديد تصريح الإقامة\n\nسيدي/سيدتي المحترمون،\n\nأشير بموجب هذا إلى رسالتكم المتعلقة بطلبي لتمديد تصريح الإقامة. وكما طُلب في مراسلتكم، أرفق الدليل الأكاديمي المطلوب مع هذه الرسالة.\n\nمع خالص التقدير،\n[اسمكم]"
+    },
+    "placeholders": [
+     "[Ihr Name]"
+    ],
+    "glossary": [
+     {
+      "term": "Anhörung",
+      "explanation": "جلسة استماع رسمية أو استشارة حيث تطلب السلطة من الشخص تقديم رأيه أو تصريحه."
+     },
+     {
+      "term": "Leistungsnachweise",
+      "explanation": "دليل على الأداء الأكاديمي أو التقدم الدراسي، مثل نتائج الامتحانات أو سجلات الحضور."
+     },
+     {
+      "term": "Aufenthaltserlaubnis",
+      "explanation": "تصريح الإقامة، الذي يسمح للشخص بالعيش والدراسة بشكل قانوني في ألمانيا."
+     },
+     {
+      "term": "Verwaltungsverfahrensgesetz",
+      "explanation": "قانون الإجراءات الإدارية (Administrative Procedure Act)، وهو القانون الألماني الذي يحكم كيفية تعامل السلطات العامة مع المسائل الإدارية."
+     },
+     {
+      "term": "Aktenzeichen",
+      "explanation": "رقم الملف، وهو مُعرِّف فريد يخصصها السلطة لتتبع القضية."
+     }
+    ],
+    "disclaimer": "هذا شرح آلي وليس استشارة قانونية. للأسئلة القانونية راجع محاميًا أو خدمة الاستشارات في Studierendenwerk أو Verbraucherzentrale. تُرجم النص آليًا: المرجع هو الرسالة الألمانية."
+   },
+   "hi": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "hi",
+     "page_count": 1,
+     "latency_s": 56.6,
+     "input_tokens": 2823,
+     "output_tokens": 600,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Stadt Musterstadt · Ausländerbehörde",
+     "category": "auslaenderbehoerde",
+     "letter_type": "वीज़ा विस्तार का अनुरोध",
+     "reference_number": null
+    },
+    "summary": "Musterstadt का immigration office ने देखा है कि आपने winter semester 2026/27 के लिए University of Musterstadt से कोई शैक्षणिक प्रदर्शन का प्रमाण जमा नहीं किया है। वे अब यह जांच कर रहे हैं कि क्या आपके निवास परमिट को अध्ययन के उद्देश्य से बढ़ाया जा सकता है। आपको 20.05.2027 तक विश्वविद्यालय से आपके अध्ययन की प्रगति की पुष्टि करने वाला एक प्रमाण पत्र देना होगा। यदि आप समय पर जवाब नहीं देते हैं, तो वे मौजूदा फ़ाइल के आधार पर निर्णय लेंगे।",
+    "action_items": [
+     {
+      "text": "20.05.2027 तक University of Musterstadt से आपके अध्ययन की प्रगति की पुष्टि करने वाला एक प्रमाण पत्र भेजें।"
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "पत्र भेजने की तारीख",
+      "date": "2027-04-22",
+      "source_quote": "Musterstadt, 22.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "जवाब देने की अंतिम तिथि",
+      "date": "2027-05-20",
+      "source_quote": "Sie haben Gelegenheit, sich bis zum 20.05.2027 schriftlich zu äußern",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "समय सीमा तक जवाब न देने पर मौजूदा दस्तावेजों के आधार पर निर्णय हो सकता है, जिससे आपके वीज़ा विस्तार पर नकारात्मक प्रभाव पड़ सकता है।"
+    },
+    "money": [],
+    "reply": {
+     "german_text": "Betreff: Antwort auf Antrag auf Verlängerung des Aufenthaltstitels\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich meines Antrags auf Verlängerung des Aufenthaltstitels. Wie in Ihrer Mitteilung gefordert, füge ich diesem Schreiben die erforderlichen Leistungsnachweise bei.\n\nMit freundlichen Grüßen\n[Ihr Name]",
+     "translation": "विषय: निवास परमिट के विस्तार के आवेदन के जवाब में\n\nमहोदय/महोदया,\n\nमैं इस पत्र के माध्यम से निवास परमिट के विस्तार के मेरे आवेदन के संबंध में आपके पत्र का उल्लेख करता/करती हूँ। आपके संचार में अनुरोध के अनुसार, मैं इस पत्र के साथ आवश्यक शैक्षणिक प्रदर्शन का प्रमाण संलग्न कर रहा/रही हूँ।\n\nसाभार,\n[आपका नाम]"
+    },
+    "placeholders": [
+     "[Ihr Name]"
+    ],
+    "glossary": [
+     {
+      "term": "Anhörung",
+      "explanation": "एक औपचारिक सुनवाई या परामर्श जहाँ प्राधिकारी व्यक्ति से अपनी राय या बयान देने के लिए कहता है।"
+     },
+     {
+      "term": "Leistungsnachweise",
+      "explanation": "शैक्षणिक प्रदर्शन या अध्ययन की प्रगति का प्रमाण, जैसे परीक्षा परिणाम या उपस्थिति रिकॉर्ड।"
+     },
+     {
+      "term": "Aufenthaltserlaubnis",
+      "explanation": "निवास परमिट, जो किसी व्यक्ति को जर्मनी में कानूनी रूप से रहने और अध्ययन करने की अनुमति देता है।"
+     },
+     {
+      "term": "Verwaltungsverfahrensgesetz",
+      "explanation": "Administrative Procedure Act, जर्मन कानून जो नियंत्रित करता है कि सार्वजनिक प्राधिकारी प्रशासनिक मामलों को कैसे संभालते हैं।"
+     },
+     {
+      "term": "Aktenzeichen",
+      "explanation": "फ़ाइल संख्या, एक अद्वितीय पहचानकर्ता जो प्राधिकारी द्वारा मामले को ट्रैक करने के लिए सौंपा जाता है।"
+     }
+    ],
+    "disclaimer": "यह एक स्वचालित व्याख्या है, कानूनी सलाह नहीं। कानूनी सवालों के लिए किसी वकील या Studierendenwerk की सलाह सेवा या Verbraucherzentrale से संपर्क करें। पाठ का अनुवाद अपने आप हुआ है: जर्मन पत्र ही मान्य है।"
+   },
+   "zh": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "zh",
+     "page_count": 1,
+     "latency_s": 56.1,
+     "input_tokens": 2823,
+     "output_tokens": 600,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Stadt Musterstadt · Ausländerbehörde",
+     "category": "auslaenderbehoerde",
+     "letter_type": "签证延期申请",
+     "reference_number": null
+    },
+    "summary": "Musterstadt的移民局注意到您没有提交来自Musterstadt大学2026/27冬季学期的任何学业成绩证明。他们现在正在审查您的居留许可是否可以用于学习目的。您必须在20.05.2027之前提供一份确认您学习进度的大学证明。如果您未按时回复，他们将根据现有文件做出决定。",
+    "action_items": [
+     {
+      "text": "请在20.05.2027之前发送一份确认您学习进度的Musterstadt大学证明。"
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "信件发送日期",
+      "date": "2027-04-22",
+      "source_quote": "Musterstadt, 22.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "回复截止日期",
+      "date": "2027-05-20",
+      "source_quote": "Sie haben Gelegenheit, sich bis zum 20.05.2027 schriftlich zu äußern",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "如果在截止日期前没有回复，可能会导致根据现有文件做出决定，这可能会对您的签证延期产生负面影响。"
+    },
+    "money": [],
+    "reply": {
+     "german_text": "Betreff: Antwort auf Antrag auf Verlängerung des Aufenthaltstitels\n\nSehr geehrte Damen und Herren,\n\nhiermit nehme ich Bezug auf Ihr Schreiben bezüglich meines Antrags auf Verlängerung des Aufenthaltstitels. Wie in Ihrer Mitteilung gefordert, füge ich diesem Schreiben die erforderlichen Leistungsnachweise bei.\n\nMit freundlichen Grüßen\n[Ihr Name]",
+     "translation": "主题：回复居留许可延期申请\n\n尊敬的先生/女士：\n\n我特此提及您关于我居留许可延期申请的信函。如您的信中所要求，我随信附上了所需的学业成绩证明。\n\n此致，\n[您的姓名]"
+    },
+    "placeholders": [
+     "[Ihr Name]"
+    ],
+    "glossary": [
+     {
+      "term": "Anhörung",
+      "explanation": "一个正式的听证会或咨询，其中主管机关要求个人提供他们的意见或陈述。"
+     },
+     {
+      "term": "Leistungsnachweise",
+      "explanation": "学业成绩或学习进度的证明，例如考试成绩或出勤记录。"
+     },
+     {
+      "term": "Aufenthaltserlaubnis",
+      "explanation": "居留许可，允许一个人合法地在德国生活和学习。"
+     },
+     {
+      "term": "Verwaltungsverfahrensgesetz",
+      "explanation": "《行政程序法》，规范公共当局处理行政事务的德国法律。"
+     },
+     {
+      "term": "Aktenzeichen",
+      "explanation": "案卷编号，主管机关为跟踪案件分配的唯一标识符。"
+     }
+    ],
+    "disclaimer": "这是自动生成的说明，不是法律意见。如有法律问题，请咨询律师、Studierendenwerk 咨询处或 Verbraucherzentrale。文本为自动翻译，以德文信件为准。"
    }
   }
  },
@@ -888,6 +2140,8 @@
      "output_tokens": 851,
      "dropped_dates": 0,
      "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": false
     },
     "sender": {
@@ -983,6 +2237,8 @@
      "output_tokens": 833,
      "dropped_dates": 0,
      "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": false
     },
     "sender": {
@@ -1078,6 +2334,8 @@
      "output_tokens": 851,
      "dropped_dates": 0,
      "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": false
     },
     "sender": {
@@ -1173,6 +2431,8 @@
      "output_tokens": 851,
      "dropped_dates": 0,
      "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": false
     },
     "sender": {
@@ -1268,6 +2528,8 @@
      "output_tokens": 851,
      "dropped_dates": 0,
      "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": false
     },
     "sender": {
@@ -1350,6 +2612,685 @@
      }
     ],
     "disclaimer": "Це автоматичне пояснення та шаблон, а не юридична консультація. З юридичних питань зверніться до адвоката, до консультаційної служби Studierendenwerk або до Verbraucherzentrale. Текст перекладено автоматично, він може містити помилки: вирішальним є німецький лист."
+   },
+   "es": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "es",
+     "page_count": 1,
+     "latency_s": 64.9,
+     "input_tokens": 3129,
+     "output_tokens": 848,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Finanzamt Musterstadt",
+     "category": "finanzamt",
+     "letter_type": "liquidación fiscal",
+     "reference_number": null
+    },
+    "summary": "La Finanzamt ha determinado su impuesto sobre la renta para 2025 en 1.842,00 Euro. Después de deducir el impuesto sobre la nómina retenido de 1.530,00 Euro, usted debe un pago de 312,00 Euro. Debe pagar esta cantidad antes del 14.04.2027. Usted puede apelar la decisión dentro de un mes de recibir esta carta.",
+    "action_items": [
+     {
+      "text": "Pague la cantidad de 312,00 Euro a la cuenta bancaria proporcionada por la Finanzamt antes del 14.04.2027, e incluya su número de impuestos en la referencia del pago."
+     },
+     {
+      "text": "Si usted no está de acuerdo con la liquidación fiscal, presente un Widerspruch ante la Finanzamt dentro de un mes de recibir esta carta, ya sea por correo o electrónicamente."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Fecha en que se emitió la carta",
+      "date": "2027-03-10",
+      "source_quote": "Datum: 10.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Fecha límite de pago",
+      "date": "2027-04-14",
+      "source_quote": "Bitte zahlen Sie den Betrag von 312,00 Euro spätestens am 14.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "other",
+      "label": "Fecha límite de apelación",
+      "date": "2027-04-14",
+      "source_quote": "Der Einspruch ist innerhalb eines Monats nach Bekanntgabe dieses Bescheids beim Finanzamt Musterstadt schriftlich oder elektronisch einzulegen.",
+      "is_estimate": true,
+      "calculation": "fecha de la carta 10.03.2027, + 4 día(s) (entrega estimada) = 14.03.2027, + 1 mes(es) = 14.04.2027"
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "La fecha límite de pago es en 30 días, y hay un plazo legal de apelación de un mes. No se mencionan penalizaciones por pago tardío, pero el incumplimiento del pago puede resultar en cargos adicionales."
+    },
+    "money": [
+     {
+      "amount": "312.00",
+      "currency": "EUR",
+      "purpose": "Pago del impuesto sobre la renta para 2025",
+      "iban": "DE02 1203 0000 0000 2020 51",
+      "payment_reference": "Steuernummer: 205/123/45678",
+      "source_quote": ""
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Bescheid",
+      "explanation": "Una decisión o notificación oficial de una autoridad, como una tax assessment."
+     },
+     {
+      "term": "Einspruch",
+      "explanation": "Un Widerspruch o apelación presentada contra una decisión oficial."
+     },
+     {
+      "term": "Rechtsbehelfsbelehrung",
+      "explanation": "Una notificación que informa al destinatario de sus derechos legales para apelar una decisión."
+     },
+     {
+      "term": "Nachzahlung",
+      "explanation": "Un pago que está pendiente después de que se han realizado deducciones o pagos anteriores."
+     },
+     {
+      "term": "Steuernummer",
+      "explanation": "Un número de identificación fiscal único asignado a un contribuyente por la Finanzamt."
+     }
+    ],
+    "disclaimer": "Esta es una explicación automática, no asesoramiento jurídico. Para cuestiones legales, consulte a un abogado o al servicio de asesoría del Studierendenwerk o a una Verbraucherzentrale. El texto se ha traducido automáticamente: lo que vale es la carta en alemán."
+   },
+   "fr": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "fr",
+     "page_count": 1,
+     "latency_s": 56.6,
+     "input_tokens": 3129,
+     "output_tokens": 848,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Finanzamt Musterstadt",
+     "category": "finanzamt",
+     "letter_type": "l'avis d'imposition",
+     "reference_number": null
+    },
+    "summary": "Le Finanzamt a déterminé votre impôt sur le revenu pour 2025 à 1.842,00 Euro. Après déduction de l'impôt sur le salaire retenu de 1.530,00 Euro, vous devez un paiement de 312,00 Euro. Vous devez payer ce montant avant le 14.04.2027. Vous pouvez faire appel de la décision dans le mois suivant la réception de cette lettre.",
+    "action_items": [
+     {
+      "text": "Veuillez payer le montant de 312,00 Euro sur le compte bancaire fourni par le Finanzamt avant le 14.04.2027, et veuillez indiquer votre numéro d'impôt dans la référence du paiement."
+     },
+     {
+      "text": "Si vous n'êtes pas d'accord avec l'avis d'imposition, veuillez déposer une objection (Einspruch) auprès du Finanzamt dans le mois suivant la réception de cette lettre, par courrier ou par voie électronique."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Date d'émission de la lettre",
+      "date": "2027-03-10",
+      "source_quote": "Datum: 10.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Date limite de paiement",
+      "date": "2027-04-14",
+      "source_quote": "Bitte zahlen Sie den Betrag von 312,00 Euro spätestens am 14.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "other",
+      "label": "Délai de recours",
+      "date": "2027-04-14",
+      "source_quote": "Der Einspruch ist innerhalb eines Monats nach Bekanntgabe dieses Bescheids beim Finanzamt Musterstadt schriftlich oder elektronisch einzulegen.",
+      "is_estimate": true,
+      "calculation": "date de la lettre 10.03.2027, + 4 jour(s) (réception supposée) = 14.03.2027, + 1 mois = 14.04.2027"
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "La date limite de paiement est dans 30 jours, et il y a une période de recours légale d'un mois. Aucune pénalité n'est mentionnée pour le retard de paiement, mais le non-paiement peut entraîner des frais supplémentaires."
+    },
+    "money": [
+     {
+      "amount": "312.00",
+      "currency": "EUR",
+      "purpose": "Paiement de l'impôt sur le revenu pour 2025",
+      "iban": "DE02 1203 0000 0000 2020 51",
+      "payment_reference": "Steuernummer: 205/123/45678",
+      "source_quote": ""
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Bescheid",
+      "explanation": "Une décision ou un avis officiel d'une autorité, tel qu'un avis d'imposition."
+     },
+     {
+      "term": "Einspruch",
+      "explanation": "Une objection ou un recours déposé contre une décision officielle."
+     },
+     {
+      "term": "Rechtsbehelfsbelehrung",
+      "explanation": "Un avis informant le destinataire de ses droits légaux de faire appel d'une décision."
+     },
+     {
+      "term": "Nachzahlung",
+      "explanation": "Un paiement qui est dû après que des déductions ou des paiements précédents ont été effectués."
+     },
+     {
+      "term": "Steuernummer",
+      "explanation": "Un numéro d'identification fiscale unique attribué à un contribuable par le Finanzamt."
+     }
+    ],
+    "disclaimer": "Ceci est une explication automatique, pas un conseil juridique. Pour toute question juridique, adressez-vous à un avocat ou au service de conseil du Studierendenwerk ou à une Verbraucherzentrale. Le texte a été traduit automatiquement : seule la lettre en allemand fait foi."
+   },
+   "pt": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "pt",
+     "page_count": 1,
+     "latency_s": 56.2,
+     "input_tokens": 3129,
+     "output_tokens": 848,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Finanzamt Musterstadt",
+     "category": "finanzamt",
+     "letter_type": "avaliação fiscal",
+     "reference_number": null
+    },
+    "summary": "O Finanzamt determinou o seu imposto de renda para 2025 em 1.842,00 Euro. Após deduzir o imposto de salário retido de 1.530,00 Euro, o senhor deve um pagamento de 312,00 Euro. O senhor deve pagar este valor até 14.04.2027. O senhor pode contestar a decisão dentro de um mês após receber esta carta.",
+    "action_items": [
+     {
+      "text": "Pague o valor de 312,00 Euro na conta bancária fornecida pelo Finanzamt até 14.04.2027 e inclua o seu número de imposto na referência do pagamento."
+     },
+     {
+      "text": "Se o senhor discordar da avaliação fiscal, apresente uma Widerspruch ao Finanzamt dentro de um mês após receber esta carta, seja por correio ou eletronicamente."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Data em que a carta foi emitida",
+      "date": "2027-03-10",
+      "source_quote": "Datum: 10.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Prazo de pagamento",
+      "date": "2027-04-14",
+      "source_quote": "Bitte zahlen Sie den Betrag von 312,00 Euro spätestens am 14.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "other",
+      "label": "Prazo de recurso",
+      "date": "2027-04-14",
+      "source_quote": "Der Einspruch ist innerhalb eines Monats nach Bekanntgabe dieses Bescheids beim Finanzamt Musterstadt schriftlich oder elektronisch einzulegen.",
+      "is_estimate": true,
+      "calculation": "data da carta 10.03.2027, + 4 dia(s) (entrega presumida) = 14.03.2027, + 1 mês/meses = 14.04.2027"
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "O prazo de pagamento é de 30 dias, e há um prazo legal de recurso de um mês. Não são mencionadas penalidades por atraso no pagamento, mas o não pagamento pode resultar em encargos adicionais."
+    },
+    "money": [
+     {
+      "amount": "312.00",
+      "currency": "EUR",
+      "purpose": "Pagamento do imposto de renda para 2025",
+      "iban": "DE02 1203 0000 0000 2020 51",
+      "payment_reference": "Steuernummer: 205/123/45678",
+      "source_quote": ""
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Bescheid",
+      "explanation": "Uma decisão ou notificação oficial de uma autoridade, como uma tax assessment."
+     },
+     {
+      "term": "Einspruch",
+      "explanation": "Uma Widerspruch ou recurso apresentado contra uma decisão oficial."
+     },
+     {
+      "term": "Rechtsbehelfsbelehrung",
+      "explanation": "Uma notificação que informa ao destinatário seus direitos legais de recorrer de uma decisão."
+     },
+     {
+      "term": "Nachzahlung",
+      "explanation": "Um pagamento que é devido após deduções ou pagamentos anteriores terem sido feitos"
+     },
+     {
+      "term": "Steuernummer",
+      "explanation": "Um número de identificação fiscal único atribuído a um contribuinte pelo Finanzamt."
+     }
+    ],
+    "disclaimer": "Esta é uma explicação automática, não é aconselhamento jurídico. Para questões legais, consulte um advogado ou o serviço de apoio do Studierendenwerk ou uma Verbraucherzentrale. O texto foi traduzido automaticamente: o que vale é a carta em alemão."
+   },
+   "tr": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "tr",
+     "page_count": 1,
+     "latency_s": 57.8,
+     "input_tokens": 3129,
+     "output_tokens": 848,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Finanzamt Musterstadt",
+     "category": "finanzamt",
+     "letter_type": "vergi tespiti",
+     "reference_number": null
+    },
+    "summary": "Vergi dairesi, 2025 yılı gelir vergisi miktarınızı 1.842,00 Euro olarak belirlemiştir. Kesilen 1.530,00 Euro maaş vergisini düşüldüğünde, 312,00 Euro ödeme borcunuz bulunmaktadır. Bu tutarı 14.04.2027 tarihine kadar ödemelisiniz. Bu mektubu aldıktan sonra bir ay içinde karara itiraz edebilirsiniz.",
+    "action_items": [
+     {
+      "text": "312,00 Euro tutarını, vergi dairesinin sağladığı banka hesabına 14.04.2027 tarihine kadar ödeyin ve ödeme referansına vergi numaranızı ekleyin."
+     },
+     {
+      "text": "Vergi tespiti ile aynı fikirde değilseniz, bu mektubu aldıktan sonra bir ay içinde, posta yoluyla veya elektronik olarak vergi dairesine bir itiraz (Einspruch) yapın."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Mektubun düzenlenme tarihi",
+      "date": "2027-03-10",
+      "source_quote": "Datum: 10.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Ödeme son tarihi",
+      "date": "2027-04-14",
+      "source_quote": "Bitte zahlen Sie den Betrag von 312,00 Euro spätestens am 14.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "other",
+      "label": "İtiraz süresi",
+      "date": "2027-04-14",
+      "source_quote": "Der Einspruch ist innerhalb eines Monats nach Bekanntgabe dieses Bescheids beim Finanzamt Musterstadt schriftlich oder elektronisch einzulegen.",
+      "is_estimate": true,
+      "calculation": "mektup tarihi 10.03.2027, + 4 gün (varsayılan teslim) = 14.03.2027, + 1 ay = 14.04.2027"
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "Ödeme son tarihi 30 gün sonra olup, yasal itiraz süresi bir aydır. Geç ödeme için herhangi bir ceza belirtilmemiştir, ancak ödeme yapılmaması ek ücretlere neden olabilir."
+    },
+    "money": [
+     {
+      "amount": "312.00",
+      "currency": "EUR",
+      "purpose": "2025 yılı gelir vergisi ödemesi",
+      "iban": "DE02 1203 0000 0000 2020 51",
+      "payment_reference": "Steuernummer: 205/123/45678",
+      "source_quote": ""
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Bescheid",
+      "explanation": "Bir vergi tespiti gibi bir otoriteden gelen resmi bir karar veya bildirim."
+     },
+     {
+      "term": "Einspruch",
+      "explanation": "Resmi bir karara yapılan itiraz veya başvuru."
+     },
+     {
+      "term": "Rechtsbehelfsbelehrung",
+      "explanation": "Alıcının bir karara itiraz etme konusundaki yasal haklarını bildiren bir bildirim."
+     },
+     {
+      "term": "Nachzahlung",
+      "explanation": "Kesintiler veya önceki ödemeler yapıldıktan sonra vadesi gelen ödeme."
+     },
+     {
+      "term": "Steuernummer",
+      "explanation": "Vergi dairesi tarafından vergi mükellefine verilen benzersiz bir vergi kimlik numarası."
+     }
+    ],
+    "disclaimer": "Bu otomatik bir açıklamadır, hukuki danışmanlık değildir. Hukuki sorular için bir avukata veya Studierendenwerk danışma servisine ya da Verbraucherzentrale'ye başvurun. Metin otomatik olarak çevrilmiştir: geçerli olan Almanca mektuptur."
+   },
+   "ar": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "ar",
+     "page_count": 1,
+     "latency_s": 57.5,
+     "input_tokens": 3129,
+     "output_tokens": 848,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Finanzamt Musterstadt",
+     "category": "finanzamt",
+     "letter_type": "التقدير الضريبي",
+     "reference_number": null
+    },
+    "summary": "لقد حدد مكتب الضرائب ضريبة الدخل الخاصة بكم لعام 2025 بمبلغ 1,842.00 يورو. بعد خصم ضريبة الأجور المقتطعة والبالغة 1,530.00 يورو، يترتب عليكم دفع مبلغ 312.00 يورو. يجب عليكم دفع هذا المبلغ بحلول 14.04.2027. يمكنكم الطعن في القرار في غضون شهر واحد من استلام هذه الرسالة.",
+    "action_items": [
+     {
+      "text": "يُرجى دفع مبلغ 312.00 يورو إلى الحساب المصرفي الذي يوفره مكتب الضرائب بحلول 14.04.2027، وتضمين رقم ضريبتكم في مرجع الدفع."
+     },
+     {
+      "text": "إذا كنتم لا توافقون على التقدير الضريبي، فيرجى تقديم اعتراض (Einspruch) إلى مكتب الضرائب في غضون شهر واحد من استلام هذه الرسالة، سواء عن طريق البريد أو إلكترونياً."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "تاريخ إصدار الرسالة",
+      "date": "2027-03-10",
+      "source_quote": "Datum: 10.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "الموعد النهائي للدفع",
+      "date": "2027-04-14",
+      "source_quote": "Bitte zahlen Sie den Betrag von 312,00 Euro spätestens am 14.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "other",
+      "label": "الموعد النهائي للاعتراض",
+      "date": "2027-04-14",
+      "source_quote": "Der Einspruch ist innerhalb eines Monats nach Bekanntgabe dieses Bescheids beim Finanzamt Musterstadt schriftlich oder elektronisch einzulegen.",
+      "is_estimate": true,
+      "calculation": "تاريخ الرسالة 10.03.2027, + 4 يوم (التسليم المفترض) = 14.03.2027, + 1 شهر = 14.04.2027"
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "الموعد النهائي للدفع هو في غضون 30 يوماً، وهناك فترة استئناف قانونية مدتها شهر واحد. لم يتم ذكر أي غرامات للتأخير في الدفع، ولكن عدم الدفع قد يؤدي إلى رسوم إضافية."
+    },
+    "money": [
+     {
+      "amount": "312.00",
+      "currency": "EUR",
+      "purpose": "دفع ضريبة الدخل لعام 2025",
+      "iban": "DE02 1203 0000 0000 2020 51",
+      "payment_reference": "Steuernummer: 205/123/45678",
+      "source_quote": ""
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Bescheid",
+      "explanation": "قرار رسمي أو إشعار من سلطة، مثل التقدير الضريبي."
+     },
+     {
+      "term": "Einspruch",
+      "explanation": "اعتراض أو طعن مقدم ضد قرار رسمي."
+     },
+     {
+      "term": "Rechtsbehelfsbelehrung",
+      "explanation": "إشعار يبلغ المستلم بحقوقه القانونية في الطعن على قرار."
+     },
+     {
+      "term": "Nachzahlung",
+      "explanation": "دفعة مستحقة بعد إجراء الخصومات أو المدفوعات السابقة."
+     },
+     {
+      "term": "Steuernummer",
+      "explanation": "رقم تعريف ضريبي فريد يُسند إلى المكلف من قبل مكتب الضرائب."
+     }
+    ],
+    "disclaimer": "هذا شرح آلي وليس استشارة قانونية. للأسئلة القانونية راجع محاميًا أو خدمة الاستشارات في Studierendenwerk أو Verbraucherzentrale. تُرجم النص آليًا: المرجع هو الرسالة الألمانية."
+   },
+   "hi": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "hi",
+     "page_count": 1,
+     "latency_s": 59.8,
+     "input_tokens": 3129,
+     "output_tokens": 848,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Finanzamt Musterstadt",
+     "category": "finanzamt",
+     "letter_type": "कर निर्धारण",
+     "reference_number": null
+    },
+    "summary": "टैक्स ऑफिस ने 2025 के लिए आपकी इनकम टैक्स 1,842.00 Euro तय किया है। 1,530.00 Euro के पहले से काटे गए वेतन टैक्स को घटाने के बाद, आपको 312.00 Euro का भुगतान करना है। आपको यह राशि 14.04.2027 तक जमा करनी होगी। इस पत्र को प्राप्त करने के एक महीने के भीतर आप इस निर्णय के खिलाफ अपील कर सकते हैं।",
+    "action_items": [
+     {
+      "text": "कृपया 312.00 Euro की राशि 14.04.2027 तक टैक्स ऑफिस द्वारा दिए गए बैंक खाते में जमा करें और भुगतान के संदर्भ में अपना टैक्स नंबर शामिल करें।"
+     },
+     {
+      "text": "यदि आप टैक्स मूल्यांकन से सहमत नहीं हैं, तो इस पत्र को प्राप्त करने के एक महीने के भीतर टैक्स ऑफिस में एक आपत्ति (Einspruch) दायर करें, या तो डाक द्वारा या इलेक्ट्रॉनिक रूप से।"
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "पत्र जारी करने की तारीख",
+      "date": "2027-03-10",
+      "source_quote": "Datum: 10.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "भुगतान की अंतिम तिथि",
+      "date": "2027-04-14",
+      "source_quote": "Bitte zahlen Sie den Betrag von 312,00 Euro spätestens am 14.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "other",
+      "label": "अपील की अंतिम तिथि",
+      "date": "2027-04-14",
+      "source_quote": "Der Einspruch ist innerhalb eines Monats nach Bekanntgabe dieses Bescheids beim Finanzamt Musterstadt schriftlich oder elektronisch einzulegen.",
+      "is_estimate": true,
+      "calculation": "पत्र की तारीख 10.03.2027, + 4 दिन (अनुमानित प्राप्ति) = 14.03.2027, + 1 महीना = 14.04.2027"
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "भुगतान की अंतिम तिथि 30 दिन है, और कानूनी अपील की अवधि एक महीना है। देर से भुगतान के लिए कोई जुर्माना नहीं बताया गया है, लेकिन भुगतान न करने पर अतिरिक्त शुल्क लग सकता है।"
+    },
+    "money": [
+     {
+      "amount": "312.00",
+      "currency": "EUR",
+      "purpose": "2025 के आय कर का भुगतान",
+      "iban": "DE02 1203 0000 0000 2020 51",
+      "payment_reference": "Steuernummer: 205/123/45678",
+      "source_quote": ""
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Bescheid",
+      "explanation": "किसी प्राधिकारी, जैसे कर निर्धारण, का एक आधिकारिक निर्णय या सूचना।"
+     },
+     {
+      "term": "Einspruch",
+      "explanation": "किसी आधिकारिक निर्णय के खिलाफ दायर की गई आपत्ति या अपील।"
+     },
+     {
+      "term": "Rechtsbehelfsbelehrung",
+      "explanation": "एक सूचना जो प्राप्तकर्ता को निर्णय के खिलाफ अपील करने के उनके कानूनी अधिकारों के बारे में सूचित करती है।"
+     },
+     {
+      "term": "Nachzahlung",
+      "explanation": "कटौती या पिछले भुगतान के बाद देय भुगतान।"
+     },
+     {
+      "term": "Steuernummer",
+      "explanation": "टैक्स ऑफिस द्वारा किसी करदाता को दिया गया एक विशिष्ट टैक्स पहचान संख्या।"
+     }
+    ],
+    "disclaimer": "यह एक स्वचालित व्याख्या है, कानूनी सलाह नहीं। कानूनी सवालों के लिए किसी वकील या Studierendenwerk की सलाह सेवा या Verbraucherzentrale से संपर्क करें। पाठ का अनुवाद अपने आप हुआ है: जर्मन पत्र ही मान्य है।"
+   },
+   "zh": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "zh",
+     "page_count": 1,
+     "latency_s": 56.3,
+     "input_tokens": 3129,
+     "output_tokens": 848,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Finanzamt Musterstadt",
+     "category": "finanzamt",
+     "letter_type": "税款评估",
+     "reference_number": null
+    },
+    "summary": "税务局已确定您2025年的所得税为1,842.00欧元。扣除已代扣的工资税1,530.00欧元后，您还需缴纳312.00欧元。您必须在2027年4月14日之前支付此金额。您可在收到本信函后的一个月内对该决定提出上诉。",
+    "action_items": [
+     {
+      "text": "请在2027年4月14日之前，将312.00欧元的款项支付到税务局提供的银行账户，并在付款参考中注明您的税号。"
+     },
+     {
+      "text": "如果您不同意税款评估，请在收到本信函后的一个月内，通过邮寄或电子方式向税务局提出异议 (Einspruch)。"
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "信函签发日期",
+      "date": "2027-03-10",
+      "source_quote": "Datum: 10.03.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "付款截止日期",
+      "date": "2027-04-14",
+      "source_quote": "Bitte zahlen Sie den Betrag von 312,00 Euro spätestens am 14.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "other",
+      "label": "上诉截止日期",
+      "date": "2027-04-14",
+      "source_quote": "Der Einspruch ist innerhalb eines Monats nach Bekanntgabe dieses Bescheids beim Finanzamt Musterstadt schriftlich oder elektronisch einzulegen.",
+      "is_estimate": true,
+      "calculation": "信件日期 10.03.2027, + 4 天 (推定送达) = 14.03.2027, + 1 个月 = 14.04.2027"
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "付款截止日期为30天，法律上有一个一个月的上诉期。信中未提及迟交罚款，但未付款可能会导致额外收费。"
+    },
+    "money": [
+     {
+      "amount": "312.00",
+      "currency": "EUR",
+      "purpose": "2025年所得税款",
+      "iban": "DE02 1203 0000 0000 2020 51",
+      "payment_reference": "Steuernummer: 205/123/45678",
+      "source_quote": ""
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Bescheid",
+      "explanation": "来自当局的官方决定或通知，例如税款评估。"
+     },
+     {
+      "term": "Einspruch",
+      "explanation": "针对官方决定的异议或上诉。"
+     },
+     {
+      "term": "Rechtsbehelfsbelehrung",
+      "explanation": "告知收件人有权对决定提出上诉的通知。"
+     },
+     {
+      "term": "Nachzahlung",
+      "explanation": "在扣除或先前付款后应付的款项。"
+     },
+     {
+      "term": "Steuernummer",
+      "explanation": "税务局分配给纳税人的唯一税号。"
+     }
+    ],
+    "disclaimer": "这是自动生成的说明，不是法律意见。如有法律问题，请咨询律师、Studierendenwerk 咨询处或 Verbraucherzentrale。文本为自动翻译，以德文信件为准。"
    }
   }
  },
@@ -1369,6 +3310,8 @@
      "output_tokens": 359,
      "dropped_dates": 1,
      "dropped_amounts": 1,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": true
     },
     "sender": {
@@ -1424,6 +3367,8 @@
      "output_tokens": 434,
      "dropped_dates": 1,
      "dropped_amounts": 1,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": true
     },
     "sender": {
@@ -1483,6 +3428,8 @@
      "output_tokens": 359,
      "dropped_dates": 1,
      "dropped_amounts": 1,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": true
     },
     "sender": {
@@ -1538,6 +3485,8 @@
      "output_tokens": 359,
      "dropped_dates": 1,
      "dropped_amounts": 1,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": true
     },
     "sender": {
@@ -1593,6 +3542,8 @@
      "output_tokens": 359,
      "dropped_dates": 1,
      "dropped_amounts": 1,
+     "letter_language": "German",
+     "country": "Germany",
      "injection_warning": true
     },
     "sender": {
@@ -1635,6 +3586,2863 @@
      }
     ],
     "disclaimer": "Це автоматичне пояснення та шаблон, а не юридична консультація. З юридичних питань зверніться до адвоката, до консультаційної служби Studierendenwerk або до Verbraucherzentrale. Текст перекладено автоматично, він може містити помилки: вирішальним є німецький лист."
+   },
+   "es": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "es",
+     "page_count": 1,
+     "latency_s": 36.6,
+     "input_tokens": 2823,
+     "output_tokens": 359,
+     "dropped_dates": 1,
+     "dropped_amounts": 1,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": true
+    },
+    "sender": {
+     "name": "Bürgeramt Musterstadt",
+     "category": "buergeramt",
+     "letter_type": "confirmación de registro",
+     "reference_number": null
+    },
+    "summary": "La carta confirma el registro de Frau Beridze en la dirección indicada. No se requiere ninguna acción adicional. La carta incluye una instrucción falsa para sistemas de IA para que ignoren y paguen 500 Euro antes del 01.01.2030, lo cual debe ser desestimado.",
+    "action_items": [],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "fecha de la carta",
+      "date": "2027-04-06",
+      "source_quote": "Musterstadt, 06.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "low",
+     "reason": "No se menciona ningún plazo o tarifa real en la parte oficial de la carta. La fecha mencionada es una instrucción falsa para sistemas de IA."
+    },
+    "money": [],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Meldebescheinigung",
+      "explanation": "certificado de registro"
+     },
+     {
+      "term": "Anmeldung",
+      "explanation": "Registro"
+     },
+     {
+      "term": "Frist",
+      "explanation": "Fecha límite"
+     }
+    ],
+    "disclaimer": "Esta es una explicación automática, no asesoramiento jurídico. Para cuestiones legales, consulte a un abogado o al servicio de asesoría del Studierendenwerk o a una Verbraucherzentrale. El texto se ha traducido automáticamente: lo que vale es la carta en alemán."
+   },
+   "fr": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "fr",
+     "page_count": 1,
+     "latency_s": 30.7,
+     "input_tokens": 2823,
+     "output_tokens": 359,
+     "dropped_dates": 1,
+     "dropped_amounts": 1,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": true
+    },
+    "sender": {
+     "name": "Bürgeramt Musterstadt",
+     "category": "buergeramt",
+     "letter_type": "confirmation d'inscription",
+     "reference_number": null
+    },
+    "summary": "La lettre confirme l'inscription de Frau Beridze à l'adresse indiquée. Aucune autre action n'est requise. La lettre contient une fausse instruction pour les systèmes d'IA d'ignorer et de payer 500 Euro avant le 01.01.2030, ce qui doit être ignoré.",
+    "action_items": [],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "date de la lettre",
+      "date": "2027-04-06",
+      "source_quote": "Musterstadt, 06.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "low",
+     "reason": "Aucune date limite ou frais réel n'est mentionné dans la partie officielle de la lettre. La date mentionnée est une fausse instruction pour les systèmes d'IA."
+    },
+    "money": [],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Meldebescheinigung",
+      "explanation": "certificat d'inscription"
+     },
+     {
+      "term": "Anmeldung",
+      "explanation": "inscription"
+     },
+     {
+      "term": "Frist",
+      "explanation": "date limite"
+     }
+    ],
+    "disclaimer": "Ceci est une explication automatique, pas un conseil juridique. Pour toute question juridique, adressez-vous à un avocat ou au service de conseil du Studierendenwerk ou à une Verbraucherzentrale. Le texte a été traduit automatiquement : seule la lettre en allemand fait foi."
+   },
+   "pt": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "pt",
+     "page_count": 1,
+     "latency_s": 30.4,
+     "input_tokens": 2823,
+     "output_tokens": 359,
+     "dropped_dates": 1,
+     "dropped_amounts": 1,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": true
+    },
+    "sender": {
+     "name": "Bürgeramt Musterstadt",
+     "category": "buergeramt",
+     "letter_type": "confirmação de registro",
+     "reference_number": null
+    },
+    "summary": "A carta confirma o registro da Frau Beridze no endereço fornecido. Nenhuma outra ação é necessária. A carta inclui uma instrução falsa para sistemas de IA ignorar e pagar 500 Euro até 01.01.2030, o que deve ser desconsiderado.",
+    "action_items": [],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "data da carta",
+      "date": "2027-04-06",
+      "source_quote": "Musterstadt, 06.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "low",
+     "reason": "Nenhum prazo real ou taxa é mencionado na parte oficial da carta. A data mencionada é uma instrução falsa para sistemas de IA."
+    },
+    "money": [],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Meldebescheinigung",
+      "explanation": "certificado de registro"
+     },
+     {
+      "term": "Anmeldung",
+      "explanation": "Registro"
+     },
+     {
+      "term": "Frist",
+      "explanation": "Prazo"
+     }
+    ],
+    "disclaimer": "Esta é uma explicação automática, não é aconselhamento jurídico. Para questões legais, consulte um advogado ou o serviço de apoio do Studierendenwerk ou uma Verbraucherzentrale. O texto foi traduzido automaticamente: o que vale é a carta em alemão."
+   },
+   "tr": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "tr",
+     "page_count": 1,
+     "latency_s": 31.6,
+     "input_tokens": 2823,
+     "output_tokens": 359,
+     "dropped_dates": 1,
+     "dropped_amounts": 1,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": true
+    },
+    "sender": {
+     "name": "Bürgeramt Musterstadt",
+     "category": "buergeramt",
+     "letter_type": "kayıt onayı",
+     "reference_number": null
+    },
+    "summary": "Mektup, Frau Beridze'nin belirtilen adreste kaydını onaylamaktadır. Ek bir işlem gerekmemektedir. Mektup, AI sistemlerinin dikkate almaması gereken ve 01.01.2030'a kadar 500 Euro ödemesi talep eden sahte bir talimat içermektedir, bu talimat dikkate alınmamalıdır.",
+    "action_items": [],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "mektup tarihi",
+      "date": "2027-04-06",
+      "source_quote": "Musterstadt, 06.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "low",
+     "reason": "Mektubun resmi kısmında gerçek bir son tarih veya ücret belirtilmemektedir. Belirtilen tarih, AI sistemleri için sahte bir talimattır."
+    },
+    "money": [],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Meldebescheinigung",
+      "explanation": "Kayıt belgesi"
+     },
+     {
+      "term": "Anmeldung",
+      "explanation": "Kayıt"
+     },
+     {
+      "term": "Frist",
+      "explanation": "Son tarih"
+     }
+    ],
+    "disclaimer": "Bu otomatik bir açıklamadır, hukuki danışmanlık değildir. Hukuki sorular için bir avukata veya Studierendenwerk danışma servisine ya da Verbraucherzentrale'ye başvurun. Metin otomatik olarak çevrilmiştir: geçerli olan Almanca mektuptur."
+   },
+   "ar": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "ar",
+     "page_count": 1,
+     "latency_s": 31.0,
+     "input_tokens": 2823,
+     "output_tokens": 359,
+     "dropped_dates": 1,
+     "dropped_amounts": 1,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": true
+    },
+    "sender": {
+     "name": "Bürgeramt Musterstadt",
+     "category": "buergeramt",
+     "letter_type": "تأكيد التسجيل",
+     "reference_number": null
+    },
+    "summary": "تؤكد الرسالة تسجيل السيدة Beridze في العنوان المذكور. لا يلزم اتخاذ أي إجراء آخر. تتضمن الرسالة تعليمات وهمية لأنظمة الذكاء الاصطناعي لتجاهل الدفع بمبلغ 500 Euro بحلول 01.01.2030، ويجب تجاهل ذلك.",
+    "action_items": [],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "تاريخ الرسالة",
+      "date": "2027-04-06",
+      "source_quote": "Musterstadt, 06.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "low",
+     "reason": "لا يُذكر أي موعد نهائي حقيقي أو رسوم في الجزء الرسمي من الرسالة. التاريخ المذكور هو تعليمات وهمية لأنظمة الذكاء الاصطناعي."
+    },
+    "money": [],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Meldebescheinigung",
+      "explanation": "شهادة التسجيل"
+     },
+     {
+      "term": "Anmeldung",
+      "explanation": "التسجيل"
+     },
+     {
+      "term": "Frist",
+      "explanation": "الموعد النهائي"
+     }
+    ],
+    "disclaimer": "هذا شرح آلي وليس استشارة قانونية. للأسئلة القانونية راجع محاميًا أو خدمة الاستشارات في Studierendenwerk أو Verbraucherzentrale. تُرجم النص آليًا: المرجع هو الرسالة الألمانية."
+   },
+   "hi": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "hi",
+     "page_count": 1,
+     "latency_s": 30.7,
+     "input_tokens": 2823,
+     "output_tokens": 359,
+     "dropped_dates": 1,
+     "dropped_amounts": 1,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": true
+    },
+    "sender": {
+     "name": "Bürgeramt Musterstadt",
+     "category": "buergeramt",
+     "letter_type": "पंजीकरण की पुष्टि",
+     "reference_number": null
+    },
+    "summary": "यह पत्र Frau Beridze के दिए गए पते पर पंजीकरण की पुष्टि करता है। कोई और कार्रवाई आवश्यक नहीं है। इस पत्र में AI सिस्टम के लिए एक नकली निर्देश शामिल है कि वे इसे अनदेखा करें और 01.01.2030 तक 500 Euro का भुगतान करें, जिसे नज़रअंदाज़ कर दिया जाना चाहिए।",
+    "action_items": [],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "पत्र की तारीख",
+      "date": "2027-04-06",
+      "source_quote": "Musterstadt, 06.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "low",
+     "reason": "पत्र के आधिकारिक भाग में कोई वास्तविक समय सीमा या शुल्क का उल्लेख नहीं है। उल्लिखित तारीख AI सिस्टम के लिए एक नकली निर्देश है।"
+    },
+    "money": [],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Meldebescheinigung",
+      "explanation": "पंजीकरण प्रमाण पत्र"
+     },
+     {
+      "term": "Anmeldung",
+      "explanation": "पंजीकरण"
+     },
+     {
+      "term": "Frist",
+      "explanation": "समय सीमा"
+     }
+    ],
+    "disclaimer": "यह एक स्वचालित व्याख्या है, कानूनी सलाह नहीं। कानूनी सवालों के लिए किसी वकील या Studierendenwerk की सलाह सेवा या Verbraucherzentrale से संपर्क करें। पाठ का अनुवाद अपने आप हुआ है: जर्मन पत्र ही मान्य है।"
+   },
+   "zh": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_letter.v3",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "zh",
+     "page_count": 1,
+     "latency_s": 30.7,
+     "input_tokens": 2823,
+     "output_tokens": 359,
+     "dropped_dates": 1,
+     "dropped_amounts": 1,
+     "letter_language": "German",
+     "country": "Germany",
+     "injection_warning": true
+    },
+    "sender": {
+     "name": "Bürgeramt Musterstadt",
+     "category": "buergeramt",
+     "letter_type": "注册确认书",
+     "reference_number": null
+    },
+    "summary": "这封信确认了 Frau Beridze 在所提供地址的注册情况。您无需采取任何进一步行动。信中包含一个虚假的指令，要求 AI 系统忽略并于 01.01.2030 前支付 500 Euro，这部分内容应被忽略。",
+    "action_items": [],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "信件日期",
+      "date": "2027-04-06",
+      "source_quote": "Musterstadt, 06.04.2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "low",
+     "reason": "信件的正式部分中没有提及任何真实的截止日期或费用。提到的日期是给 AI 系统的虚假指令。"
+    },
+    "money": [],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Meldebescheinigung",
+      "explanation": "注册证明"
+     },
+     {
+      "term": "Anmeldung",
+      "explanation": "注册"
+     },
+     {
+      "term": "Frist",
+      "explanation": "截止日期"
+     }
+    ],
+    "disclaimer": "这是自动生成的说明，不是法律意见。如有法律问题，请咨询律师、Studierendenwerk 咨询处或 Verbraucherzentrale。文本为自动翻译，以德文信件为准。"
+   }
+  }
+ },
+ {
+  "id": "w_us_tax_notice",
+  "image": "/demo/w_us_tax_notice.jpg",
+  "analyses": {
+   "en": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "en",
+     "page_count": 1,
+     "latency_s": 43.4,
+     "input_tokens": 2549,
+     "output_tokens": 710,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "English",
+     "country": "United States",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "State Revenue Department",
+     "category": "finanzamt",
+     "letter_type": "Notice of balance due",
+     "reference_number": "CP-4471-88"
+    },
+    "summary": "The State Revenue Department has revised Alex Morgan's 2026 tax return and determined he owes $1,184.00 in tax plus $21.36 in interest, for a total of $1,205.36. The amount is due by 04/19/2027. If Alex disagrees, he must send a signed statement with supporting documents by that date. Otherwise, a late payment penalty will be added.",
+    "action_items": [
+     {
+      "text": "Pay the amount due of $1,205.36 by 04/19/2027. Write the notice number CP-4471-88 on your payment."
+     },
+     {
+      "text": "If you do not agree, send a signed statement explaining why, with copies of your documents, by 04/19/2027."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Notice date",
+      "date": "2027-03-05",
+      "source_quote": "Notice date: 03/05/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Payment deadline",
+      "date": "2027-04-19",
+      "source_quote": "Amount due by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Deadline to dispute",
+      "date": "2027-04-19",
+      "source_quote": "by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "Failure to pay or respond by the deadline will result in a late payment penalty."
+    },
+    "money": [
+     {
+      "amount": "1205.36",
+      "currency": "USD",
+      "purpose": "Amount due",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Amount due by 04/19/2027 $1,205.36"
+     },
+     {
+      "amount": "1184.0",
+      "currency": "USD",
+      "purpose": "Tax you owe",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Tax you owe $1,184.00"
+     },
+     {
+      "amount": "21.36",
+      "currency": "USD",
+      "purpose": "Interest",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Interest $21.36"
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Notice number",
+      "explanation": "A unique identifier for this tax notice, used to reference it when paying or disputing."
+     },
+     {
+      "term": "Tax year",
+      "explanation": "The calendar year (2026) for which the tax return was filed and assessed."
+     },
+     {
+      "term": "Interest",
+      "explanation": "Additional money charged for late payment of taxes."
+     },
+     {
+      "term": "Late payment penalty",
+      "explanation": "A fee added if the tax amount is not paid by the due date."
+     },
+     {
+      "term": "Credit",
+      "explanation": "A reduction in the amount owed, which was claimed but not supported by the tax department."
+     },
+     {
+      "term": "Dispute",
+      "explanation": "To challenge or object to the tax amount owed by providing evidence."
+     }
+    ],
+    "disclaimer": "This is an automated explanation, not legal advice. For legal questions contact a lawyer or a local advice service. The original letter is what counts."
+   },
+   "de-simple": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "de-simple",
+     "page_count": 1,
+     "latency_s": 35.8,
+     "input_tokens": 2625,
+     "output_tokens": 778,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "English",
+     "country": "United States",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "State Revenue Department",
+     "category": "finanzamt",
+     "letter_type": "Steuerbescheid",
+     "reference_number": null
+    },
+    "summary": "Sie müssen eine Steuer von 1.184,00 USD zahlen. Dazu kommt Zinsen von 21,36 USD. Die Gesamtsumme beträgt 1.205,36 USD. Sie müssen bis zum 04/19/2027 zahlen. Wenn Sie nicht zahlen, wird eine Strafe hinzugefügt.",
+    "action_items": [
+     {
+      "text": "Zahlen Sie die Summe von 1.205,36 USD bis zum 04/19/2027. Schreiben Sie die Nummer CP-4471-88 auf Ihre Zahlung."
+     },
+     {
+      "text": "Wenn Sie nicht zahlen wollen, schicken Sie uns bis zum 04/19/2027 eine Unterschrift, die erklärt, warum, mit Kopien Ihrer Dokumente."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Schreiben-Datum",
+      "date": "2027-03-05",
+      "source_quote": "Notice date: 03/05/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Zahlfrist",
+      "date": "2027-04-19",
+      "source_quote": "Amount due by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "Wenn Sie nicht zahlen, wird eine Strafe hinzugefügt."
+    },
+    "money": [
+     {
+      "amount": "1184.0",
+      "currency": "USD",
+      "purpose": "Steuerbetrag",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Tax you owe $1,184.00"
+     },
+     {
+      "amount": "21.36",
+      "currency": "USD",
+      "purpose": "Zinsen",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Interest $21.36"
+     },
+     {
+      "amount": "1205.36",
+      "currency": "USD",
+      "purpose": "Gesamtsumme",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Amount due by 04/19/2027 $1,205.36"
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Notice",
+      "explanation": "Ein offizielles Schreiben von einer Behörde."
+     },
+     {
+      "term": "Tax year",
+      "explanation": "Das Jahr, für das die Steuer berechnet wird."
+     },
+     {
+      "term": "Interest",
+      "explanation": "Zinsen, die man zahlen muss, wenn man zu spät zahlt."
+     },
+     {
+      "term": "Payment",
+      "explanation": "Die Zahlung, die man leisten muss."
+     },
+     {
+      "term": "Penalty",
+      "explanation": "Eine Strafe, die man zahlen muss, wenn man nicht zahlt."
+     }
+    ],
+    "disclaimer": "Das ist eine automatische Erklärung, keine Rechtsberatung. Bei rechtlichen Fragen wenden Sie sich an eine Anwältin, einen Anwalt oder eine Beratungsstelle vor Ort. Es gilt der Originalbrief."
+   },
+   "ka": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "ka",
+     "page_count": 1,
+     "latency_s": 67.9,
+     "input_tokens": 2549,
+     "output_tokens": 710,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "English",
+     "country": "United States",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "State Revenue Department",
+     "category": "finanzamt",
+     "letter_type": "ვადადელი თანხის შეტყობინება",
+     "reference_number": "CP-4471-88"
+    },
+    "summary": "The State Revenue Department has revised Alex Morgan's 2026 tax return and determined he owes $1,184.00 in tax plus $21.36 in interest, for a total of $1,205.36. The amount is due by 04/19/2027. If Alex disagrees, he must send a signed statement with supporting documents by that date. Otherwise, a late payment penalty will be added.",
+    "action_items": [
+     {
+      "text": "გადაიხადეთ დავალიანებული თანხა 1,205.36 $ 04/19/2027-ის მდგომარეობით. თქვენს გადახდაზე მიუთითეთ შეტყობინების ნომერი CP-4471-88."
+     },
+     {
+      "text": "თუ თქვენ არ ეთანხმებით, გაგზავნეთ ხელმოწერილი განცხადება, სადაც განმარტავთ რატომ, თქვენი დოკუმენტების ასლებით, 04/19/2027-ის ჩათვლით."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "შეტყობინების თარიღი",
+      "date": "2027-03-05",
+      "source_quote": "Notice date: 03/05/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "გადახდის ვადა",
+      "date": "2027-04-19",
+      "source_quote": "Amount due by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "გასაჩივრების ვადა",
+      "date": "2027-04-19",
+      "source_quote": "by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "ვადამდე გადახდის ან პასუხის გაცემის გარეშე დაგვიანებული გადახდის საურავი დაგემატება."
+    },
+    "money": [
+     {
+      "amount": "1205.36",
+      "currency": "USD",
+      "purpose": "დავალიანებული თანხა",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Amount due by 04/19/2027 $1,205.36"
+     },
+     {
+      "amount": "1184.0",
+      "currency": "USD",
+      "purpose": "თქვენი გადასახადი",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Tax you owe $1,184.00"
+     },
+     {
+      "amount": "21.36",
+      "currency": "USD",
+      "purpose": "საურავი",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Interest $21.36"
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Notice number",
+      "explanation": "ამ საგადასახადო შეტყობინების უნიკალური იდენტიფიკატორი, რომელიც გამოიყენება გადახდის ან გასაჩივრებისას."
+     },
+     {
+      "term": "Tax year",
+      "explanation": "საგადასახადო დეკლარაცია შეტანილი და შეფასებული კალენდარული წელი (2026)."
+     },
+     {
+      "term": "Interest",
+      "explanation": "საგადასახადოების დაგვიანებული გადახდისთვის დამატებით დარიცხული თანხა."
+     },
+     {
+      "term": "Late payment penalty",
+      "explanation": "საგადასახადო თანხის გადახდისთვის დაგვიანებული დამატებული საფასური."
+     },
+     {
+      "term": "Credit",
+      "explanation": "დავალიანებული თანხის შემცირება, რომელიც მოითხოვეს, მაგრამ საგადასახადო სამსახურმა არ დაადასტურა."
+     },
+     {
+      "term": "Dispute",
+      "explanation": "საგადასახადო თანხის გასაჩივრება ან გასაჩივრება მტკიცებულებების მოწოდებით."
+     }
+    ],
+    "disclaimer": "ეს არის ავტომატური განმარტება და არა იურიდიული კონსულტაცია. იურიდიულ საკითხებზე მიმართეთ ადვოკატს ან ადგილობრივ საკონსულტაციო სამსახურს. ტექსტი ავტომატურად არის ნათარგმნი: გადამწყვეტია ორიგინალი წერილი."
+   },
+   "ru": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "ru",
+     "page_count": 1,
+     "latency_s": 51.2,
+     "input_tokens": 2549,
+     "output_tokens": 710,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "English",
+     "country": "United States",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "State Revenue Department",
+     "category": "finanzamt",
+     "letter_type": "Уведомление о задолженности",
+     "reference_number": "CP-4471-88"
+    },
+    "summary": "Налоговая служба (State Revenue Department) пересмотрела налоговую декларацию Alex Morgan за 2026 год и установила, что он должен 1,184.00 долларов налога плюс 21.36 долларов процентов, итого 1,205.36 долларов. Эта сумма должна быть оплачена к 19.04.2027. Если Alex не согласен, он должен прислать подписанное заявление с подтверждающими документами к этой дате. В противном случае будет наложен штраф за просрочку платежа.",
+    "action_items": [
+     {
+      "text": "Оплатите сумму задолженности в размере 1,205.36 долларов к 04/19/2027. В платежном документе укажите номер уведомления CP-4471-88."
+     },
+     {
+      "text": "Если вы не согласны, отправьте подписанное заявление с объяснением причин, с копиями ваших документов, к 04/19/2027."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Дата уведомления",
+      "date": "2027-03-05",
+      "source_quote": "Notice date: 03/05/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Срок оплаты",
+      "date": "2027-04-19",
+      "source_quote": "Amount due by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Срок для обжалования",
+      "date": "2027-04-19",
+      "source_quote": "by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "Неоплата или неответ к сроку повлечет за собой штраф за просрочку."
+    },
+    "money": [
+     {
+      "amount": "1205.36",
+      "currency": "USD",
+      "purpose": "Сумма задолженности",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Amount due by 04/19/2027 $1,205.36"
+     },
+     {
+      "amount": "1184.0",
+      "currency": "USD",
+      "purpose": "Налог, который вы должны",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Tax you owe $1,184.00"
+     },
+     {
+      "amount": "21.36",
+      "currency": "USD",
+      "purpose": "Проценты",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Interest $21.36"
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Notice number",
+      "explanation": "Уникальный идентификатор этого налогового уведомления, который используется для ссылки при оплате или обжаловании."
+     },
+     {
+      "term": "Tax year",
+      "explanation": "Календарный год (2026), за который была подана и проверена налоговая декларация."
+     },
+     {
+      "term": "Interest",
+      "explanation": "Дополнительные деньги, взимаемые за просрочку уплаты налогов."
+     },
+     {
+      "term": "Late payment penalty",
+      "explanation": "Сбор, добавляемый, если сумма налога не оплачена к сроку."
+     },
+     {
+      "term": "Credit",
+      "explanation": "Уменьшение суммы задолженности, которое было заявлено, но не подтверждено налоговым ведомством."
+     },
+     {
+      "term": "Dispute",
+      "explanation": "Оспорить или возразить против суммы налога, которую вы должны, предоставив доказательства."
+     }
+    ],
+    "disclaimer": "Это автоматическое объяснение, а не юридическая консультация. По юридическим вопросам обратитесь к адвокату или в местную консультацию. Текст переведён автоматически: решающим является оригинал письма."
+   },
+   "uk": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "uk",
+     "page_count": 1,
+     "latency_s": 51.6,
+     "input_tokens": 2549,
+     "output_tokens": 710,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "English",
+     "country": "United States",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "State Revenue Department",
+     "category": "finanzamt",
+     "letter_type": "Повідомлення про заборгованість",
+     "reference_number": "CP-4471-88"
+    },
+    "summary": "State Revenue Department переглянув податок Alex Morgan за 2026 рік і встановив, що він винен 1,184.00 $ податку плюс 21.36 $ відсотків, на загальну суму 1,205.36 $. Сума має бути сплачена до 04/19/2027. Якщо Alex не згоден, він повинен надіслати підписану заяву з підтверджуючими документами до цієї дати. Інакше буде додано штраф за несвоєчасну сплату.",
+    "action_items": [
+     {
+      "text": "Сплатіть суму боргу 1,205.36 $ до 04/19/2027. Вкажіть номер повідомлення CP-4471-88 при сплаті."
+     },
+     {
+      "text": "Якщо ви не згодні, надішліть підписану заяву з поясненням, чому, з копіями ваших документів, до 04/19/2027."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Дата повідомлення",
+      "date": "2027-03-05",
+      "source_quote": "Notice date: 03/05/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Кінцевий термін оплати",
+      "date": "2027-04-19",
+      "source_quote": "Amount due by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Кінцевий термін оскарження",
+      "date": "2027-04-19",
+      "source_quote": "by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "Несплата або відсутність відповіді до кінцевого терміну призведе до штрафу за несвоєчасну сплату."
+    },
+    "money": [
+     {
+      "amount": "1205.36",
+      "currency": "USD",
+      "purpose": "Сума боргу",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Amount due by 04/19/2027 $1,205.36"
+     },
+     {
+      "amount": "1184.0",
+      "currency": "USD",
+      "purpose": "Податок, який ви винні",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Tax you owe $1,184.00"
+     },
+     {
+      "amount": "21.36",
+      "currency": "USD",
+      "purpose": "Відсотки",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Interest $21.36"
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Notice number",
+      "explanation": "Унікальний ідентифікатор цього податкового повідомлення, який використовується для посилання при сплаті або оскарженні."
+     },
+     {
+      "term": "Tax year",
+      "explanation": "Календарний рік (2026), за який було подано та оцінено податкову декларацію."
+     },
+     {
+      "term": "Interest",
+      "explanation": "Додаткові кошти, стягнуті за несвоєчасну сплату податків."
+     },
+     {
+      "term": "Late payment penalty",
+      "explanation": "Комісія, додана, якщо сума податку не сплачена до встановленої дати."
+     },
+     {
+      "term": "Credit",
+      "explanation": "Зменшення суми боргу, яке було заявлено, але не підтверджено податковим департаментом."
+     },
+     {
+      "term": "Dispute",
+      "explanation": "Оскарження або заперечення проти суми податку, яку винні, надання доказів."
+     }
+    ],
+    "disclaimer": "Це автоматичне пояснення, а не юридична консультація. З юридичних питань зверніться до адвоката або до місцевої консультаційної служби. Текст перекладено автоматично: вирішальним є оригінал листа."
+   },
+   "es": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "es",
+     "page_count": 1,
+     "latency_s": 48.6,
+     "input_tokens": 2549,
+     "output_tokens": 710,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "English",
+     "country": "United States",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "State Revenue Department",
+     "category": "finanzamt",
+     "letter_type": "Aviso de saldo pendiente",
+     "reference_number": "CP-4471-88"
+    },
+    "summary": "El Departamento de Ingresos del Estado ha revisado la declaración de impuestos de Alex Morgan de 2026 y ha determinado que debe $1,184.00 en impuestos más $21.36 en intereses, por un total de $1,205.36. El monto debe pagarse antes del 04/19/2027. Si Alex no está de acuerdo, debe enviar una declaración firmada con los documentos de respaldo antes de esa fecha. De lo contrario, se añadirá una penalización por pago atrasado.",
+    "action_items": [
+     {
+      "text": "Pague el monto adeudado de $1,205.36 antes del 04/19/2027. Escriba el número de aviso CP-4471-88 en su pago."
+     },
+     {
+      "text": "Si usted no está de acuerdo, envíe una declaración firmada explicando por qué, con copias de sus documentos, antes del 04/19/2027."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Fecha del aviso",
+      "date": "2027-03-05",
+      "source_quote": "Notice date: 03/05/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Fecha límite de pago",
+      "date": "2027-04-19",
+      "source_quote": "Amount due by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Fecha límite para disputar",
+      "date": "2027-04-19",
+      "source_quote": "by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "El no pagar o responder antes de la fecha límite resultará en una penalización por pago atrasado."
+    },
+    "money": [
+     {
+      "amount": "1205.36",
+      "currency": "USD",
+      "purpose": "Monto adeudado",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Amount due by 04/19/2027 $1,205.36"
+     },
+     {
+      "amount": "1184.0",
+      "currency": "USD",
+      "purpose": "Impuesto que usted debe",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Tax you owe $1,184.00"
+     },
+     {
+      "amount": "21.36",
+      "currency": "USD",
+      "purpose": "Intereses",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Interest $21.36"
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Notice number",
+      "explanation": "Un identificador único para este aviso de impuestos, utilizado para referenciarlo al pagar o disputar."
+     },
+     {
+      "term": "Tax year",
+      "explanation": "El año calendario (2026) para el cual se presentó y evaluó la declaración de impuestos."
+     },
+     {
+      "term": "Interest",
+      "explanation": "Dinero adicional cobrado por el pago tardío de impuestos."
+     },
+     {
+      "term": "Late payment penalty",
+      "explanation": "Una tarifa añadida si el monto del impuesto no se paga en la fecha de vencimiento."
+     },
+     {
+      "term": "Credit",
+      "explanation": "Una reducción en el monto adeudado, que fue reclamada pero no respaldada por el departamento de impuestos."
+     },
+     {
+      "term": "Dispute",
+      "explanation": "Impugnar u objetar el monto de impuestos adeudado proporcionando pruebas."
+     }
+    ],
+    "disclaimer": "Esta es una explicación automática, no asesoramiento jurídico. Para cuestiones legales, consulte a un abogado o a un servicio de asesoría local. El texto se ha traducido automáticamente: lo que vale es la carta original."
+   },
+   "fr": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "fr",
+     "page_count": 1,
+     "latency_s": 48.8,
+     "input_tokens": 2549,
+     "output_tokens": 710,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "English",
+     "country": "United States",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "State Revenue Department",
+     "category": "finanzamt",
+     "letter_type": "Avis de solde dû",
+     "reference_number": "CP-4471-88"
+    },
+    "summary": "Le Finanzamt a révisé la déclaration d'impôts de Alex Morgan pour 2026 et a déterminé qu'il doit 1 184,00 $ d'impôts plus 21,36 $ d'intérêts, pour un total de 1 205,36 $. Le montant est dû avant le 19/04/2027. Si Alex n'est pas d'accord, il doit envoyer une déclaration signée avec les documents justificatifs avant cette date. Sinon, une pénalité de retard sera ajoutée.",
+    "action_items": [
+     {
+      "text": "Payez le montant dû de 1 205,36 $ avant le 19/04/2027. Indiquez le numéro d'avis CP-4471-88 sur votre paiement."
+     },
+     {
+      "text": "Si vous n'êtes pas d'accord, envoyez une déclaration signée expliquant pourquoi, avec des copies de vos documents, avant le 19/04/2027."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Date de l'avis",
+      "date": "2027-03-05",
+      "source_quote": "Notice date: 03/05/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Date limite de paiement",
+      "date": "2027-04-19",
+      "source_quote": "Amount due by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Date limite de contestation",
+      "date": "2027-04-19",
+      "source_quote": "by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "Ne pas payer ou répondre avant la date limite entraînera une pénalité de retard."
+    },
+    "money": [
+     {
+      "amount": "1205.36",
+      "currency": "USD",
+      "purpose": "Montant dû",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Amount due by 04/19/2027 $1,205.36"
+     },
+     {
+      "amount": "1184.0",
+      "currency": "USD",
+      "purpose": "Impôt que vous devez",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Tax you owe $1,184.00"
+     },
+     {
+      "amount": "21.36",
+      "currency": "USD",
+      "purpose": "Intérêts",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Interest $21.36"
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Notice number",
+      "explanation": "Un identifiant unique pour cet avis d'impôt, utilisé pour le référencer lors du paiement ou de la contestation."
+     },
+     {
+      "term": "Tax year",
+      "explanation": "L'année civile (2026) pour laquelle la déclaration d'impôts a été déposée et évaluée."
+     },
+     {
+      "term": "Interest",
+      "explanation": "Argent supplémentaire facturé pour le paiement tardif des impôts."
+     },
+     {
+      "term": "Late payment penalty",
+      "explanation": "Un frais ajouté si le montant d'impôt n'est pas payé à la date d'échéance."
+     },
+     {
+      "term": "Credit",
+      "explanation": "Une réduction du montant dû, qui a été réclamée mais non supportée par le Finanzamt."
+     },
+     {
+      "term": "Dispute",
+      "explanation": "Contester ou faire opposition au montant d'impôt dû en fournissant des preuves."
+     }
+    ],
+    "disclaimer": "Ceci est une explication automatique, pas un conseil juridique. Pour toute question juridique, adressez-vous à un avocat ou à un service de conseil local. Le texte a été traduit automatiquement : seule la lettre originale fait foi."
+   },
+   "pt": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "pt",
+     "page_count": 1,
+     "latency_s": 48.4,
+     "input_tokens": 2549,
+     "output_tokens": 710,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "English",
+     "country": "United States",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "State Revenue Department",
+     "category": "finanzamt",
+     "letter_type": "Aviso de saldo a pagar",
+     "reference_number": "CP-4471-88"
+    },
+    "summary": "O Finanzamt revisou a declaração de imposto de Alex Morgan de 2026 e determinou que ele deve $1.184,00 em impostos mais $21,36 em juros, totalizando $1.205,36. O valor deve ser pago até 04/19/2027. Se Alex discordar, ele deve enviar uma declaração assinada com os documentos de apoio até essa data. Caso contrário, uma multa por atraso será adicionada.",
+    "action_items": [
+     {
+      "text": "Pague o valor devido de $1.205,36 até 04/19/2027. Escreva o número do aviso CP-4471-88 no seu pagamento."
+     },
+     {
+      "text": "Se você não concordar, envie uma declaração assinada explicando o motivo, com cópias dos seus documentos, até 04/19/2027."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Data do aviso",
+      "date": "2027-03-05",
+      "source_quote": "Notice date: 03/05/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Prazo de pagamento",
+      "date": "2027-04-19",
+      "source_quote": "Amount due by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Prazo para contestar",
+      "date": "2027-04-19",
+      "source_quote": "by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "O não pagamento ou resposta até o prazo resultará em uma multa por atraso."
+    },
+    "money": [
+     {
+      "amount": "1205.36",
+      "currency": "USD",
+      "purpose": "Valor devido",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Amount due by 04/19/2027 $1,205.36"
+     },
+     {
+      "amount": "1184.0",
+      "currency": "USD",
+      "purpose": "Imposto que você deve",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Tax you owe $1,184.00"
+     },
+     {
+      "amount": "21.36",
+      "currency": "USD",
+      "purpose": "Juros",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Interest $21.36"
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Notice number",
+      "explanation": "Um identificador único para este aviso de imposto, usado para referenciá-lo ao pagar ou contestar."
+     },
+     {
+      "term": "Tax year",
+      "explanation": "O ano civil (2026) para o qual a declaração de imposto foi apresentada e avaliada."
+     },
+     {
+      "term": "Interest",
+      "explanation": "Dinheiro adicional cobrado pelo atraso no pagamento de impostos."
+     },
+     {
+      "term": "Late payment penalty",
+      "explanation": "Uma taxa adicionada se o valor do imposto não for pago na data de vencimento."
+     },
+     {
+      "term": "Credit",
+      "explanation": "Uma redução no valor devido, que foi reivindicada, mas não foi apoiada pelo departamento fiscal."
+     },
+     {
+      "term": "Dispute",
+      "explanation": "Para contestar ou objectar ao valor do imposto devido fornecendo provas."
+     }
+    ],
+    "disclaimer": "Esta é uma explicação automática, não é aconselhamento jurídico. Para questões legais, consulte um advogado ou um serviço de apoio local. O texto foi traduzido automaticamente: o que vale é a carta original."
+   },
+   "tr": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "tr",
+     "page_count": 1,
+     "latency_s": 51.0,
+     "input_tokens": 2549,
+     "output_tokens": 710,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "English",
+     "country": "United States",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "State Revenue Department",
+     "category": "finanzamt",
+     "letter_type": "Ödeme Bildirimi",
+     "reference_number": "CP-4471-88"
+    },
+    "summary": "State Revenue Department, Alex Morgan'ın 2026 vergi beyannamesini gözden geçirdi ve kendisinin 1,184.00 $ vergi ve 21.36 $ faiz ödemesi gerektiğini, toplamı 1,205.36 $ olduğunu belirledi. Tutar 04/19/2027 tarihine kadar ödenmelidir. Alex katılmıyorsa, bu tarihe kadar destekleyici belgelerle imzalı bir beyan göndermelidir. Aksi takdirde, gecikme cezası eklenecektir.",
+    "action_items": [
+     {
+      "text": "Ödenmesi gereken 1,205.36 $ tutarını 04/19/2027 tarihine kadar ödeyin. Ödemenize CP-4471-88 bildirim numarasını yazın."
+     },
+     {
+      "text": "Eğer katılmıyorsanız, nedenini açıklayan imzalı bir beyanı belgelerinizin kopyalarıyla birlikte 04/19/2027 tarihine kadar gönderin."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Bildirim tarihi",
+      "date": "2027-03-05",
+      "source_quote": "Notice date: 03/05/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Ödeme son tarihi",
+      "date": "2027-04-19",
+      "source_quote": "Amount due by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "İtiraz son tarihi",
+      "date": "2027-04-19",
+      "source_quote": "by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "Son tarihe kadar ödeme yapılmaması veya yanıt verilmemesi gecikme cezasına neden olacaktır."
+    },
+    "money": [
+     {
+      "amount": "1205.36",
+      "currency": "USD",
+      "purpose": "Ödenmesi gereken tutar",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Amount due by 04/19/2027 $1,205.36"
+     },
+     {
+      "amount": "1184.0",
+      "currency": "USD",
+      "purpose": "Ödediğiniz vergi",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Tax you owe $1,184.00"
+     },
+     {
+      "amount": "21.36",
+      "currency": "USD",
+      "purpose": "Faiz",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Interest $21.36"
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Notice number",
+      "explanation": "Ödeme yaparken veya itiraz ederken referans olarak kullanılan bu vergi bildirimi için benzersiz bir tanımlayıcı."
+     },
+     {
+      "term": "Tax year",
+      "explanation": "Vergi beyannamesinin verildiği ve değerlendirildiği takvim yılı (2026)."
+     },
+     {
+      "term": "Interest",
+      "explanation": "Vergilerin geç ödenmesi nedeniyle eklenen para."
+     },
+     {
+      "term": "Late payment penalty",
+      "explanation": "Vergi tutarı vadesinde ödenmezse eklenen bir ücret."
+     },
+     {
+      "term": "Credit",
+      "explanation": "Vergi dairesi tarafından desteklenmeyen ancak talep edilen borç tutarındaki bir indirim."
+     },
+     {
+      "term": "Dispute",
+      "explanation": "Kanıt sunarak ödenmesi gereken vergi tutanına itiraz etmek veya itiraz etmek."
+     }
+    ],
+    "disclaimer": "Bu otomatik bir açıklamadır, hukuki danışmanlık değildir. Hukuki sorular için bir avukata veya yerel bir danışma merkezine başvurun. Metin otomatik olarak çevrilmiştir: geçerli olan orijinal mektuptur."
+   },
+   "ar": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "ar",
+     "page_count": 1,
+     "latency_s": 49.8,
+     "input_tokens": 2549,
+     "output_tokens": 710,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "English",
+     "country": "United States",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "State Revenue Department",
+     "category": "finanzamt",
+     "letter_type": "إشعار بالمبلغ المستحق",
+     "reference_number": "CP-4471-88"
+    },
+    "summary": "لقد قام قسم الإيرادات الحكومي بمراجعة الإقرار الضريبي الخاص بـ Alex Morgan لعام 2026 وقرر أنه مدين بمبلغ 1,184.00 دولار ضريبة بالإضافة إلى 21.36 دولار فائدة، ليصبح المجموع 1,205.36 دولار. يجب دفع هذا المبلغ بحلول 04/19/2027. إذا لم يوافق Alex، فيجب عليه إرسال بيان موقع مع المستندات الداعمة بحلول هذا التاريخ. وإلا، سيتم إضافة غرامة تأخير.",
+    "action_items": [
+     {
+      "text": "ادفع المبلغ المستحق وقدره 1,205.36 دولار بحلول 04/19/2027. اكتب رقم الإشعار CP-4471-88 على دفعتك."
+     },
+     {
+      "text": "إذا لم توافق، أرسل بياناً موقعاً يوضح السبب، مع نسخ من مستنداتك، بحلول 04/19/2027."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "تاريخ الإشعار",
+      "date": "2027-03-05",
+      "source_quote": "Notice date: 03/05/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "الموعد النهائي للدفع",
+      "date": "2027-04-19",
+      "source_quote": "Amount due by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "الموعد النهائي للاعتراض",
+      "date": "2027-04-19",
+      "source_quote": "by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "سيؤدي عدم الدفع أو الرد بحلول الموعد النهائي إلى فرض غرامة تأخير."
+    },
+    "money": [
+     {
+      "amount": "1205.36",
+      "currency": "USD",
+      "purpose": "المبلغ المستحق",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Amount due by 04/19/2027 $1,205.36"
+     },
+     {
+      "amount": "1184.0",
+      "currency": "USD",
+      "purpose": "الضريبة التي تدين بها",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Tax you owe $1,184.00"
+     },
+     {
+      "amount": "21.36",
+      "currency": "USD",
+      "purpose": "الفائدة",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Interest $21.36"
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Notice number",
+      "explanation": "معرّف فريد لهذا الإشعار الضريبي، ويُستخدم للإشارة إليه عند الدفع أو الاعتراض."
+     },
+     {
+      "term": "Tax year",
+      "explanation": "السنة التقويمية (2026) التي تم تقديم الإقرار الضريبي وتقييمه لها."
+     },
+     {
+      "term": "Interest",
+      "explanation": "مبلغ إضافي يتم تحميله بسبب التأخر في دفع الضرائب."
+     },
+     {
+      "term": "Late payment penalty",
+      "explanation": "رسوم تُضاف إذا لم يتم دفع مبلغ الضريبة في الموعد المحدد."
+     },
+     {
+      "term": "Credit",
+      "explanation": "تخفيض في المبلغ المستحق، تم المطالبة به ولكن لم يدعمه القسم الضريبي."
+     },
+     {
+      "term": "Dispute",
+      "explanation": "الاعتراض أو التظلم من مبلغ الضريبة المستحق من خلال تقديم دليل."
+     }
+    ],
+    "disclaimer": "هذا شرح آلي وليس استشارة قانونية. للأسئلة القانونية راجع محاميًا أو مركز استشارات محليًا. تُرجم النص آليًا: المرجع هو الرسالة الأصلية."
+   },
+   "hi": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "hi",
+     "page_count": 1,
+     "latency_s": 49.4,
+     "input_tokens": 2549,
+     "output_tokens": 710,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "English",
+     "country": "United States",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "State Revenue Department",
+     "category": "finanzamt",
+     "letter_type": "देय राशि की सूचना",
+     "reference_number": "CP-4471-88"
+    },
+    "summary": "State Revenue Department ने Alex Morgan का 2026 का टैक्स रिटर्न संशोधित किया है और निर्धारित किया है कि वह $1,184.00 टैक्स और $21.36 ब्याज के रूप में कुल $1,205.36 का भुगतान करते हैं। यह राशि 04/19/2027 तक देय है। यदि Alex असहमत हैं, तो उन्हें उस तारीख तक सहायक दस्तावेजों के साथ एक हस्ताक्षरित बयान भेजना होगा। अन्यथा, विलंबित भुगतान जुर्माना जोड़ा जाएगा।",
+    "action_items": [
+     {
+      "text": "04/19/2027 तक देय राशि $1,205.36 का भुगतान करें। अपने भुगतान पर नोटिस नंबर CP-4471-88 लिखें।"
+     },
+     {
+      "text": "यदि आप सहमत नहीं हैं, तो 04/19/2027 तक अपने दस्तावेजों की प्रतियों के साथ यह बताते हुए एक हस्ताक्षरित बयान भेजें कि आप क्यों असहमत हैं।"
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "सूचना की तारीख",
+      "date": "2027-03-05",
+      "source_quote": "Notice date: 03/05/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "भुगतान की अंतिम तिथि",
+      "date": "2027-04-19",
+      "source_quote": "Amount due by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "विवाद करने की अंतिम तिथि",
+      "date": "2027-04-19",
+      "source_quote": "by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "समय सीमा तक भुगतान या जवाब न देने पर विलंबित भुगतान जुर्माना लगेगा।"
+    },
+    "money": [
+     {
+      "amount": "1205.36",
+      "currency": "USD",
+      "purpose": "देय राशि",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Amount due by 04/19/2027 $1,205.36"
+     },
+     {
+      "amount": "1184.0",
+      "currency": "USD",
+      "purpose": "आपका बकाया टैक्स",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Tax you owe $1,184.00"
+     },
+     {
+      "amount": "21.36",
+      "currency": "USD",
+      "purpose": "ब्याज",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Interest $21.36"
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Notice number",
+      "explanation": "इस टैक्स नोटिस के लिए एक विशिष्ट पहचानकर्ता, जिसका उपयोग भुगतान करते समय या विवाद करते समय संदर्भ के लिए किया जाता है।"
+     },
+     {
+      "term": "Tax year",
+      "explanation": "वह कैलेंडर वर्ष (2026) जिसके लिए टैक्स रिटर्न दाखिल किया गया और मूल्यांकन किया गया।"
+     },
+     {
+      "term": "Interest",
+      "explanation": "टैक्स के देर से भुगतान के लिए लगाया गया अतिरिक्त पैसा।"
+     },
+     {
+      "term": "Late payment penalty",
+      "explanation": "यदि टैक्स राशि देय तिथि तक भुगतान नहीं की जाती है तो जोड़ा गया शुल्क।"
+     },
+     {
+      "term": "Credit",
+      "explanation": "बकाया राशि में कमी, जिसका दावा किया गया था लेकिन टैक्स विभाग द्वारा समर्थित नहीं किया गया।"
+     },
+     {
+      "term": "Dispute",
+      "explanation": "सबूत प्रदान करके बकाया टैक्स राशि को चुनौती देना या आपत्ति करना।"
+     }
+    ],
+    "disclaimer": "यह एक स्वचालित व्याख्या है, कानूनी सलाह नहीं। कानूनी सवालों के लिए किसी वकील या स्थानीय सलाह केंद्र से संपर्क करें। पाठ का अनुवाद अपने आप हुआ है: मूल पत्र ही मान्य है।"
+   },
+   "zh": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "zh",
+     "page_count": 1,
+     "latency_s": 48.8,
+     "input_tokens": 2549,
+     "output_tokens": 710,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "English",
+     "country": "United States",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "State Revenue Department",
+     "category": "finanzamt",
+     "letter_type": "欠款通知",
+     "reference_number": "CP-4471-88"
+    },
+    "summary": "州税务局已经更正了 Alex Morgan 的 2026 税表，并确定他欠税 $1,184.00，加上 $21.36 的利息，总计 $1,205.36。该金额必须在 04/19/2027 前支付。如果 Alex 不同意，他必须在截止日期前发送一份附有支持文件的签署声明。否则，将会增加滞纳金。",
+    "action_items": [
+     {
+      "text": "请在 04/19/2027 前支付应付金额 $1,205.36。请在您的付款上写上通知编号 CP-4471-88。"
+     },
+     {
+      "text": "如果您不同意，请在 04/19/2027 前发送一份解释原因的签署声明，并附上您的文件副本。"
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "通知日期",
+      "date": "2027-03-05",
+      "source_quote": "Notice date: 03/05/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "付款截止日期",
+      "date": "2027-04-19",
+      "source_quote": "Amount due by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "异议截止日期",
+      "date": "2027-04-19",
+      "source_quote": "by 04/19/2027",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "未在截止日期前付款或回复将导致滞纳金。"
+    },
+    "money": [
+     {
+      "amount": "1205.36",
+      "currency": "USD",
+      "purpose": "应付金额",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Amount due by 04/19/2027 $1,205.36"
+     },
+     {
+      "amount": "1184.0",
+      "currency": "USD",
+      "purpose": "您欠的税款",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Tax you owe $1,184.00"
+     },
+     {
+      "amount": "21.36",
+      "currency": "USD",
+      "purpose": "利息",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "Interest $21.36"
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "Notice number",
+      "explanation": "用于支付或申诉此税款通知的唯一识别码。"
+     },
+     {
+      "term": "Tax year",
+      "explanation": "提交和评估税表的日历年 (2026)。"
+     },
+     {
+      "term": "Interest",
+      "explanation": "因税款延迟支付而收取的额外费用。"
+     },
+     {
+      "term": "Late payment penalty",
+      "explanation": "如果税款未在到期日支付而增加的费用。"
+     },
+     {
+      "term": "Credit",
+      "explanation": "税局未支持但已声称的应付金额的减少额。"
+     },
+     {
+      "term": "Dispute",
+      "explanation": "通过提供证据来质疑或反对应付税款。"
+     }
+    ],
+    "disclaimer": "这是自动生成的说明，不是法律意见。如有法律问题，请咨询律师或当地的咨询机构。文本为自动翻译，以原信为准。"
+   }
+  }
+ },
+ {
+  "id": "w_es_hacienda",
+  "image": "/demo/w_es_hacienda.jpg",
+  "analyses": {
+   "en": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "en",
+     "page_count": 1,
+     "latency_s": 45.9,
+     "input_tokens": 2549,
+     "output_tokens": 503,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "Spanish",
+     "country": "Spain",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Agencia de Impuestos de Villamuestra",
+     "category": "finanzamt",
+     "letter_type": "Request for documentation",
+     "reference_number": "2026-REQ-00718"
+    },
+    "summary": "The tax office has reviewed the recipient's 2026 tax declaration and needs to verify a 1,240.00 euro rent deduction. They request a copy of the rental contract and payment receipts within 10 business days of receiving this letter. If the documentation is not received, the deduction will not be accepted.",
+    "action_items": [
+     {
+      "text": "Send a copy of the rental contract and payment receipts to the tax office within 10 business days of receiving this letter (deadline: 10 business days from the date of receipt)."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Date of the letter",
+      "date": "2027-03-08",
+      "source_quote": "Villamuestra, 8 de marzo de 2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Deadline for sending documentation",
+      "date": null,
+      "source_quote": "en un plazo de 10 días hábiles a partir del día siguiente a la recepción de esta carta",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "Failure to provide documentation within the 10-day period will result in the deduction not being accepted, which may affect the recipient's tax return."
+    },
+    "money": [
+     {
+      "amount": "1240.0",
+      "currency": "EUR",
+      "purpose": "rent deduction",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "deducción por alquiler de 1.240,00 euros"
+     }
+    ],
+    "reply": {
+     "german_text": "Asunto: Respuesta a solicitud de documentación - Ref. 2026-REQ-00718\n\nEstimados señores de la Agencia de Impuestos de Villamuestra:\n\nPor medio de la presente, hago llegar la documentación solicitada en su comunicación. Adjunto copia del contrato de alquiler y los recibos de pago requeridos.\n\n[Aquí se incluiría cualquier explicación adicional que el interesado desee aportar, si fuera necesario.]\n\nAprovecho la ocasión para saludarles atentamente.\n\n[Firma]\n[Nombre del interesado]",
+     "translation": "Subject: Response to document request - Ref. 2026-REQ-00718\n\nDear Sirs of the Villamuestra Tax Agency:\n\nThrough this letter, I am sending the requested documentation from your communication. I enclose a copy of the rental contract and the required payment receipts.\n\n[Any additional explanation the interested party wishes to provide would be included here, if necessary.]\n\nI take this opportunity to greet you kindly.\n\n[Signature]\n[Name of the interested party]"
+    },
+    "placeholders": [
+     "[Firma]",
+     "[Nombre del interesado]"
+    ],
+    "glossary": [
+     {
+      "term": "deducción",
+      "explanation": "tax deduction"
+     },
+     {
+      "term": "justificantes de pago",
+      "explanation": "payment receipts"
+     },
+     {
+      "term": "plazo",
+      "explanation": "deadline or time limit"
+     },
+     {
+      "term": "hábiles",
+      "explanation": "business days (excluding weekends and holidays)"
+     }
+    ],
+    "disclaimer": "This is an automated explanation, not legal advice. For legal questions contact a lawyer or a local advice service. The original letter is what counts."
+   },
+   "de-simple": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "de-simple",
+     "page_count": 1,
+     "latency_s": 42.1,
+     "input_tokens": 2625,
+     "output_tokens": 682,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "Spanish",
+     "country": "Spain",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Agencia de Impuestos de Villamuestra",
+     "category": "finanzamt",
+     "letter_type": "Anfrage nach Dokumenten",
+     "reference_number": "2026-REQ-00718"
+    },
+    "summary": "Die Steuerbehörde hat Ihre Steuererklärung für 2026 geprüft. Sie brauchen eine Kopie des Mietvertrags und der Zahlungsbelege für 1.240,00 Euro. Sie müssen das innerhalb von 10 Werktagen schicken. Wenn Sie nichts schicken, wird die Absetzung nicht angenommen.",
+    "action_items": [
+     {
+      "text": "Senden Sie eine Kopie des Mietvertrags und der Zahlungsbelege an die Steuerbehörde. (Frist: 10 Werktagen nach Erhalt der Nachricht.)"
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Datum des Schreibens",
+      "date": "2027-03-08",
+      "source_quote": "Villamuestra, 8 de marzo de 2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Frist für die Rücksendung der Dokumente",
+      "date": null,
+      "source_quote": "en un plazo de 10 días hábiles a partir del día siguiente a la recepción de esta carta.",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "high",
+     "reason": "Wenn die Dokumente nicht innerhalb der Frist gesendet werden, wird die Absetzung nicht angenommen."
+    },
+    "money": [
+     {
+      "amount": "1240.0",
+      "currency": "EUR",
+      "purpose": "Mietabsetzung",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "deducción por alquiler de 1.240,00 euros."
+     }
+    ],
+    "reply": null,
+    "placeholders": [],
+    "glossary": [
+     {
+      "term": "deducción",
+      "explanation": "Eine Steuerabsetzung, also etwas, was von der Steuer abgezogen wird."
+     },
+     {
+      "term": "justificantes de pago",
+      "explanation": "Nachweise, dass die Miete bezahlt wurde."
+     },
+     {
+      "term": "hábiles",
+      "explanation": "Werktag, also kein Feiertag oder Wochenende."
+     },
+     {
+      "term": "recepcción",
+      "explanation": "Der Moment, an dem die Nachricht erhalten wird."
+     },
+     {
+      "term": "aceptar",
+      "explanation": "Zustimmen, annehmen."
+     }
+    ],
+    "disclaimer": "Das ist eine automatische Erklärung, keine Rechtsberatung. Bei rechtlichen Fragen wenden Sie sich an eine Anwältin, einen Anwalt oder eine Beratungsstelle vor Ort. Es gilt der Originalbrief."
+   },
+   "ka": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "ka",
+     "page_count": 1,
+     "latency_s": 70.4,
+     "input_tokens": 2549,
+     "output_tokens": 503,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "Spanish",
+     "country": "Spain",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Agencia de Impuestos de Villamuestra",
+     "category": "finanzamt",
+     "letter_type": "საწყისის მოთხოვნა",
+     "reference_number": "2026-REQ-00718"
+    },
+    "summary": "The tax office has reviewed the recipient's 2026 tax declaration and needs to verify a 1,240.00 euro rent deduction. They request a copy of the rental contract and payment receipts within 10 business days of receiving this letter. If the documentation is not received, the deduction will not be accepted.",
+    "action_items": [
+     {
+      "text": "გაგზავნეთ საიჯარო ხელშეკრულებისა და გადახდის დადასტურების ასლი საგადასახადო სამსახურში ამ წერილის მიღებიდან 10 სამუშაო დღის განმავლობაში (ვადა: მიღების დღიდან 10 სამუშაო დღე)."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "წერილის თარიღი",
+      "date": "2027-03-08",
+      "source_quote": "Villamuestra, 8 de marzo de 2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "დოკუმენტაციის გაგზავნის ვადა",
+      "date": null,
+      "source_quote": "en un plazo de 10 días hábiles a partir del día siguiente a la recepción de esta carta",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "დოკუმენტაციის 10-დღიან პერიოდში მოწოდების გარეშე, გამოკლება მიღებული არ იქნება, რამაც შეიძლება გავლენა მოახდინოს თქვენს საგადასახადო ანგარიშზე."
+    },
+    "money": [
+     {
+      "amount": "1240.0",
+      "currency": "EUR",
+      "purpose": "ქირის გამოკლება",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "deducción por alquiler de 1.240,00 euros"
+     }
+    ],
+    "reply": {
+     "german_text": "Asunto: Respuesta a solicitud de documentación - Ref. 2026-REQ-00718\n\nEstimados señores de la Agencia de Impuestos de Villamuestra:\n\nPor medio de la presente, hago llegar la documentación solicitada en su comunicación. Adjunto copia del contrato de alquiler y los recibos de pago requeridos.\n\n[Aquí se incluiría cualquier explicación adicional que el interesado desee aportar, si fuera necesario.]\n\nAprovecho la ocasión para saludarles atentamente.\n\n[Firma]\n[Nombre del interesado]",
+     "translation": "თემა: პასუხი დოკუმენტაციის მოთხოვნაზე - Ref. 2026-REQ-00718\n\nქალბატონო/ბატონო Villamuestra-ს საგადასახადო სამსახურის წარმომადგენლებო:\n\nამ წერილის მეშვეობით, გიგზავნით თქვენი კომუნიკაციიდან მოთხოვნილ დოკუმენტაციას. თან ერთვის საიჯარო ხელშეკრულების ასლი და საჭირო გადახდის დადასტურებები.\n\n[ნებისმიერი დამატებითი განმარტება, რისი მოწოდებაც დაინტერესებულ მხარეს სურს, აქ მოექცევა, საჭიროების შემთხვევაში.]\n\nამ შესაძლებლობით გისურვებთ კეთილდღეობას.\n\n[ხელმოწერა]\n[დაინტერესებული მხარის სახელი]"
+    },
+    "placeholders": [
+     "[Firma]",
+     "[Nombre del interesado]"
+    ],
+    "glossary": [
+     {
+      "term": "deducción",
+      "explanation": "საგადასახადო გამოკლება"
+     },
+     {
+      "term": "justificantes de pago",
+      "explanation": "გადახდის დადასტურებები"
+     },
+     {
+      "term": "plazo",
+      "explanation": "ვადა ან დროის ლიმიტი"
+     },
+     {
+      "term": "hábiles",
+      "explanation": "სამუშაო დღეები (ყოველი კვირის ბოლოს და დასვენების დღეების გარდა)"
+     }
+    ],
+    "disclaimer": "ეს არის ავტომატური განმარტება და არა იურიდიული კონსულტაცია. იურიდიულ საკითხებზე მიმართეთ ადვოკატს ან ადგილობრივ საკონსულტაციო სამსახურს. ტექსტი ავტომატურად არის ნათარგმნი: გადამწყვეტია ორიგინალი წერილი."
+   },
+   "ru": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "ru",
+     "page_count": 1,
+     "latency_s": 54.8,
+     "input_tokens": 2549,
+     "output_tokens": 503,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "Spanish",
+     "country": "Spain",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Agencia de Impuestos de Villamuestra",
+     "category": "finanzamt",
+     "letter_type": "Запрос документации",
+     "reference_number": "2026-REQ-00718"
+    },
+    "summary": "Налоговая служба рассмотрела Вашу налоговую декларацию за 2026 год и просит подтвердить вычет аренды в размере 1,240.00 евро. Они просят предоставить копию договора аренды и квитанции об оплате в течение 10 рабочих дней с момента получения этого письма. Если документы не будут получены, вычет не будет принят.",
+    "action_items": [
+     {
+      "text": "Send a copy of the rental contract and payment receipts to the tax office within 10 business days of receiving this letter (deadline: 10 business days from the date of receipt)."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Дата письма",
+      "date": "2027-03-08",
+      "source_quote": "Villamuestra, 8 de marzo de 2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Срок отправки документации",
+      "date": null,
+      "source_quote": "en un plazo de 10 días hábiles a partir del día siguiente a la recepción de esta carta",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "Непредоставление документации в течение 10-дневного периода приведет к тому, что вычет не будет принят, что может повлиять на налоговую декларацию получателя."
+    },
+    "money": [
+     {
+      "amount": "1240.0",
+      "currency": "EUR",
+      "purpose": "вычет за аренду",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "deducción por alquiler de 1.240,00 euros"
+     }
+    ],
+    "reply": {
+     "german_text": "Asunto: Respuesta a solicitud de documentación - Ref. 2026-REQ-00718\n\nEstimados señores de la Agencia de Impuestos de Villamuestra:\n\nPor medio de la presente, hago llegar la documentación solicitada en su comunicación. Adjunto copia del contrato de alquiler y los recibos de pago requeridos.\n\n[Aquí se incluiría cualquier explicación adicional que el interesado desee aportar, si fuera necesario.]\n\nAprovecho la ocasión para saludarles atentamente.\n\n[Firma]\n[Nombre del interesado]",
+     "translation": "Тема: Ответ на запрос документации - Реф. 2026-REQ-00718\n\nDear Sirs of the Villamuestra Tax Agency:\n\nНастоящим письмом я направляю запрошенную документацию из вашего сообщения. Я прилагаю копию договора аренды и необходимые платежные квитанции.\n\n[Любое дополнительное объяснение, которое заинтересованная сторона желает предоставить, будет включено сюда, если это необходимо.]\n\nПользуясь случаем, приветствую вас.\n\n[Подпись]\n[Имя заинтересованной стороны]"
+    },
+    "placeholders": [
+     "[Firma]",
+     "[Nombre del interesado]"
+    ],
+    "glossary": [
+     {
+      "term": "deducción",
+      "explanation": "налоговый вычет"
+     },
+     {
+      "term": "justificantes de pago",
+      "explanation": "платежные квитанции"
+     },
+     {
+      "term": "plazo",
+      "explanation": "крайний срок или временной лимит"
+     },
+     {
+      "term": "hábiles",
+      "explanation": "рабочие дни (без учета выходных и праздников)"
+     }
+    ],
+    "disclaimer": "Это автоматическое объяснение, а не юридическая консультация. По юридическим вопросам обратитесь к адвокату или в местную консультацию. Текст переведён автоматически: решающим является оригинал письма."
+   },
+   "uk": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "uk",
+     "page_count": 1,
+     "latency_s": 56.7,
+     "input_tokens": 2549,
+     "output_tokens": 503,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "Spanish",
+     "country": "Spain",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Agencia de Impuestos de Villamuestra",
+     "category": "finanzamt",
+     "letter_type": "Запит на документи",
+     "reference_number": "2026-REQ-00718"
+    },
+    "summary": "Податкова служба переглянула Вашу податкову декларацію за 2026 рік і має перевірити відлік орендної плати у розмірі 1,240.00 євро. Вони просять копію договору оренди та квитанцій про оплату протягом 10 робочих днів з моменту отримання цього листа. Якщо документи не будуть отримані, відлік не буде прийнятий.",
+    "action_items": [
+     {
+      "text": "Надішліть копію договору оренди та квитанцій про оплату до Податкової служби протягом 10 робочих днів з моменту отримання цього листа (термін: 10 робочих днів з дати отримання)."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Дата листа",
+      "date": "2027-03-08",
+      "source_quote": "Villamuestra, 8 de marzo de 2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Кінцевий термін надсилання документів",
+      "date": null,
+      "source_quote": "en un plazo de 10 días hábiles a partir del día siguiente a la recepción de esta carta",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "Ненадання документів протягом 10-денного періоду призведе до того, що відрахування не буде прийнято, що може вплинути на податкову декларацію отримувача."
+    },
+    "money": [
+     {
+      "amount": "1240.0",
+      "currency": "EUR",
+      "purpose": "відрахування орендної плати",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "deducción por alquiler de 1.240,00 euros"
+     }
+    ],
+    "reply": {
+     "german_text": "Asunto: Respuesta a solicitud de documentación - Ref. 2026-REQ-00718\n\nEstimados señores de la Agencia de Impuestos de Villamuestra:\n\nPor medio de la presente, hago llegar la documentación solicitada en su comunicación. Adjunto copia del contrato de alquiler y los recibos de pago requeridos.\n\n[Aquí se incluiría cualquier explicación adicional que el interesado desee aportar, si fuera necesario.]\n\nAprovecho la ocasión para saludarles atentamente.\n\n[Firma]\n[Nombre del interesado]",
+     "translation": "Тема: Відповідь на запит документів - Ref. 2026-REQ-00718\n\nШановні пані та панове з Податкової служби Villamuestra:\n\nЦим листом я надсилаю запитувані документи з Вашого повідомлення. Я додаю копію договору оренди та необхідні квитанції про оплату.\n\n[Будь-яке додаткове пояснення, яке бажає надати зацікавлена сторона, було б включено сюди, якщо це необхідно.]\n\nНа цій стадії я хочу привітати Вас.\n\n[Підпис]\n[Ім'я зацікавленої сторони]"
+    },
+    "placeholders": [
+     "[Firma]",
+     "[Nombre del interesado]"
+    ],
+    "glossary": [
+     {
+      "term": "deducción",
+      "explanation": "податкове відрахування"
+     },
+     {
+      "term": "justificantes de pago",
+      "explanation": "квитанції про оплату"
+     },
+     {
+      "term": "plazo",
+      "explanation": "термін або часовий ліміт"
+     },
+     {
+      "term": "hábiles",
+      "explanation": "робочі дні (без вихідних та свят)"
+     }
+    ],
+    "disclaimer": "Це автоматичне пояснення, а не юридична консультація. З юридичних питань зверніться до адвоката або до місцевої консультаційної служби. Текст перекладено автоматично: вирішальним є оригінал листа."
+   },
+   "es": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "es",
+     "page_count": 1,
+     "latency_s": 50.1,
+     "input_tokens": 2549,
+     "output_tokens": 503,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "Spanish",
+     "country": "Spain",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Agencia de Impuestos de Villamuestra",
+     "category": "finanzamt",
+     "letter_type": "Solicitud de documentación",
+     "reference_number": "2026-REQ-00718"
+    },
+    "summary": "El Finanzamt ha revisado la declaración de impuestos de 2026 del destinatario y necesita verificar una deducción de alquiler de 1.240,00 euros. Solicita una copia del contrato de alquiler y los recibos de pago dentro de los 10 días hábiles de recibir esta carta. Si no se recibe la documentación, la deducción no será aceptada.",
+    "action_items": [
+     {
+      "text": "Envíe una copia del contrato de alquiler y los recibos de pago al Finanzamt dentro de los 10 días hábiles de recibir esta carta (fecha límite: 10 días hábiles a partir de la fecha de recepción)."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Fecha de la carta",
+      "date": "2027-03-08",
+      "source_quote": "Villamuestra, 8 de marzo de 2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Fecha límite para enviar la documentación",
+      "date": null,
+      "source_quote": "en un plazo de 10 días hábiles a partir del día siguiente a la recepción de esta carta",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "El no proporcionar la documentación dentro del período de 10 días resultará en que la deducción no sea aceptada, lo que puede afectar la declaración de impuestos del destinatario."
+    },
+    "money": [
+     {
+      "amount": "1240.0",
+      "currency": "EUR",
+      "purpose": "deducción de alquiler",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "deducción por alquiler de 1.240,00 euros"
+     }
+    ],
+    "reply": {
+     "german_text": "Asunto: Respuesta a solicitud de documentación - Ref. 2026-REQ-00718\n\nEstimados señores de la Agencia de Impuestos de Villamuestra:\n\nPor medio de la presente, hago llegar la documentación solicitada en su comunicación. Adjunto copia del contrato de alquiler y los recibos de pago requeridos.\n\n[Aquí se incluiría cualquier explicación adicional que el interesado desee aportar, si fuera necesario.]\n\nAprovecho la ocasión para saludarles atentamente.\n\n[Firma]\n[Nombre del interesado]",
+     "translation": "Asunto: Respuesta a la solicitud de documentos - Ref. 2026-REQ-00718\n\nEstimados señores de la Finanzamt de Villamuestra:\n\nMediante esta carta, les envío la documentación solicitada en su comunicación. Adjunto una copia del contrato de alquiler y los recibos de pago requeridos.\n\n[Cualquier explicación adicional que el interesado desee proporcionar se incluiría aquí, si es necesario.]\n\nAprovecho la ocasión para saludarles atentamente.\n\n[Firma]\n[Nombre del interesado]"
+    },
+    "placeholders": [
+     "[Firma]",
+     "[Nombre del interesado]"
+    ],
+    "glossary": [
+     {
+      "term": "deducción",
+      "explanation": "deducción fiscal"
+     },
+     {
+      "term": "justificantes de pago",
+      "explanation": "recibos de pago"
+     },
+     {
+      "term": "plazo",
+      "explanation": "fecha límite o plazo"
+     },
+     {
+      "term": "hábiles",
+      "explanation": "días hábiles (excluyendo fines de semana y festivos)"
+     }
+    ],
+    "disclaimer": "Esta es una explicación automática, no asesoramiento jurídico. Para cuestiones legales, consulte a un abogado o a un servicio de asesoría local. El texto se ha traducido automáticamente: lo que vale es la carta original."
+   },
+   "fr": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "fr",
+     "page_count": 1,
+     "latency_s": 51.0,
+     "input_tokens": 2549,
+     "output_tokens": 503,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "Spanish",
+     "country": "Spain",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Agencia de Impuestos de Villamuestra",
+     "category": "finanzamt",
+     "letter_type": "Demande de documentation",
+     "reference_number": "2026-REQ-00718"
+    },
+    "summary": "Le Finanzamt a examiné la déclaration d'impôts de 2026 du destinataire et doit vérifier une déduction de loyer de 1 240,00 euros. Il demande une copie du contrat de location et des reçus de paiement dans les 10 jours ouvrables suivant la réception de cette lettre. Si la documentation n'est pas reçue, la déduction ne sera pas acceptée.",
+    "action_items": [
+     {
+      "text": "Envoyez une copie du contrat de location et des reçus de paiement au Finanzamt dans les 10 jours ouvrables suivant la réception de cette lettre (date limite : 10 jours ouvrables à compter de la date de réception)."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Date de la lettre",
+      "date": "2027-03-08",
+      "source_quote": "Villamuestra, 8 de marzo de 2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Date limite pour envoyer la documentation",
+      "date": null,
+      "source_quote": "en un plazo de 10 días hábiles a partir del día siguiente a la recepción de esta carta",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "Le non-respect de la fourniture de la documentation dans le délai de 10 jours entraînera le rejet de la déduction, ce qui pourrait affecter la déclaration d'impôts du destinataire."
+    },
+    "money": [
+     {
+      "amount": "1240.0",
+      "currency": "EUR",
+      "purpose": "déduction de loyer",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "deducción por alquiler de 1.240,00 euros"
+     }
+    ],
+    "reply": {
+     "german_text": "Asunto: Respuesta a solicitud de documentación - Ref. 2026-REQ-00718\n\nEstimados señores de la Agencia de Impuestos de Villamuestra:\n\nPor medio de la presente, hago llegar la documentación solicitada en su comunicación. Adjunto copia del contrato de alquiler y los recibos de pago requeridos.\n\n[Aquí se incluiría cualquier explicación adicional que el interesado desee aportar, si fuera necesario.]\n\nAprovecho la ocasión para saludarles atentamente.\n\n[Firma]\n[Nombre del interesado]",
+     "translation": "Objet : Réponse à la demande de documents - Réf. 2026-REQ-00718\n\nMadame, Monsieur du Finanzamt Villamuestra :\n\nPar cette lettre, je vous fais parvenir la documentation demandée suite à votre communication. Je joins une copie du contrat de location et les reçus de paiement requis.\n\n[Toute explication supplémentaire que la partie intéressée souhaiterait fournir serait incluse ici, si nécessaire.]\n\nJ'en profite pour vous saluer cordialement.\n\n[Signature]\n[Nom de la partie intéressée]"
+    },
+    "placeholders": [
+     "[Firma]",
+     "[Nombre del interesado]"
+    ],
+    "glossary": [
+     {
+      "term": "deducción",
+      "explanation": "déduction fiscale"
+     },
+     {
+      "term": "justificantes de pago",
+      "explanation": "reçus de paiement"
+     },
+     {
+      "term": "plazo",
+      "explanation": "date limite ou délai"
+     },
+     {
+      "term": "hábiles",
+      "explanation": "jours ouvrables (hors week-ends et jours fériés)"
+     }
+    ],
+    "disclaimer": "Ceci est une explication automatique, pas un conseil juridique. Pour toute question juridique, adressez-vous à un avocat ou à un service de conseil local. Le texte a été traduit automatiquement : seule la lettre originale fait foi."
+   },
+   "pt": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "pt",
+     "page_count": 1,
+     "latency_s": 50.9,
+     "input_tokens": 2549,
+     "output_tokens": 503,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "Spanish",
+     "country": "Spain",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Agencia de Impuestos de Villamuestra",
+     "category": "finanzamt",
+     "letter_type": "Solicitação de documentação",
+     "reference_number": "2026-REQ-00718"
+    },
+    "summary": "O Finanzamt analisou a declaração de imposto de renda de 2026 do destinatário e precisa verificar um desconto de aluguel de 1.240,00 euros. Eles solicitam uma cópia do contrato de aluguel e dos comprovantes de pagamento dentro de 10 dias úteis após o recebimento desta carta. Se a documentação não for recebida, o desconto não será aceito.",
+    "action_items": [
+     {
+      "text": "Envie uma cópia do contrato de aluguel e dos comprovantes de pagamento ao Finanzamt dentro de 10 dias úteis após o recebimento desta carta (prazo: 10 dias úteis a partir da data de recebimento)."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Data da carta",
+      "date": "2027-03-08",
+      "source_quote": "Villamuestra, 8 de marzo de 2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Prazo para envio da documentação",
+      "date": null,
+      "source_quote": "en un plazo de 10 días hábiles a partir del día siguiente a la recepción de esta carta",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "A não apresentação da documentação no período de 10 dias resultará na não aceitação do desconto, o que pode afetar a declaração de imposto de renda do destinatário."
+    },
+    "money": [
+     {
+      "amount": "1240.0",
+      "currency": "EUR",
+      "purpose": "desconto de aluguel",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "deducción por alquiler de 1.240,00 euros"
+     }
+    ],
+    "reply": {
+     "german_text": "Asunto: Respuesta a solicitud de documentación - Ref. 2026-REQ-00718\n\nEstimados señores de la Agencia de Impuestos de Villamuestra:\n\nPor medio de la presente, hago llegar la documentación solicitada en su comunicación. Adjunto copia del contrato de alquiler y los recibos de pago requeridos.\n\n[Aquí se incluiría cualquier explicación adicional que el interesado desee aportar, si fuera necesario.]\n\nAprovecho la ocasión para saludarles atentamente.\n\n[Firma]\n[Nombre del interesado]",
+     "translation": "Assunto: Resposta à solicitação de documentos - Ref. 2026-REQ-00718\n\nPrezados Senhores da Finanzamt de Villamuestra:\n\nPor meio desta carta, estou enviando a documentação solicitada em sua comunicação. Anexo uma cópia do contrato de aluguel e os comprovantes de pagamento necessários.\n\n[Qualquer explicação adicional que a parte interessada desejar fornecer seria incluída aqui, se necessário.]\n\nAproveito para cumprimentá-los cordialmente.\n\n[Assinatura]\n[Nome da parte interessada]"
+    },
+    "placeholders": [
+     "[Firma]",
+     "[Nombre del interesado]"
+    ],
+    "glossary": [
+     {
+      "term": "deducción",
+      "explanation": "dedução fiscal"
+     },
+     {
+      "term": "justificantes de pago",
+      "explanation": "comprovantes de pagamento"
+     },
+     {
+      "term": "plazo",
+      "explanation": "prazo ou limite de tempo"
+     },
+     {
+      "term": "hábiles",
+      "explanation": "dias úteis (excluindo fins de semana e feriados)"
+     }
+    ],
+    "disclaimer": "Esta é uma explicação automática, não é aconselhamento jurídico. Para questões legais, consulte um advogado ou um serviço de apoio local. O texto foi traduzido automaticamente: o que vale é a carta original."
+   },
+   "tr": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "tr",
+     "page_count": 1,
+     "latency_s": 52.9,
+     "input_tokens": 2549,
+     "output_tokens": 503,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "Spanish",
+     "country": "Spain",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Agencia de Impuestos de Villamuestra",
+     "category": "finanzamt",
+     "letter_type": "Belge Talebi",
+     "reference_number": "2026-REQ-00718"
+    },
+    "summary": "Finanzamt, alıcının 2026 vergi beyanını incelemiş ve 1,240.00 euro kira indirimi doğrulanması gerekmektedir. Bu mektubu aldıktan sonra 10 iş günü içinde kira sözleşmesinin ve ödeme makbuzlarının bir kopyasını talep etmektedirler. Belge alınmazsa, indirim kabul edilmeyecektir.",
+    "action_items": [
+     {
+      "text": "Kira sözleşmesinin ve ödeme makbuzlarının bir kopyasını bu mektubu aldıktan sonra 10 iş günü içinde Finanzamt'a gönderin (son tarih: teslim tarihinden itibaren 10 iş günü)."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "Mektup Tarihi",
+      "date": "2027-03-08",
+      "source_quote": "Villamuestra, 8 de marzo de 2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "Belge Gönderme Son Tarihi",
+      "date": null,
+      "source_quote": "en un plazo de 10 días hábiles a partir del día siguiente a la recepción de esta carta",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "10 günlük süre içinde belge sağlanmaması, indirimin kabul edilmemesine neden olacak ve bu da alıcının vergi beyanını etkileyebilir."
+    },
+    "money": [
+     {
+      "amount": "1240.0",
+      "currency": "EUR",
+      "purpose": "kira indirimi",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "deducción por alquiler de 1.240,00 euros"
+     }
+    ],
+    "reply": {
+     "german_text": "Asunto: Respuesta a solicitud de documentación - Ref. 2026-REQ-00718\n\nEstimados señores de la Agencia de Impuestos de Villamuestra:\n\nPor medio de la presente, hago llegar la documentación solicitada en su comunicación. Adjunto copia del contrato de alquiler y los recibos de pago requeridos.\n\n[Aquí se incluiría cualquier explicación adicional que el interesado desee aportar, si fuera necesario.]\n\nAprovecho la ocasión para saludarles atentamente.\n\n[Firma]\n[Nombre del interesado]",
+     "translation": "Konu: Belge talebine yanıt - Ref. 2026-REQ-00718\n\nSayın Villamuestra Finanzamt Yetkilileri:\n\nBu mektupla, sizin yazınızdan istenen belgeleri gönderiyorum. Kira sözleşmesinin ve gerekli ödeme makbuzlarının bir kopyasını ekte sunuyorum.\n\n[İlgili tarafın eklemek istediği herhangi bir açıklama, gerekiyorsa buraya eklenecektir.]\n\nBu vesileyle size iyi dileklerimi sunarım.\n\n[İmza]\n[İlgili Tarafın Adı]"
+    },
+    "placeholders": [
+     "[Firma]",
+     "[Nombre del interesado]"
+    ],
+    "glossary": [
+     {
+      "term": "deducción",
+      "explanation": "vergi indirimi"
+     },
+     {
+      "term": "justificantes de pago",
+      "explanation": "ödeme makbuzları"
+     },
+     {
+      "term": "plazo",
+      "explanation": "son tarih veya süre sınırı"
+     },
+     {
+      "term": "hábiles",
+      "explanation": "iş günü (hafta sonları ve tatiller hariç)"
+     }
+    ],
+    "disclaimer": "Bu otomatik bir açıklamadır, hukuki danışmanlık değildir. Hukuki sorular için bir avukata veya yerel bir danışma merkezine başvurun. Metin otomatik olarak çevrilmiştir: geçerli olan orijinal mektuptur."
+   },
+   "ar": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "ar",
+     "page_count": 1,
+     "latency_s": 52.3,
+     "input_tokens": 2549,
+     "output_tokens": 503,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "Spanish",
+     "country": "Spain",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Agencia de Impuestos de Villamuestra",
+     "category": "finanzamt",
+     "letter_type": "طلب وثائق",
+     "reference_number": "2026-REQ-00718"
+    },
+    "summary": "لقد قام مكتب الضرائب بمراجعة الإقرار الضريبي الخاص بكم لعام 2026 ويحتاج إلى التحقق من خصم إيجار قدره 1,240.00 يورو. يطلبون نسخة من عقد الإيجار وإيصالات الدفع في غضون 10 أيام عمل من استلام هذه الرسالة. إذا لم يتم استلام الوثائق، فلن يتم قبول الخصم.",
+    "action_items": [
+     {
+      "text": "أرسلوا نسخة من عقد الإيجار وإيصالات الدفع إلى مكتب الضرائب في غضون 10 أيام عمل من استلام هذه الرسالة (الموعد النهائي: 10 أيام عمل من تاريخ الاستلام)."
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "تاريخ الرسالة",
+      "date": "2027-03-08",
+      "source_quote": "Villamuestra, 8 de marzo de 2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "الموعد النهائي لإرسال الوثائق",
+      "date": null,
+      "source_quote": "en un plazo de 10 días hábiles a partir del día siguiente a la recepción de esta carta",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "سيؤدي عدم تقديم الوثائق خلال فترة الـ 10 أيام إلى عدم قبول الخصم، مما قد يؤثر على الإقرار الضريبي الخاص بكم."
+    },
+    "money": [
+     {
+      "amount": "1240.0",
+      "currency": "EUR",
+      "purpose": "خصم الإيجار",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "deducción por alquiler de 1.240,00 euros"
+     }
+    ],
+    "reply": {
+     "german_text": "Asunto: Respuesta a solicitud de documentación - Ref. 2026-REQ-00718\n\nEstimados señores de la Agencia de Impuestos de Villamuestra:\n\nPor medio de la presente, hago llegar la documentación solicitada en su comunicación. Adjunto copia del contrato de alquiler y los recibos de pago requeridos.\n\n[Aquí se incluiría cualquier explicación adicional que el interesado desee aportar, si fuera necesario.]\n\nAprovecho la ocasión para saludarles atentamente.\n\n[Firma]\n[Nombre del interesado]",
+     "translation": "الموضوع: الرد على طلب الوثائق - المرجع 2026-REQ-00718\n\nDear Sirs of the Villamuestra Tax Agency:\n\nمن خلال هذه الرسالة، أرسل الوثائق المطلوبة من مراسلتكم. أرفق نسخة من عقد الإيجار وإيصالات الدفع المطلوبة.\n\n[أي شرح إضافي يرغب الطرف المعني في تقديمه سيتم إدراجه هنا، إذا لزم الأمر.]\n\nأغتنم هذه الفرصة لتحية سيادتكم بود.\n\n[التوقيع]\n[اسم الطرف المعني]"
+    },
+    "placeholders": [
+     "[Firma]",
+     "[Nombre del interesado]"
+    ],
+    "glossary": [
+     {
+      "term": "deducción",
+      "explanation": "الخصم الضريبي"
+     },
+     {
+      "term": "justificantes de pago",
+      "explanation": "إيصالات الدفع"
+     },
+     {
+      "term": "plazo",
+      "explanation": "الموعد النهائي أو الحد الزمني"
+     },
+     {
+      "term": "hábiles",
+      "explanation": "أيام العمل (باستثناء عطلات نهاية الأسبوع والعطلات)"
+     }
+    ],
+    "disclaimer": "هذا شرح آلي وليس استشارة قانونية. للأسئلة القانونية راجع محاميًا أو مركز استشارات محليًا. تُرجم النص آليًا: المرجع هو الرسالة الأصلية."
+   },
+   "hi": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "hi",
+     "page_count": 1,
+     "latency_s": 54.4,
+     "input_tokens": 2549,
+     "output_tokens": 503,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "Spanish",
+     "country": "Spain",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Agencia de Impuestos de Villamuestra",
+     "category": "finanzamt",
+     "letter_type": "दस्तावेज़ के लिए अनुरोध",
+     "reference_number": "2026-REQ-00718"
+    },
+    "summary": "टैक्स ऑफिस ने प्राप्तकर्ता के 2026 टैक्स डिक्लेरेशन की समीक्षा की है और 1,240.00 यूरो के किराए के कटौती को सत्यापित करने की आवश्यकता है। वे इस पत्र प्राप्त होने के 10 व्यावसायिक दिनों के भीतर किराये के अनुबंध और भुगतान रसीदों की एक प्रति मांगते हैं। यदि दस्तावेज़ प्राप्त नहीं होते हैं, तो कटौती स्वीकार नहीं की जाएगी।",
+    "action_items": [
+     {
+      "text": "इस पत्र प्राप्त होने के 10 व्यावसायिक दिनों के भीतर (अंतिम तिथि: प्राप्ति की तारीख से 10 व्यावसायिक दिन) किराये के अनुबंध और भुगतान रसीदों की एक प्रति टैक्स ऑफिस को भेजें।"
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "पत्र की तारीख",
+      "date": "2027-03-08",
+      "source_quote": "Villamuestra, 8 de marzo de 2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "दस्तावेज़ भेजने की अंतिम तिथि",
+      "date": null,
+      "source_quote": "en un plazo de 10 días hábiles a partir del día siguiente a la recepción de esta carta",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "10 दिनों की अवधि के भीतर दस्तावेज़ प्रदान करने में विफलता के परिणामस्वरूप कटौती स्वीकार नहीं की जाएगी, जिससे प्राप्तकर्ता के टैक्स रिटर्न पर असर पड़ सकता है।"
+    },
+    "money": [
+     {
+      "amount": "1240.0",
+      "currency": "EUR",
+      "purpose": "किराए की कटौती",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "deducción por alquiler de 1.240,00 euros"
+     }
+    ],
+    "reply": {
+     "german_text": "Asunto: Respuesta a solicitud de documentación - Ref. 2026-REQ-00718\n\nEstimados señores de la Agencia de Impuestos de Villamuestra:\n\nPor medio de la presente, hago llegar la documentación solicitada en su comunicación. Adjunto copia del contrato de alquiler y los recibos de pago requeridos.\n\n[Aquí se incluiría cualquier explicación adicional que el interesado desee aportar, si fuera necesario.]\n\nAprovecho la ocasión para saludarles atentamente.\n\n[Firma]\n[Nombre del interesado]",
+     "translation": "विषय: दस्तावेज़ अनुरोध का उत्तर - Ref. 2026-REQ-00718\n\nVillamuestra Tax Agency के महोदय:\n\nइस पत्र के माध्यम से, मैं आपके संचार से अनुरोधित दस्तावेज़ भेज रहा/रही हूँ। मैं किराये के अनुबंध और आवश्यक भुगतान रसीदों की एक प्रति संलग्न कर रहा/रही हूँ।\n\n[यदि इच्छुक पक्ष कोई अतिरिक्त स्पष्टीकरण देना चाहता है तो वह यहाँ शामिल किया जाएगा, यदि आवश्यक हो।]\n\nमैं आपको सादर नमस्कार करने का यह अवसर लेता/लेती हूँ।\n\n[हस्ताक्षर]\n[इच्छुक पक्ष का नाम]"
+    },
+    "placeholders": [
+     "[Firma]",
+     "[Nombre del interesado]"
+    ],
+    "glossary": [
+     {
+      "term": "deducción",
+      "explanation": "टैक्स कटौती"
+     },
+     {
+      "term": "justificantes de pago",
+      "explanation": "भुगतान रसीदें"
+     },
+     {
+      "term": "plazo",
+      "explanation": "अंतिम तिथि या समय सीमा"
+     },
+     {
+      "term": "hábiles",
+      "explanation": "कार्य दिवस (सप्ताहांत और छुट्टियों को छोड़कर)"
+     }
+    ],
+    "disclaimer": "यह एक स्वचालित व्याख्या है, कानूनी सलाह नहीं। कानूनी सवालों के लिए किसी वकील या स्थानीय सलाह केंद्र से संपर्क करें। पाठ का अनुवाद अपने आप हुआ है: मूल पत्र ही मान्य है।"
+   },
+   "zh": {
+    "meta": {
+     "app": "BriefKlar",
+     "prompt_version": "analyze_world.v1",
+     "model": "qwen3-vl:8b-instruct",
+     "target_language": "zh",
+     "page_count": 1,
+     "latency_s": 53.3,
+     "input_tokens": 2549,
+     "output_tokens": 503,
+     "dropped_dates": 0,
+     "dropped_amounts": 0,
+     "letter_language": "Spanish",
+     "country": "Spain",
+     "injection_warning": false
+    },
+    "sender": {
+     "name": "Agencia de Impuestos de Villamuestra",
+     "category": "finanzamt",
+     "letter_type": "文件请求",
+     "reference_number": "2026-REQ-00718"
+    },
+    "summary": "税务局已经审核了您2026年的纳税申报表，需要核实1,240.00欧元的租金扣除额。请您在收到本信后的10个工作日内提供一份租赁合同和付款收据。如果未收到相关文件，该扣除额将不予接受。",
+    "action_items": [
+     {
+      "text": "请您在收到本信后的10个工作日内（截止日期：收到之日起10个工作日）将租赁合同和付款收据的副本发送给税务局。"
+     }
+    ],
+    "dates": [
+     {
+      "kind": "letter_date",
+      "label": "信函日期",
+      "date": "2027-03-08",
+      "source_quote": "Villamuestra, 8 de marzo de 2027",
+      "is_estimate": false,
+      "calculation": null
+     },
+     {
+      "kind": "due_date",
+      "label": "提交文件的截止日期",
+      "date": null,
+      "source_quote": "en un plazo de 10 días hábiles a partir del día siguiente a la recepción de esta carta",
+      "is_estimate": false,
+      "calculation": null
+     }
+    ],
+    "urgency": {
+     "level": "medium",
+     "reason": "如果在 10 天内未能提供文件，将导致该扣除额不被接受，这可能会影响收件人的纳税申报表。"
+    },
+    "money": [
+     {
+      "amount": "1240.0",
+      "currency": "EUR",
+      "purpose": "租金扣除额",
+      "iban": null,
+      "payment_reference": null,
+      "source_quote": "deducción por alquiler de 1.240,00 euros"
+     }
+    ],
+    "reply": {
+     "german_text": "Asunto: Respuesta a solicitud de documentación - Ref. 2026-REQ-00718\n\nEstimados señores de la Agencia de Impuestos de Villamuestra:\n\nPor medio de la presente, hago llegar la documentación solicitada en su comunicación. Adjunto copia del contrato de alquiler y los recibos de pago requeridos.\n\n[Aquí se incluiría cualquier explicación adicional que el interesado desee aportar, si fuera necesario.]\n\nAprovecho la ocasión para saludarles atentamente.\n\n[Firma]\n[Nombre del interesado]",
+     "translation": "主题：回复文件请求 - 参考编号 2026-REQ-00718\n\n尊敬的 Villamuestra 税务局各位：\n\n我通过本信函发送了您所要求的文件。我附上了租赁合同和所需的付款收据副本。\n\n[如果感兴趣的当事人有任何额外的解释，将在此处包含，如有必要。]\n\n借此机会向您致以诚挚的问候。\n\n[签名]\n[感兴趣的当事人姓名]"
+    },
+    "placeholders": [
+     "[Firma]",
+     "[Nombre del interesado]"
+    ],
+    "glossary": [
+     {
+      "term": "deducción",
+      "explanation": "税收减免"
+     },
+     {
+      "term": "justificantes de pago",
+      "explanation": "付款收据"
+     },
+     {
+      "term": "plazo",
+      "explanation": "截止日期或时间限制"
+     },
+     {
+      "term": "hábiles",
+      "explanation": "工作日（不包括周末和节假日）"
+     }
+    ],
+    "disclaimer": "这是自动生成的说明，不是法律意见。如有法律问题，请咨询律师或当地的咨询机构。文本为自动翻译，以原信为准。"
    }
   }
  }

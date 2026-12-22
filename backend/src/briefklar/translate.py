@@ -25,6 +25,11 @@ _NUMBER_WORDS = {
 _MONTHS = "january february march april may june july august september october november december"
 # "April" may become "04" in the translation.
 _NUMBER_WORDS |= {month: str(i) for i, month in enumerate(_MONTHS.split(), start=1)}
+# Seen in practice: a Spanish tax office became "el Finanzamt".
+_GERMAN_TERMS = re.compile(
+    r"finanzamt|ausländerbehörde|bürgeramt|krankenkasse|jobcenter|widerspruch|bescheid",
+    re.IGNORECASE,
+)
 MIN_CHECKED_LENGTH = 25  # shorter texts may be a name that stays in Latin letters
 
 
@@ -40,6 +45,9 @@ def is_faithful(source: str, translation: str, script: str | None) -> bool:
     if len(source) >= MIN_CHECKED_LENGTH and not _in_target_language(translation, script):
         return False
     if _REPEATED_WORD.search(translation):
+        return False
+    terms = {term.lower() for term in _GERMAN_TERMS.findall(translation)}
+    if not terms <= {term.lower() for term in _GERMAN_TERMS.findall(source)}:
         return False
     if script:
         foreign = set(_LETTERS.findall(re.sub(script, " ", translation.lower())))
