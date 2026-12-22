@@ -132,6 +132,8 @@ export interface components {
             lang: string;
             /** @default quality */
             mode: components["schemas"]["Mode"];
+            /** @default de */
+            origin: components["schemas"]["Origin"];
         };
         /**
          * CheckedDate
@@ -275,6 +277,17 @@ export interface components {
              */
             dropped_amounts: number;
             /**
+             * Letter Language
+             * @description In English. Not German: read without German rules
+             * @default German
+             */
+            letter_language: string;
+            /**
+             * Country
+             * @default Germany
+             */
+            country: string;
+            /**
              * Injection Warning
              * @description The letter contains text addressed to AI systems
              * @default false
@@ -314,6 +327,12 @@ export interface components {
              */
             source_quote: string;
         };
+        /**
+         * Origin
+         * @description Where the letter comes from. German letters get German rules (posting time, objections).
+         * @enum {string}
+         */
+        Origin: "de" | "world";
         /** ReplyDraft */
         ReplyDraft: {
             /**

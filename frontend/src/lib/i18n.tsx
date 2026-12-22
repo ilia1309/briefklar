@@ -40,12 +40,15 @@ function subscribe(notify: () => void) {
   return () => listeners.delete(notify);
 }
 
+export const htmlLang = (lang: Lang) => LANGUAGES.find((l) => l.code === lang)!.html;
+
 const LangContext = createContext<Lang>("en");
 
 export function LangProvider({ children }: { children: ReactNode }) {
   const lang = useSyncExternalStore(subscribe, read, () => "en" as Lang);
   useEffect(() => {
-    document.documentElement.lang = LANGUAGES.find((l) => l.code === lang)!.html;
+    document.documentElement.lang = htmlLang(lang);
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }, [lang]);
   return <LangContext value={lang}>{children}</LangContext>;
 }

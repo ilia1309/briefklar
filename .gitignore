@@ -32,6 +32,8 @@ next-env.d.ts
 *.HEIC
 !evals/letters/**
 !evals/letters_holdout/**
+!evals/letters_world/**
+!evals/letters_world_holdout/**
 !frontend/public/**
 !docs/screenshots/**
 

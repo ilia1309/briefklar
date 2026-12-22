@@ -18,7 +18,7 @@ from slowapi import Limiter
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
-from briefklar.analyze import analyze_letter
+from briefklar.analyze import Origin, analyze_letter
 from briefklar.config import APP_NAME, SUPPORTED_LANGUAGES, Settings, get_settings
 from briefklar.export import ReplyExport, to_docx, to_pdf
 from briefklar.ingest import IngestError, load_letter
@@ -173,6 +173,7 @@ async def analyze(
     llm_for: Annotated[Callable[[Mode], LLMBackend], Depends(get_llm_factory)],
     lang: Annotated[str, Form()] = "en",
     mode: Annotated[Mode, Form()] = Mode.QUALITY,
+    origin: Annotated[Origin, Form()] = Origin.GERMANY,
 ) -> LetterAnalysis:
     if lang not in SUPPORTED_LANGUAGES:
         raise ApiError(
@@ -195,7 +196,7 @@ async def analyze(
     except IngestError as exc:
         raise ApiError(400, "invalid_file", str(exc)) from exc
 
-    result = await _run_model(settings, analyze_letter, letter, lang, llm_for(mode))
+    result = await _run_model(settings, analyze_letter, letter, lang, llm_for(mode), None, origin)
 
     meta = result.meta
     log.info(
@@ -203,6 +204,7 @@ async def analyze(
         model=meta.model,
         pages=meta.page_count,
         lang=lang,
+        origin=origin,
         latency_s=meta.latency_s,
         input_tokens=meta.input_tokens,
         output_tokens=meta.output_tokens,

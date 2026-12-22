@@ -1,0 +1,30 @@
+{
+  "category": "debt_collector",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-10-04"
+    },
+    {
+      "kind": "due_date",
+      "date": "2027-10-11"
+    }
+  ],
+  "relative": false,
+  "amounts": [
+    "247.80"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "pay"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Sample Credit Recovery Ltd.\n\nMr. P. Nowak                                                       Date: 04/10/2027\n9 Harbour View                                                     Our ref: SCR 55-901\n\nDear Mr. Nowak,\n\nOur client Demo Mobile has asked us to collect an unpaid bill of €212.80. Our fee is €35.00.\n\nPlease pay €247.80 by 11/10/2027, or write to us if you dispute this debt.\n\nYours sincerely,\nCollections Team",
+  "language": "English",
+  "ambiguous": [
+    "2027-10-04",
+    "2027-10-11"
+  ]
+}

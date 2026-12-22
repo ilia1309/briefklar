@@ -8,6 +8,7 @@ export type DraftResult = Schemas["DraftResult"];
 export type ReplyExport = Schemas["ReplyExport"];
 export type Language = Schemas["LanguageOut"];
 export type Mode = "quality" | "fast";
+export type Origin = "de" | "world";
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -40,11 +41,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const getLanguages = () => request<Language[]>("/languages");
 export const getTemplates = () => request<Template[]>("/templates");
 
-export function analyzeLetter(files: File[], lang: string, mode: Mode): Promise<LetterAnalysis> {
+export function analyzeLetter(files: File[], lang: string, mode: Mode, origin: Origin): Promise<LetterAnalysis> {
   const form = new FormData();
   files.forEach((file) => form.append("files", file));
   form.append("lang", lang);
   form.append("mode", mode);
+  form.append("origin", origin);
   return request("/analyze", { method: "POST", body: form });
 }
 

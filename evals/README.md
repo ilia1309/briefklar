@@ -1,6 +1,6 @@
 # Evals
 
-Measures how well a model + prompt version reads German letters. Everything is synthetic:
+Measures how well a model + prompt version reads letters from Germany and from other countries. Everything is synthetic:
 fake names, addresses, Aktenzeichen and IBANs. No real letters.
 
 ## Files
@@ -14,7 +14,9 @@ fake names, addresses, Aktenzeichen and IBANs. No real letters.
   `runs/` (git-ignored); `--record` appends a summary row to `results.md`.
 - `letters_holdout/`: 8 more letters (`holdout_spec.py`), written after the rules and prompts were fixed. They are only
   for a final check and must not be used for tuning.
-- `make_demo.py`: builds the frontend demo data: every sample letter in all five languages.
+- `world_spec.py`: letters from other countries, `letters_world/` for practice (8) and `letters_world_holdout/` for
+  one final check (5). Run them with `--set world` and `--set world-holdout`.
+- `make_demo.py`: builds the frontend demo data: every sample letter in all twelve languages.
 
 ## Metrics
 

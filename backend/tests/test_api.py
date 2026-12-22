@@ -43,7 +43,7 @@ def test_health(client):
 
 def test_languages_for_the_picker(client):
     codes = [lang["code"] for lang in client.get("/languages").json()]
-    assert codes == ["en", "de-simple", "ka", "ru", "uk"]
+    assert codes == ["en", "de-simple", "ka", "ru", "uk", "es", "fr", "pt", "tr", "ar", "hi", "zh"]
 
 
 def test_analyze_photo(client, fake):
@@ -66,7 +66,7 @@ def test_fast_mode_is_passed_to_backend_factory(client):
     ("files", "form", "status", "code"),
     [
         ([("a.txt", b"hello", "text/plain")], {}, 400, "invalid_file"),
-        ([("a.jpg", make_image(), "image/jpeg")], {"lang": "fr"}, 422, "unsupported_language"),
+        ([("a.jpg", make_image(), "image/jpeg")], {"lang": "xx"}, 422, "unsupported_language"),
         ([("a.jpg", make_image(), "image/jpeg")], {"mode": "turbo"}, 422, "invalid_request"),
         (
             [("big.jpg", b"\xff\xd8\xff" + b"0" * 1_100_000, "image/jpeg")],

@@ -97,9 +97,11 @@ class MoneyItem(BaseModel):
 
 
 def _plain_number(value: str) -> str:
-    """Models often copy amounts as printed: '1.234,56 €' -> '1234.56'."""
-    cleaned = re.sub(r"€|euro?|\s", "", value, flags=re.IGNORECASE)
-    if "," in cleaned:
+    """Models often copy amounts as printed: '1.234,56 €' or '$1,234.56' -> '1234.56'."""
+    cleaned = re.sub(r"[^\d.,-]|(?<!\d)[.,]|[.,](?!\d)", "", value)
+    if re.fullmatch(r"-?\d{1,3}(,\d{2,3})*,\d{3}\.\d+", cleaned):
+        cleaned = cleaned.replace(",", "")
+    elif "," in cleaned:
         cleaned = cleaned.replace(".", "").replace(",", ".")
     return cleaned
 
@@ -168,6 +170,13 @@ class LetterExtraction(BaseModel):
         return amounts
 
 
+class WorldExtraction(LetterExtraction):
+    """A letter from any country. The two extra fields come first: they help the model decide."""
+
+    letter_language: str = Field(description="Language of the letter, in English")
+    country: str = Field(description="Country of the sender, in English")
+
+
 class CheckedDate(BaseModel):
     """A date after code-side verification."""
 
@@ -190,6 +199,10 @@ class Meta(BaseModel):
     output_tokens: int
     dropped_dates: int = Field(description="Dates the model reported that failed verification")
     dropped_amounts: int = Field(default=0, description="Amounts not found in the letter text")
+    letter_language: str = Field(
+        default="German", description="In English. Not German: read without German rules"
+    )
+    country: str = "Germany"
     injection_warning: bool = Field(
         default=False, description="The letter contains text addressed to AI systems"
     )

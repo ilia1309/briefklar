@@ -1,7 +1,8 @@
 import type { Lang } from "./messages";
 
+// Languages without an entry show the English text.
 // Translations of the template texts in backend/src/briefklar/templates.py, keyed by the English text.
-export const TEMPLATE_TEXTS: Record<string, Record<Exclude<Lang, "en">, string>> = {
+export const TEMPLATE_TEXTS: Record<string, Partial<Record<Lang, string>>> = {
   "Objection (Widerspruch / Einspruch)": {
     "de-simple": "Widerspruch oder Einspruch",
     ka: "გასაჩივრება (Widerspruch / Einspruch)",

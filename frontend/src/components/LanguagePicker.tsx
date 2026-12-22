@@ -1,6 +1,6 @@
 "use client";
 
-import type { Mode } from "@/lib/api";
+import type { Mode, Origin } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { LANGUAGES, type Lang } from "@/lib/messages";
 import { inputClass } from "./ui";
@@ -28,6 +28,23 @@ export function LanguagePicker({ label }: { label?: string }) {
       {label}
       {select}
     </label>
+  );
+}
+
+export function OriginPicker({ value, onChange }: { value: Origin; onChange: (o: Origin) => void }) {
+  const { t } = useI18n();
+  return (
+    <fieldset className="text-sm">
+      <legend className="font-medium">{t("origin")}</legend>
+      <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+        {(["de", "world"] as const).map((origin) => (
+          <label key={origin} className="flex items-center gap-1.5">
+            <input type="radio" name="origin" checked={value === origin} onChange={() => onChange(origin)} />
+            {origin === "de" ? t("originDe") : t("originWorld")}
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 

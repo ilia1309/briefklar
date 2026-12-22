@@ -13,5 +13,7 @@ def test_settings_read_from_environment(monkeypatch: pytest.MonkeyPatch) -> None
     assert settings.model_name == "some-model:1b"
 
 
-def test_mvp_languages_are_supported() -> None:
-    assert set(SUPPORTED_LANGUAGES) == {"en", "de-simple", "ka", "ru", "uk"}
+def test_supported_languages() -> None:
+    assert " ".join(SUPPORTED_LANGUAGES) == "en de-simple ka ru uk es fr pt tr ar hi zh"
+    # The two languages the vision model writes itself; all others are translated.
+    assert [k for k, v in SUPPORTED_LANGUAGES.items() if not v.translated] == ["en", "de-simple"]

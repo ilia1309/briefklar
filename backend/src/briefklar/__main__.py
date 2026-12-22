@@ -8,13 +8,13 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
-from briefklar.analyze import analyze_letter
+from briefklar.analyze import Origin, analyze_letter
 from briefklar.config import APP_NAME, SUPPORTED_LANGUAGES, get_settings
 from briefklar.ingest import IngestError, load_letter
 from briefklar.llm import LLMError, OllamaBackend
 from briefklar.models import LetterAnalysis
 
-app = typer.Typer(help=f"{APP_NAME}: understand German official letters.", no_args_is_help=True)
+app = typer.Typer(help=f"{APP_NAME}: understand official letters.", no_args_is_help=True)
 console = Console()
 
 
@@ -27,6 +27,9 @@ def main() -> None:
 def analyze(
     paths: Annotated[list[Path], typer.Argument(help="One PDF, or one photo per page.")],
     lang: Annotated[str, typer.Option(help=f"One of: {', '.join(SUPPORTED_LANGUAGES)}")] = "en",
+    origin: Annotated[
+        Origin, typer.Option(help="de = German letter, world = any other country.")
+    ] = Origin.GERMANY,
     model: Annotated[str | None, typer.Option(help="Ollama model (default from config).")] = None,
     as_json: Annotated[bool, typer.Option("--json", help="Print raw JSON.")] = False,
 ) -> None:
@@ -41,7 +44,7 @@ def analyze(
         letter = load_letter([p.read_bytes() for p in paths], max_pages=settings.max_pages)
         llm = OllamaBackend.from_settings(settings, model)
         with console.status("Reading the letter (local models can take a minute)..."):
-            result = analyze_letter(letter, lang, llm)
+            result = analyze_letter(letter, lang, llm, origin=origin)
     except (IngestError, LLMError, OSError) as exc:
         console.print(f"[red]Error:[/red] {exc}")
         raise typer.Exit(code=1) from exc
@@ -103,7 +106,11 @@ def print_analysis(result: LetterAnalysis) -> None:
 
     if result.reply:
         console.print(
-            Panel(result.reply.german_text, title="Draft reply (German)", title_align="left")
+            Panel(
+                result.reply.german_text,
+                title=f"Draft reply ({result.meta.letter_language})",
+                title_align="left",
+            )
         )
         console.print(Panel(result.reply.translation, title="Translation", title_align="left"))
         if result.placeholders:

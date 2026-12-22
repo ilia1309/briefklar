@@ -1,0 +1,25 @@
+{
+  "category": "buergeramt",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-08-17"
+    }
+  ],
+  "relative": true,
+  "amounts": [
+    "325.00"
+  ],
+  "reply_needed": true,
+  "actions": [
+    [
+      "contract",
+      "rental",
+      "lease"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Gemeente Voorbeeldstad\nAfdeling Burgerzaken\n\nMevrouw S. Yilmaz                                  Voorbeeldstad, 17 augustus 2027\nModelstraat 41                                     Kenmerk: BZ/2027/5512\n\nOnderwerp: controle van uw adres\n\nGeachte mevrouw Yilmaz,\n\nWij twijfelen of u nog woont op het adres waar u staat ingeschreven.\n\nStuur ons binnen 4 weken na de datum van deze brief een kopie van uw huurcontract. Als wij\nniets ontvangen, kunnen wij u uitschrijven. U riskeert dan ook een boete van 325 euro.\n\nMet vriendelijke groet,\nAfdeling Burgerzaken",
+  "language": "Dutch",
+  "ambiguous": []
+}

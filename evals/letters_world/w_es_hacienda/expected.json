@@ -1,0 +1,25 @@
+{
+  "category": "finanzamt",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-03-08"
+    }
+  ],
+  "relative": false,
+  "amounts": [
+    "1240.00"
+  ],
+  "reply_needed": true,
+  "actions": [
+    [
+      "contract",
+      "receipt",
+      "proof"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Agencia de Impuestos de Villamuestra\nOficina de Gestión\n\nSra. Lucía Prado                                    Villamuestra, 8 de marzo de 2027\nCalle Ejemplo 5                                     Referencia: 2026-REQ-00718\n\nRequerimiento de documentación\n\nEstimada señora Prado:\n\nHemos revisado su declaración del año 2026 y necesitamos comprobar la deducción por\nalquiler de 1.240,00 euros.\n\nLe pedimos que nos envíe una copia del contrato de alquiler y los justificantes de pago\nen un plazo de 10 días hábiles a partir del día siguiente a la recepción de esta carta.\n\nSi no recibimos la documentación, no podremos aceptar la deducción.\n\nAtentamente,\nLa jefa de la oficina",
+  "language": "Spanish",
+  "ambiguous": []
+}

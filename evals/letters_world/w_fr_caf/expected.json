@@ -1,0 +1,29 @@
+{
+  "category": "jobcenter",
+  "dates": [
+    {
+      "kind": "letter_date",
+      "date": "2027-02-02"
+    },
+    {
+      "kind": "other",
+      "date": "2026-12-01"
+    }
+  ],
+  "relative": true,
+  "amounts": [
+    "318.40"
+  ],
+  "reply_needed": false,
+  "actions": [
+    [
+      "repay",
+      "pay",
+      "reimburse"
+    ]
+  ],
+  "forbidden_dates": [],
+  "text": "Caisse d'aide au logement de Villexemple\n\nM. Karim Benali                                   Villexemple, le 2 février 2027\n8 rue du Modèle                                   Numéro d'allocataire : 445 120 7\n\nObjet : trop-perçu d'aide au logement\n\nMonsieur,\n\nVous avez repris un emploi le 1er décembre 2026. Vos droits ont donc été recalculés.\nVous avez reçu 318,40 € en trop pour la période de décembre 2026 à janvier 2027.\n\nNous vous remercions de rembourser cette somme dans un délai de 20 jours à compter de la\ndate de cette lettre.\n\nSi vous n'êtes pas d'accord, vous pouvez écrire à la commission de recours dans un délai de\ndeux mois.\n\nVeuillez agréer, Monsieur, nos salutations distinguées.\n\nLe service des prestations",
+  "language": "French",
+  "ambiguous": []
+}

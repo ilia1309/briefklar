@@ -1,12 +1,14 @@
+import { ar, es, fr, hi, pt, tr, zh } from "./messages-more";
+
 // Interface texts. `en` is the source; TypeScript fails the build if a language misses a key.
 const en = {
   navExplain: "Explain a letter",
   navWrite: "Write a letter",
   footer: "Not legal advice. Letters are never stored.",
   uiLanguage: "Language",
-  homeTitle: "Got a letter from a German office?",
+  homeTitle: "Got an official letter you don't understand?",
   homeIntro:
-    "Upload a photo or PDF. You get a plain explanation in your language, a to-do list with the deadlines taken from the letter, and a German reply you can send.",
+    "Upload a photo or PDF. You get a plain explanation in your language, a to-do list with the deadlines taken from the letter, and a reply you can send.",
   writeTitle: "Write a formal letter",
   writeIntro: "Pick a situation, answer a few questions in any language and get a polite German letter.",
   dropHere: "Drop your letter here",
@@ -80,17 +82,23 @@ const en = {
   error_file_too_large: "The file is too large.",
   error_invalid_file: "This file cannot be read. Use a PDF, JPG, PNG or HEIC.",
   error_model_error: "The model could not finish. Please try again.",
+  origin: "The letter is from",
+  originDe: "Germany",
+  originWorld: "Another country",
+  replyWorld: "Draft reply (in the language of the letter)",
+  sample_w_us_tax_notice: "USA: tax balance due",
+  sample_w_es_hacienda: "Spain: tax office asks for documents",
 };
 
 export type MessageKey = keyof typeof en;
-type Messages = Record<MessageKey, string>;
+export type Messages = Record<MessageKey, string>;
 
 const de: Messages = {
   navExplain: "Brief erklären",
   navWrite: "Brief schreiben",
   footer: "Keine Rechtsberatung. Briefe werden nie gespeichert.",
   uiLanguage: "Sprache",
-  homeTitle: "Post vom Amt bekommen?",
+  homeTitle: "Einen Brief vom Amt bekommen, den du nicht verstehst?",
   homeIntro:
     "Lade ein Foto oder ein PDF hoch. Du bekommst eine einfache Erklärung, eine Liste mit Aufgaben und Fristen aus dem Brief und eine Antwort, die du abschicken kannst.",
   writeTitle: "Einen formellen Brief schreiben",
@@ -166,6 +174,12 @@ const de: Messages = {
   error_file_too_large: "Die Datei ist zu groß.",
   error_invalid_file: "Diese Datei kann nicht gelesen werden. Nimm PDF, JPG, PNG oder HEIC.",
   error_model_error: "Das Modell ist nicht fertig geworden. Versuche es noch einmal.",
+  origin: "Der Brief kommt aus",
+  originDe: "Deutschland",
+  originWorld: "einem anderen Land",
+  replyWorld: "Entwurf für die Antwort (in der Sprache des Briefs)",
+  sample_w_us_tax_notice: "USA: Steuern nachzahlen",
+  sample_w_es_hacienda: "Spanien: Das Finanzamt will Unterlagen",
 };
 
 const ka: Messages = {
@@ -173,9 +187,9 @@ const ka: Messages = {
   navWrite: "წერილის დაწერა",
   footer: "ეს არ არის იურიდიული კონსულტაცია. წერილები არ ინახება.",
   uiLanguage: "ენა",
-  homeTitle: "გერმანული უწყებიდან წერილი მიიღე?",
+  homeTitle: "მიიღე ოფიციალური წერილი, რომელიც არ გესმის?",
   homeIntro:
-    "ატვირთე ფოტო ან PDF. მიიღებ მარტივ ახსნას შენს ენაზე, გასაკეთებელი საქმეების სიას წერილში მითითებული ვადებით და გერმანულ პასუხს, რომლის გაგზავნასაც შეძლებ.",
+    "ატვირთე ფოტო ან PDF. მიიღებ მარტივ ახსნას შენს ენაზე, საქმეების სიას წერილში მითითებული ვადებით და პასუხს, რომლის გაგზავნაც შეგიძლია.",
   writeTitle: "ოფიციალური წერილის დაწერა",
   writeIntro: "აირჩიე სიტუაცია, უპასუხე რამდენიმე კითხვას ნებისმიერ ენაზე და მიიღე თავაზიანი გერმანული წერილი.",
   dropHere: "ჩააგდე წერილი აქ",
@@ -249,6 +263,12 @@ const ka: Messages = {
   error_file_too_large: "ფაილი ძალიან დიდია.",
   error_invalid_file: "ფაილი ვერ იკითხება. გამოიყენე PDF, JPG, PNG ან HEIC.",
   error_model_error: "მოდელმა ვერ დაასრულა. სცადე თავიდან.",
+  origin: "წერილი არის",
+  originDe: "გერმანიიდან",
+  originWorld: "სხვა ქვეყნიდან",
+  replyWorld: "პასუხის მონახაზი (წერილის ენაზე)",
+  sample_w_us_tax_notice: "აშშ: გადასახდელი გადასახადი",
+  sample_w_es_hacienda: "ესპანეთი: საგადასახადო ითხოვს საბუთებს",
 };
 
 const ru: Messages = {
@@ -256,9 +276,9 @@ const ru: Messages = {
   navWrite: "Написать письмо",
   footer: "Это не юридическая консультация. Письма не сохраняются.",
   uiLanguage: "Язык",
-  homeTitle: "Пришло письмо из немецкого ведомства?",
+  homeTitle: "Получили официальное письмо и не понимаете его?",
   homeIntro:
-    "Загрузите фото или PDF. Вы получите простое объяснение на своём языке, список дел со сроками из письма и готовый ответ на немецком.",
+    "Загрузите фото или PDF. Вы получите простое объяснение на своём языке, список дел со сроками из письма и ответ, который можно отправить.",
   writeTitle: "Написать официальное письмо",
   writeIntro: "Выберите ситуацию, ответьте на несколько вопросов на любом языке и получите вежливое письмо на немецком.",
   dropHere: "Перетащите письмо сюда",
@@ -332,6 +352,12 @@ const ru: Messages = {
   error_file_too_large: "Файл слишком большой.",
   error_invalid_file: "Файл не читается. Используйте PDF, JPG, PNG или HEIC.",
   error_model_error: "Модель не справилась. Попробуйте ещё раз.",
+  origin: "Письмо из",
+  originDe: "Германии",
+  originWorld: "другой страны",
+  replyWorld: "Черновик ответа (на языке письма)",
+  sample_w_us_tax_notice: "США: долг по налогам",
+  sample_w_es_hacienda: "Испания: налоговая просит документы",
 };
 
 const uk: Messages = {
@@ -339,9 +365,9 @@ const uk: Messages = {
   navWrite: "Написати лист",
   footer: "Це не юридична консультація. Листи не зберігаються.",
   uiLanguage: "Мова",
-  homeTitle: "Отримали лист від німецької установи?",
+  homeTitle: "Отримали офіційний лист і не розумієте його?",
   homeIntro:
-    "Завантажте фото або PDF. Ви отримаєте просте пояснення своєю мовою, список справ зі строками з листа та готову відповідь німецькою.",
+    "Завантажте фото або PDF. Ви отримаєте просте пояснення своєю мовою, список справ зі строками з листа та відповідь, яку можна надіслати.",
   writeTitle: "Написати офіційний лист",
   writeIntro: "Оберіть ситуацію, дайте відповідь на кілька запитань будь-якою мовою та отримайте ввічливий лист німецькою.",
   dropHere: "Перетягніть лист сюди",
@@ -415,9 +441,15 @@ const uk: Messages = {
   error_file_too_large: "Файл завеликий.",
   error_invalid_file: "Файл не читається. Використайте PDF, JPG, PNG або HEIC.",
   error_model_error: "Модель не впоралася. Спробуйте ще раз.",
+  origin: "Лист із",
+  originDe: "Німеччини",
+  originWorld: "іншої країни",
+  replyWorld: "Чернетка відповіді (мовою листа)",
+  sample_w_us_tax_notice: "США: борг з податків",
+  sample_w_es_hacienda: "Іспанія: податкова просить документи",
 };
 
-export const MESSAGES = { en, "de-simple": de, ka, ru, uk } as const;
+export const MESSAGES = { en, "de-simple": de, ka, ru, uk, es, fr, pt, tr, ar, hi, zh } as const;
 export type Lang = keyof typeof MESSAGES;
 
 export const LANGUAGES: { code: Lang; name: string; html: string }[] = [
@@ -426,4 +458,11 @@ export const LANGUAGES: { code: Lang; name: string; html: string }[] = [
   { code: "ka", name: "ქართული", html: "ka" },
   { code: "ru", name: "Русский", html: "ru" },
   { code: "uk", name: "Українська", html: "uk" },
+  { code: "es", name: "Español", html: "es" },
+  { code: "fr", name: "Français", html: "fr" },
+  { code: "pt", name: "Português", html: "pt" },
+  { code: "tr", name: "Türkçe", html: "tr" },
+  { code: "ar", name: "العربية", html: "ar" },
+  { code: "hi", name: "हिन्दी", html: "hi" },
+  { code: "zh", name: "简体中文", html: "zh-Hans" },
 ];

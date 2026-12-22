@@ -27,7 +27,7 @@ def test_prompt_contains_instruction_answers_and_language():
     ("template_id", "values", "lang", "message"),
     [
         ("nope", VALID, "en", "Unknown template"),
-        ("widerspruch", VALID, "fr", "Unsupported language"),
+        ("widerspruch", VALID, "xx", "Unsupported language"),
         ("widerspruch", {"recipient": "X"}, "en", "Please fill in"),
         ("widerspruch", {**VALID, "salary": "1"}, "en", "Unknown fields: salary"),
         ("widerspruch", {**VALID, "reason": "x" * 1001}, "en", "too long"),

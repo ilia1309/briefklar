@@ -50,7 +50,7 @@ export function TemplateDrafter() {
       <div className="grid gap-3 sm:grid-cols-2">
         {templates.map((t) => (
           <button key={t.id} type="button" onClick={() => choose(t)}
-            className={`rounded-xl border p-4 text-left shadow-sm ${selected?.id === t.id ? "border-blue-600 bg-blue-50" : "border-slate-200 bg-white hover:border-slate-400"}`}>
+            className={`rounded-xl border p-4 text-start shadow-sm ${selected?.id === t.id ? "border-blue-600 bg-blue-50" : "border-slate-200 bg-white hover:border-slate-400"}`}>
             <p className="font-semibold">{tt(t.title)}</p>
             <p className="mt-1 text-sm text-slate-600">{tt(t.description)}</p>
           </button>

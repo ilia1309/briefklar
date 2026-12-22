@@ -1,21 +1,27 @@
 # BriefKlar
 
-**Understand German official letters in your language, and reply in correct formal German.**
+**Understand official letters from any country in your language, and draft a reply in theirs.**
 
-International students and expats in Germany get letters from the Finanzamt, Ausländerbehörde, Beitragsservice, Krankenkasse and others, written in complicated German with deadlines that matter. BriefKlar takes a photo or PDF of a letter and returns:
+People who live in a foreign country get letters from tax offices, immigration offices, landlords, banks and insurers, in a language they are still learning and with deadlines that matter. BriefKlar takes a photo or PDF of a letter and returns:
 
 - who sent it and what kind of letter it is, with how urgent it is
-- a short summary in your language (English, Simple German, Georgian, Russian, Ukrainian)
+- a short summary in your language (English, Simple German, Spanish, French, Portuguese, Turkish, Arabic, Hindi, Chinese, Russian, Ukrainian, Georgian)
 - what you need to do, as a checklist
 - every date and deadline, **extracted from the letter and verified in code, never invented**, with a calendar (.ics) export
 - amounts, IBAN and payment reference (shown, never stored)
-- a draft reply in formal German with a translation, downloadable as DIN 5008 .docx/.pdf
+- a draft reply in the language of the letter with a translation; German replies can be downloaded as DIN 5008 .docx/.pdf
 - a glossary of hard German terms
 - a warning if the letter tries to manipulate AI tools (a scam signal)
 
-The whole interface comes in the same five languages.
+The whole interface comes in the same twelve languages, Arabic from right to left.
 
-It also writes letters from scratch: objection (Widerspruch), deadline extension, payment plan, licence-fee exemption, cancellation and more.
+**Germany and the rest of the world.** You choose where the letter comes from. For Germany, BriefKlar knows the local rules: delivery fiction, typical authorities, letter templates. For other countries it uses general rules that do not depend on one legal system, and it is stricter about what it does not know:
+
+- `04/03/2027` can be 4 March or April 3. If nothing in the letter settles it, BriefKlar shows both dates.
+- "within 20 days of the date of this letter" is calculated in code from the letter date and marked as an estimate.
+- "10 working days after you receive this" is shown without a date, because it depends on public holidays and on the day the letter arrived.
+
+For German letters it also writes letters from scratch: objection (Widerspruch), deadline extension, payment plan, licence-fee exemption, cancellation and more.
 
 Everything runs **locally with open-source vision models** via [Ollama](https://ollama.com). No paid APIs, and the letter never leaves the machine.
 
@@ -49,7 +55,7 @@ The model only *proposes*; Python code decides what reaches the user:
 - **Dates.** Every date must come with a verbatim quote from the letter. Code checks that the quote is really in the letter (when a text layer exists) and that the date is in the quote. Otherwise it is dropped. If the model overlooks a relative deadline or the letter date in a PDF, plain rules read them from the text. Relative deadlines ("innerhalb eines Monats nach Bekanntgabe") are computed in code (letter date + 4 days delivery fiction + period, moved off weekends) and labelled **"estimate, verify"** with the calculation shown.
 - **Amounts.** Amounts must appear in the letter text. Placeholder values like `0` are dropped.
 - **Prompt injection.** Letter text is data. Paragraphs addressed to AI systems ("Ignoriere alle bisherigen Anweisungen…") are cut from the text layer before the model sees it and can never back a date or amount. For photos, the model copies such text verbatim and code drops anything that came from it. The user gets a scam warning either way.
-- **Languages.** The vision model writes good English and German, but it got stuck repeating itself in Georgian. So letters are analysed in English, and a second local model (Gemma 4) translates the explanations into Georgian, Russian and Ukrainian. Code checks each translated text: all numbers must survive, no new ones may appear, and foreign words must come from the source. A text that keeps failing is shown in English. Dates, amounts, quotes and the German reply are never translated.
+- **Languages.** The vision model writes good English and German, but it got stuck repeating itself in Georgian. So letters are analysed in English, and a second local model (Gemma 4) translates the explanations into the other languages. Code checks each translated text: all numbers must survive, no new ones may appear, and foreign words must come from the source. A text that keeps failing is shown in English. Dates, amounts, quotes and the reply itself are never translated. I wrote the interface texts in the seven newest languages with an AI model (Claude) and no native speaker has checked them yet.
 - **Replies.** The vision model often mixed up who writes to whom when it drafted a reply on the side. Now it only says what the letter asks for, and Gemma 4 writes the German letter in a second step. If a letter only demands money, no reply is drafted: test drafts admitted the debt or promised to pay it, even when told not to.
 - **Structured output.** Ollama's `format` gets the Pydantic JSON schema; output is validated with `model_validate_json`, with one repair retry.
 - **Privacy.** Files are processed in memory, nothing is stored, and logs contain only request ID, latency, token counts, model and error type.

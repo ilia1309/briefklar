@@ -60,7 +60,12 @@ class FakeBackend:
     translated: list[list[str]] = field(default_factory=list)
     translation: Callable[[str], str] = lambda text: f"ქართულად: {text}"
 
-    def extract(self, prompt: str, letter: LetterInput) -> LLMResult:
+    def extract(
+        self,
+        prompt: str,
+        letter: LetterInput,
+        schema: type[LetterExtraction] = LetterExtraction,
+    ) -> LLMResult:
         self.prompts.append(prompt)
         self.letters.append(letter)
         return LLMResult(self.extraction, model="fake", input_tokens=100, output_tokens=50)
